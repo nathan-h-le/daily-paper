@@ -70,6 +70,20 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
+def shorten(text: str, limit: int = 200) -> str:
+    """Keep the first one or two sentences of a feed summary, without the author byline."""
+    text = re.sub(r"\s*(Von|Ein Kommentar von|Eine Analyse von) [A-ZÄÖÜ][\w.\- ]{2,60}\.?$", "", text)
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ„\"0-9])", text)
+    out = ""
+    for sentence in sentences[:2]:
+        if out and len(out) + len(sentence) > limit:
+            break
+        out = f"{out} {sentence}".strip()
+    if len(out) > limit + 60:  # one very long sentence: cut at a word
+        out = out[:limit].rsplit(" ", 1)[0].rstrip(",;:–-") + " …"
+    return out
+
+
 def parse_date(raw: str | None) -> dt.datetime | None:
     if not raw:
         return None
@@ -107,6 +121,7 @@ def parse_feed(data: bytes, feed: dict) -> list[dict]:
             continue
         stories.append({
             "title": title,
+            "summary": shorten(clean(fields.get("description") or fields.get("summary") or "")),
             "link": link,
             "source": feed["source"],
             "published": parse_date(fields.get("pubDate") or fields.get("published")
@@ -265,11 +280,18 @@ def render_item(s: dict, translations: dict[str, str]) -> str:
         f'<span class="tag">{TOPICS[t][0]} {bilingual(TOPICS[t][1], TOPICS[t][2])}</span>'
         for t in s["topics"][:2])
     ts = int(s["published"].timestamp() * 1000) if s["published"] else ""
+    summary = ""
+    if s["summary"]:
+        summary = bilingual(s["summary"], translations.get(s["summary"], s["summary"]), "p")
     return (
-        f'<li><a href="{html.escape(s["link"])}" target="_blank" rel="noopener">'
+        f'<li><details><summary>'
         f'{bilingual(s["title"], en, "h3")}'
         f'<p class="meta"><span class="src">{html.escape(s["source"])}</span>'
-        f'<time data-ts="{ts}"></time>{tags}</p></a></li>'
+        f'<time data-ts="{ts}"></time>{tags}</p></summary>'
+        f'<div class="more">{summary}'
+        f'<a href="{html.escape(s["link"])}" target="_blank" rel="noopener">'
+        f'{bilingual("Zum Artikel →", "Read the full article →")}</a></div>'
+        f'</details></li>'
     )
 
 
@@ -349,15 +371,20 @@ TEMPLATE = """<!DOCTYPE html>
   }
   ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
   li { counter-increment: n; border-bottom: 1px solid var(--rule); }
-  li a {
+  summary {
     display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
-    padding: 13px 0; color: inherit; text-decoration: none;
+    padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
   }
-  li a::before {
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
     content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
     color: var(--muted); padding-top: 2px;
   }
-  li a:active h3 { color: var(--accent); }
+  summary:active h3, details[open] h3 { color: var(--accent); }
+  .more { margin: -4px 0 0 36px; padding-bottom: 14px; animation: open .18s ease-out; }
+  .more p { margin: 0 0 8px; font: 16px/1.45 var(--serif); }
+  .more a { font: 600 13.5px var(--sans); color: var(--accent); text-decoration: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
   h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
   .meta {
     margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
@@ -439,7 +466,7 @@ def main() -> int:
     if not berlin and not germany:
         print("No stories found; keeping the previous page.", file=sys.stderr)
         return 1
-    translations, all_translated = translate([s["title"] for s in berlin + germany])
+    translations, all_translated = translate([t for s in berlin + germany for t in (s["title"], s["summary"]) if t])
     page = render(berlin, germany, translations, all_translated, now)
 
     (DOCS / "archive").mkdir(parents=True, exist_ok=True)

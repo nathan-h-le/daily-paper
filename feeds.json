@@ -1,0 +1,19 @@
+{
+  "title": "Berlin Briefing",
+  "timezone": "Europe/Berlin",
+  "berlin_count": 10,
+  "germany_count": 5,
+  "max_age_hours": 36,
+  "skip_titles": ["Podcast", "Liveblog", "Newsblog", "Live-Ticker", "Ticker:", "Glosse", "SZ am Abend", "Kreuzworträtsel", "Horoskop", "Lotto", "News des Tages"],
+  "berlin": [
+    { "source": "rbb24",        "url": "https://www.rbb24.de/aktuell/index.xml/feed=rss.xml", "skip_links": ["/brandenburg-"] },
+    { "source": "Tagesspiegel", "url": "https://www.tagesspiegel.de/contentexport/feed/berlin", "strip_kicker": true },
+    { "source": "Morgenpost",   "url": "https://www.morgenpost.de/berlin/rss" }
+  ],
+  "germany": [
+    { "source": "tagesschau", "url": "https://www.tagesschau.de/inland/index~rss2.xml" },
+    { "source": "tagesschau", "url": "https://www.tagesschau.de/wirtschaft/index~rss2.xml" },
+    { "source": "Spiegel",    "url": "https://www.spiegel.de/politik/deutschland/index.rss" },
+    { "source": "Zeit",       "url": "https://newsfeed.zeit.de/politik/deutschland/index" }
+  ]
+}

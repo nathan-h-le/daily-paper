@@ -1,0 +1,39 @@
+name: Update news
+
+on:
+  schedule:
+    # GitHub uses UTC. 04:30 + 05:30 and 15:30 + 16:30 UTC cover ~06:30 and ~17:30 Berlin time
+    # in both winter (CET) and summer (CEST). Scheduled runs can start a few minutes late.
+    - cron: "30 4,5,15,16 * * *"
+  workflow_dispatch: {}   # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-news
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the page
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: python3 news.py
+
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs cache
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "News update $(TZ=Europe/Berlin date '+%Y-%m-%d %H:%M')"
+            git push
+          fi

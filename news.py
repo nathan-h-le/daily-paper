@@ -1,0 +1,452 @@
+#!/usr/bin/env python3
+"""Berlin Briefing: the top Berlin and Germany headlines on one phone-friendly page.
+
+    python3 news.py          -> writes docs/index.html (+ docs/archive/<date>.html)
+
+Set the DEEPL_API_KEY environment variable to enable the English version.
+Uses only the Python standard library.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent
+CONFIG = json.loads((ROOT / "feeds.json").read_text(encoding="utf-8"))
+DOCS = ROOT / "docs"
+CACHE_FILE = ROOT / "cache" / "translations.json"
+TZ = ZoneInfo(CONFIG["timezone"])
+UA = "BerlinBriefing/1.0 (personal headline reader)"
+
+# Topics that touch daily life in Berlin. Each regex is searched in the lowercased headline.
+# (emoji, German label, English label, pattern)
+TOPICS = {
+    "transport": ("🚆", "Verkehr", "Transport", re.compile(
+        r"\b(bvg|s-bahn|u-bahn|u\d{1,2}\b|tram|straßenbahn|bus|bahn\b|deutsche bahn|zug\b|züge|"
+        r"streik|warnstreik|sperrung|gesperrt|baustelle|vbb|deutschlandticket|ticket|"
+        r"flughafen|ber\b|verkehr|stau|ausfall|ausfälle|a100|autobahn|radweg)")),
+    "money": ("💶", "Wohnen & Geld", "Housing & money", re.compile(
+        r"\b(miet|wohnung|wohnen|nebenkosten|heizkosten|strom|gaspreis|energie|inflation|teurer|"
+        r"steuer|rente|mindestlohn|bürgergeld|kosten|gebühr|löhne|gehalt|sparpaket|haushalt)|preis")),
+    "rules": ("📋", "Regeln", "Rules", re.compile(
+        r"verbot|\b(gesetz|neue regel|pflicht|bürgeramt|behörde|ämter|aufenthalt|visum|visa\b|"
+        r"einbürgerung|ausländerbehörde|lea\b|frist|reform|beschl|senat|abgeordnetenhaus|ab januar)")),
+    "safety": ("⚠️", "Wetter & Sicherheit", "Weather & safety", re.compile(
+        r"\b(wetter|unwetter|sturm|orkan|glätte|glatteis|schnee|frost|hitze|gewitter|unwetterwarnung|warnung|"
+        r"dwd|polizei|feuerwehr|brand\b|brände|feuer|evakuier|bombe|blindgänger|messer|angriff|"
+        r"unfall|razzia|festnahme)")),
+}
+
+STOPWORDS = set("""
+aber alle als also auch auf aus bei beim bis dass dem den der des die dies diese doch durch ein eine
+einem einen einer eines für gegen hat haben hier ihre im immer ist jetzt kann kein mehr mit nach nicht
+noch nur oder sich sie sind so soll über um und uns unter vom von vor war was weil wenn werden wie
+wieder will wird wo zum zur zwei drei neue neuen neuer berlin berliner berlins""".split())
+
+
+# ── Fetching & parsing ────────────────────────────────────────────────────────
+
+def fetch(url: str) -> bytes:
+    with urlopen(Request(url, headers={"User-Agent": UA}), timeout=20) as resp:
+        return resp.read()
+
+
+def local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def clean(text: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+def parse_date(raw: str | None) -> dt.datetime | None:
+    if not raw:
+        return None
+    try:
+        d = parsedate_to_datetime(raw)
+    except (TypeError, ValueError):
+        try:
+            d = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    return d if d.tzinfo else d.replace(tzinfo=TZ)
+
+
+def parse_feed(data: bytes, feed: dict) -> list[dict]:
+    """Turn RSS or Atom XML into a list of story dicts, in the feed's own order."""
+    root = ET.fromstring(data)
+    stories = []
+    for el in root.iter():
+        if local_name(el.tag) not in ("item", "entry"):
+            continue
+        fields, link = {}, None
+        for child in el:
+            name = local_name(child.tag)
+            if name == "link" and not link:
+                link = child.get("href") or (child.text or "").strip() or None
+            elif name not in fields:
+                fields[name] = child.text or ""
+        link = link or fields.get("guid", "").strip()
+        title = clean(fields.get("title", ""))
+        if feed.get("strip_kicker") and ": " in title:
+            kicker, rest = title.split(": ", 1)  # "Technische Probleme: VBB-Apps gestört" -> drop kicker
+            if len(rest) >= 25:
+                title = rest
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        stories.append({
+            "title": title,
+            "link": link,
+            "source": feed["source"],
+            "published": parse_date(fields.get("pubDate") or fields.get("published")
+                                    or fields.get("updated") or fields.get("date")),
+            "position": len(stories),
+        })
+    return stories
+
+
+def load_feed(feed: dict) -> list[dict]:
+    try:
+        stories = parse_feed(fetch(feed["url"]), feed)
+        print(f"  ok   {len(stories):3d}  {feed['source']:<12} {feed['url']}", file=sys.stderr)
+        return stories
+    except Exception as exc:  # one broken feed must never break the whole page
+        print(f"  FAIL      {feed['source']:<12} {feed['url']}  ({exc})", file=sys.stderr)
+        return []
+
+
+# ── Analysis ──────────────────────────────────────────────────────────────────
+
+def tokens(title: str) -> set[str]:
+    return {w for w in re.findall(r"[a-zäöüß0-9-]{4,}", title.lower()) if w not in STOPWORDS}
+
+
+def similar(a: set[str], b: set[str]) -> bool:
+    """Two headlines are about the same story if they share enough meaningful words."""
+    if not a or not b:
+        return False
+    common = len(a & b)
+    return common >= 2 and common / min(len(a), len(b)) >= 0.34
+
+
+def collect(now: dt.datetime) -> list[dict]:
+    skip_titles = [s.lower() for s in CONFIG.get("skip_titles", [])]
+    max_age = CONFIG["max_age_hours"]
+    jobs = [(bucket, feed) for bucket in ("berlin", "germany") for feed in CONFIG[bucket]]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda job: load_feed(job[1]), jobs))
+
+    stories, seen_links = [], set()
+    for (bucket, feed), items in zip(jobs, results):
+        for s in items:
+            lower = s["title"].lower()
+            if s["link"] in seen_links or any(p in lower for p in skip_titles):
+                continue
+            if any(p in s["link"] for p in feed.get("skip_links", [])):
+                continue
+            age = (now - s["published"]).total_seconds() / 3600 if s["published"] else max_age / 2
+            if age > max_age:
+                continue
+            seen_links.add(s["link"])
+            # A national paper writing about Berlin counts as Berlin news.
+            s["bucket"] = "berlin" if bucket == "berlin" or re.search(r"\bberlin", lower) else "germany"
+            s["age_hours"] = max(age, 0.0)
+            s["topics"] = [key for key, (*_, rx) in TOPICS.items() if rx.search(lower)]
+            s["tokens"] = tokens(s["title"])
+            stories.append(s)
+
+    # coverage = how many *other* newspapers are running the same story
+    for s in stories:
+        others = {o["source"] for o in stories
+                  if o["source"] != s["source"] and similar(s["tokens"], o["tokens"])}
+        s["coverage"] = len(others)
+    return stories
+
+
+def score(story: dict) -> float:
+    """Higher score = more important for someone living in Berlin.
+
+    Available fields on `story`:
+      age_hours  float      hours since it was published (0 = just now)
+      coverage   int        how many OTHER newspapers run the same story (0, 1, 2, ...)
+      topics     list[str]  matched life topics: "transport", "money", "rules", "safety"
+      position   int        rank inside its own feed (0 = the editors' top story)
+      bucket     str        "berlin" or "germany"
+    """
+    # Life topics count most, then coverage across papers; older and lower-placed stories sink.
+    return 4 * len(story["topics"]) + 3 * story["coverage"] - 0.2 * story["age_hours"] - 0.1 * story["position"]
+
+
+def pick(stories: list[dict]) -> tuple[list[dict], list[dict]]:
+    for s in stories:
+        s["score"] = score(s)
+    ranked = sorted(stories, key=lambda s: s["score"], reverse=True)
+    chosen: list[dict] = []
+
+    def take(bucket: str, n: int, per_source: int) -> list[dict]:
+        picked: list[dict] = []
+        for cap in (per_source, n):          # second pass relaxes the per-paper limit
+            for s in ranked:
+                if len(picked) >= n:
+                    return picked
+                if s["bucket"] != bucket or s in chosen:
+                    continue
+                if sum(p["source"] == s["source"] for p in picked) >= cap:
+                    continue
+                if any(similar(s["tokens"], c["tokens"]) for c in chosen):
+                    continue  # same story already on the page
+                picked.append(s)
+                chosen.append(s)
+        return picked
+
+    berlin = take("berlin", CONFIG["berlin_count"], per_source=4)
+    germany = take("germany", CONFIG["germany_count"] + CONFIG["berlin_count"] - len(berlin), per_source=2)
+    return berlin, germany
+
+
+# ── Translation (DeepL) ───────────────────────────────────────────────────────
+
+def translate(titles: list[str]) -> tuple[dict[str, str], bool]:
+    cache = json.loads(CACHE_FILE.read_text(encoding="utf-8")) if CACHE_FILE.exists() else {}
+    key = os.environ.get("DEEPL_API_KEY", "").strip()
+    missing = [t for t in titles if t not in cache]
+    if key and missing:
+        host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
+        req = Request(
+            f"https://{host}/v2/translate",
+            data=json.dumps({"text": missing, "source_lang": "DE", "target_lang": "EN-GB"}).encode(),
+            headers={"Authorization": f"DeepL-Auth-Key {key}", "Content-Type": "application/json",
+                     "User-Agent": UA},
+        )
+        try:
+            with urlopen(req, timeout=30) as resp:
+                for src, tr in zip(missing, json.load(resp)["translations"]):
+                    cache[src] = tr["text"]
+            print(f"  translated {len(missing)} headlines", file=sys.stderr)
+        except Exception as exc:
+            print(f"  translation failed: {exc}", file=sys.stderr)
+    # keep the cache small: the most recent 400 entries
+    cache = dict(list(cache.items())[-400:])
+    CACHE_FILE.parent.mkdir(exist_ok=True)
+    CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+    return cache, bool(key)
+
+
+# ── Rendering ─────────────────────────────────────────────────────────────────
+
+DAYS_DE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
+             "September", "Oktober", "November", "Dezember"]
+
+
+def bilingual(de: str, en: str, tag: str = "span") -> str:
+    return f'<{tag} lang="de">{html.escape(de)}</{tag}><{tag} lang="en">{html.escape(en)}</{tag}>'
+
+
+def render_item(s: dict, translations: dict[str, str]) -> str:
+    en = translations.get(s["title"], s["title"])
+    tags = "".join(
+        f'<span class="tag">{TOPICS[t][0]} {bilingual(TOPICS[t][1], TOPICS[t][2])}</span>'
+        for t in s["topics"][:2])
+    ts = int(s["published"].timestamp() * 1000) if s["published"] else ""
+    return (
+        f'<li><a href="{html.escape(s["link"])}" target="_blank" rel="noopener">'
+        f'{bilingual(s["title"], en, "h3")}'
+        f'<p class="meta"><span class="src">{html.escape(s["source"])}</span>'
+        f'<time data-ts="{ts}"></time>{tags}</p></a></li>'
+    )
+
+
+def render(berlin: list[dict], germany: list[dict], translations: dict[str, str],
+           has_key: bool, now: dt.datetime) -> str:
+    date_de = f"{DAYS_DE[now.weekday()]}, {now.day}. {MONTHS_DE[now.month - 1]} {now.year}"
+    date_en = now.strftime("%A, %-d %B %Y")
+    note = "" if has_key else (
+        '<p class="note" lang="en">English translation is not set up yet, so headlines are shown in German.</p>')
+    sections = []
+    start = 1
+    for de, en, items in (("Berlin", "Berlin", berlin), ("Deutschland", "Germany", germany)):
+        if items:
+            body = "".join(render_item(s, translations) for s in items)
+            sections.append(f'<section><h2>{bilingual(de, en)}</h2>'
+                            f'<ol start="{start}">{body}</ol></section>')
+            start += len(items)
+    return (TEMPLATE
+            .replace("{{TITLE}}", html.escape(CONFIG["title"]))
+            .replace("{{DATE}}", bilingual(date_de, date_en))
+            .replace("{{UPDATED}}", str(int(now.timestamp() * 1000)))
+            .replace("{{NOTE}}", note)
+            .replace("{{SECTIONS}}", "".join(sections)))
+
+
+TEMPLATE = """<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="apple-mobile-web-app-title" content="{{TITLE}}">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  li a {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; color: inherit; text-decoration: none;
+  }
+  li a::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  li a:active h3 { color: var(--accent); }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>{{TITLE}}</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date">{{DATE}}</p>
+</header>
+{{NOTE}}
+<main>{{SECTIONS}}</main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="{{UPDATED}}"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+</script>
+</body>
+</html>
+"""
+
+
+# ── Main ──────────────────────────────────────────────────────────────────────
+
+def main() -> int:
+    now = dt.datetime.now(TZ)
+    print("Fetching feeds…", file=sys.stderr)
+    stories = collect(now)
+    berlin, germany = pick(stories)
+    if not berlin and not germany:
+        print("No stories found; keeping the previous page.", file=sys.stderr)
+        return 1
+    translations, has_key = translate([s["title"] for s in berlin + germany])
+    page = render(berlin, germany, translations, has_key, now)
+
+    (DOCS / "archive").mkdir(parents=True, exist_ok=True)
+    (DOCS / ".nojekyll").touch()
+    (DOCS / "index.html").write_text(page, encoding="utf-8")
+    (DOCS / "archive" / f"{now:%Y-%m-%d}.html").write_text(page, encoding="utf-8")
+
+    print(f"\nWrote docs/index.html: {len(berlin)} Berlin + {len(germany)} Germany", file=sys.stderr)
+    for i, s in enumerate(berlin + germany, 1):
+        print(f"{i:2d}. [{s['score']:5.1f}] {s['source']:<12} {s['title']}  {s['topics']}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

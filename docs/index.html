@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berlin Briefing</title>
+<meta name="apple-mobile-web-app-title" content="Berlin Briefing">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  li a {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; color: inherit; text-decoration: none;
+  }
+  li a::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  li a:active h3 { color: var(--accent); }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Berlin Briefing</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date"><span lang="de">Mittwoch, 2. Dezember 2026</span><span lang="en">Wednesday, 2 December 2026</span></p>
+</header>
+<p class="note" lang="en">English translation is not set up yet, so headlines are shown in German.</p>
+<main><section><h2><span lang="de">Berlin</span><span lang="en">Berlin</span></h2><ol start="1"><li><a href="https://www.rbb24.de/wirtschaft/beitrag/2026/12/wiedereroeffnung-stadtbad-schoeneberg-berlin-sperrung.html" target="_blank" rel="noopener"><h3 lang="de">Stadtbad Schöneberg nach Umbau wieder teilweise gesperrt</h3><h3 lang="en">Stadtbad Schöneberg nach Umbau wieder teilweise gesperrt</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1796221565000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></a></li><li><a href="https://www.tagesspiegel.de/berlin/dpa-technische-probleme-vbb-apps-gestort-fahrkartenkauf-nur-eingeschrankt-moglich-16359366.html" target="_blank" rel="noopener"><h3 lang="de">VBB-Apps gestört: Fahrkartenkauf nur eingeschränkt möglich</h3><h3 lang="en">VBB-Apps gestört: Fahrkartenkauf nur eingeschränkt möglich</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796235718000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></a></li><li><a href="https://www.rbb24.de/panorama/beitrag/2026/12/serienvergewaltiger-urteil-haft-berlin-landgericht.html" target="_blank" rel="noopener"><h3 lang="de">Berlin: Serienvergewaltiger zu zwölf Jahren Haft verurteilt</h3><h3 lang="en">Berlin: Serienvergewaltiger zu zwölf Jahren Haft verurteilt</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1796241065000"></time></p></a></li><li><a href="https://www.morgenpost.de/berlin/article413835204/verlassene-behoerdenbauten-werden-zu.html" target="_blank" rel="noopener"><h3 lang="de">Berlin baut um: Jetzt entstehen Wohnungen in alten Behördenbauten</h3><h3 lang="en">Berlin baut um: Jetzt entstehen Wohnungen in alten Behördenbauten</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796211900000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></a></li><li><a href="https://www.tagesspiegel.de/berlin/70-jahriger-braucht-medizinische-hilfe-ronald-pahlow-aus-mecklenburg-vorpommern-vermisst--polizei-vermutet-ihn-in-berlin-16359160.html" target="_blank" rel="noopener"><h3 lang="de">Ronald Pahlow aus Mecklenburg-Vorpommern vermisst – Polizei vermutet ihn in Berlin</h3><h3 lang="en">Ronald Pahlow aus Mecklenburg-Vorpommern vermisst – Polizei vermutet ihn in Berlin</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796235835000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></a></li><li><a href="https://www.morgenpost.de/berlin/article413841121/in-diesen-bezirken-liegen-die-luxurioesesten-haeuser-und-wohnungen-in-berlin.html" target="_blank" rel="noopener"><h3 lang="de">In diesen Bezirken liegen die luxuriösesten Häuser und Wohnungen in Berlin</h3><h3 lang="en">In diesen Bezirken liegen die luxuriösesten Häuser und Wohnungen in Berlin</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796228100000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></a></li><li><a href="https://www.tagesspiegel.de/berlin/bezirke/steglitz-zehlendorf/wir-eltern-sind-entsetzt-uber-die-komplette-situation-sperrung-am-berliner-bierpinsel-sorgt-jetzt-fur-verstopfte-seitenstrassen-16358243.html" target="_blank" rel="noopener"><h3 lang="de">Sperrung am Berliner Bierpinsel sorgt jetzt für verstopfte Seitenstraßen</h3><h3 lang="en">Sperrung am Berliner Bierpinsel sorgt jetzt für verstopfte Seitenstraßen</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796233158000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></a></li><li><a href="https://www.rbb24.de/panorama/beitrag/2026/12/berlin-massregelvollzug-ueberbelegung-neuer-hoechststand.html" target="_blank" rel="noopener"><h3 lang="de">Überbelegung im Maßregelvollzug Berlin erreicht neuen Höchststand</h3><h3 lang="en">Überbelegung im Maßregelvollzug Berlin erreicht neuen Höchststand</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1796240115000"></time></p></a></li><li><a href="https://www.morgenpost.de/berlin/article413835514/warum-eine-berlinerin-fuer-einen-geschuetzten-radweg-an-der-schoenhauser-allee-klagt.html" target="_blank" rel="noopener"><h3 lang="de">Warum eine Berlinerin für einen geschützten Radweg an der Schönhauser Allee klagt</h3><h3 lang="en">Warum eine Berlinerin für einen geschützten Radweg an der Schönhauser Allee klagt</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796227200000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></a></li><li><a href="https://www.tagesspiegel.de/berlin/dpa-mehrheit-der-berliner-spd-wahler-laut-umfrage-gegen-rot-grun-rot-16359351.html" target="_blank" rel="noopener"><h3 lang="de">Mehrheit der Berliner SPD-Wähler laut Umfrage gegen Rot-Grün-Rot</h3><h3 lang="en">Mehrheit der Berliner SPD-Wähler laut Umfrage gegen Rot-Grün-Rot</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796234212000"></time></p></a></li></ol></section><section><h2><span lang="de">Deutschland</span><span lang="en">Germany</span></h2><ol start="11"><li><a href="https://www.zeit.de/politik/deutschland/2026-12/spritpreisdeckel-bundesregierung-autobahntankstellen-margen-bundesrat" target="_blank" rel="noopener"><h3 lang="de">Benzinkrise: Bundeskabinett beschließt verschärften Spritpreisdeckel ab Januar</h3><h3 lang="en">Benzinkrise: Bundeskabinett beschließt verschärften Spritpreisdeckel ab Januar</h3><p class="meta"><span class="src">Zeit</span><time data-ts="1796212742000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></a></li><li><a href="https://www.tagesschau.de/inland/innenpolitik/innenminister-dobrindt-boellerverbot-100.html" target="_blank" rel="noopener"><h3 lang="de">Innenminister Dobrindt rechnet nicht mit generellem Böllerverbot</h3><h3 lang="en">Innenminister Dobrindt rechnet nicht mit generellem Böllerverbot</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1796193856000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></a></li><li><a href="https://www.tagesschau.de/inland/innenpolitik/spritpreisdeckel-entlastung-100.html" target="_blank" rel="noopener"><h3 lang="de">Berechnung von Wirtschaftsforschern: Spritpreisdeckel sorgt kaum für Entlastung</h3><h3 lang="en">Berechnung von Wirtschaftsforschern: Spritpreisdeckel sorgt kaum für Entlastung</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1796222178000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></a></li><li><a href="https://www.spiegel.de/politik/deutschland/rente-junge-union-empoert-ueber-rentenkompromiss-der-regierung-a-a74a9b29-fdc6-4021-ba4a-6bb0741aff2d#ref=rss" target="_blank" rel="noopener"><h3 lang="de">Rente: Junge Union empört über Rentenkompromiss der Regierung</h3><h3 lang="en">Rente: Junge Union empört über Rentenkompromiss der Regierung</h3><p class="meta"><span class="src">Spiegel</span><time data-ts="1796228820000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></a></li><li><a href="https://www.zeit.de/politik/deutschland/2026-12/existenzminimum-steuerfreies-einkommen-alleinstehende-ehepaare-kinder-bundesregierung" target="_blank" rel="noopener"><h3 lang="de">Existenzminimum: Kabinett beschließt höheres Existenzminimum ab 2028</h3><h3 lang="en">Existenzminimum: Kabinett beschließt höheres Existenzminimum ab 2028</h3><p class="meta"><span class="src">Zeit</span><time data-ts="1796220400000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></a></li></ol></section></main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="1796241128046"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+</script>
+</body>
+</html>

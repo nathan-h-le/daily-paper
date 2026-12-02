@@ -222,25 +222,30 @@ def translate(titles: list[str]) -> tuple[dict[str, str], bool]:
     key = os.environ.get("DEEPL_API_KEY", "").strip()
     missing = [t for t in titles if t not in cache]
     if key and missing:
-        host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
-        req = Request(
-            f"https://{host}/v2/translate",
-            data=json.dumps({"text": missing, "source_lang": "DE", "target_lang": "EN-GB"}).encode(),
-            headers={"Authorization": f"DeepL-Auth-Key {key}", "Content-Type": "application/json",
-                     "User-Agent": UA},
-        )
-        try:
-            with urlopen(req, timeout=30) as resp:
-                for src, tr in zip(missing, json.load(resp)["translations"]):
-                    cache[src] = tr["text"]
-            print(f"  translated {len(missing)} headlines", file=sys.stderr)
-        except Exception as exc:
-            print(f"  translation failed: {exc}", file=sys.stderr)
+        free = "api-free.deepl.com"
+        pro = "api.deepl.com"
+        hosts = [free, pro] if key.endswith(":fx") else [pro, free]
+        print(f"  DeepL key: {len(key)} characters, ends with ':fx': {key.endswith(':fx')}", file=sys.stderr)
+        for host in hosts:  # a key sent to the wrong service gets 403, so try the other one too
+            req = Request(
+                f"https://{host}/v2/translate",
+                data=json.dumps({"text": missing, "source_lang": "DE", "target_lang": "EN-GB"}).encode(),
+                headers={"Authorization": f"DeepL-Auth-Key {key}", "Content-Type": "application/json",
+                         "User-Agent": UA},
+            )
+            try:
+                with urlopen(req, timeout=30) as resp:
+                    for src, tr in zip(missing, json.load(resp)["translations"]):
+                        cache[src] = tr["text"]
+                print(f"  translated {len(missing)} headlines via {host}", file=sys.stderr)
+                break
+            except Exception as exc:
+                print(f"  translation via {host} failed: {exc}", file=sys.stderr)
     # keep the cache small: the most recent 400 entries
     cache = dict(list(cache.items())[-400:])
     CACHE_FILE.parent.mkdir(exist_ok=True)
     CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
-    return cache, bool(key)
+    return cache, all(t in cache for t in titles)
 
 
 # ── Rendering ─────────────────────────────────────────────────────────────────
@@ -269,11 +274,11 @@ def render_item(s: dict, translations: dict[str, str]) -> str:
 
 
 def render(berlin: list[dict], germany: list[dict], translations: dict[str, str],
-           has_key: bool, now: dt.datetime) -> str:
+           all_translated: bool, now: dt.datetime) -> str:
     date_de = f"{DAYS_DE[now.weekday()]}, {now.day}. {MONTHS_DE[now.month - 1]} {now.year}"
     date_en = now.strftime("%A, %-d %B %Y")
-    note = "" if has_key else (
-        '<p class="note" lang="en">English translation is not set up yet, so headlines are shown in German.</p>')
+    note = "" if all_translated else (
+        '<p class="note" lang="en">English translation is not available right now, so some headlines are shown in German.</p>')
     sections = []
     start = 1
     for de, en, items in (("Berlin", "Berlin", berlin), ("Deutschland", "Germany", germany)):
@@ -434,8 +439,8 @@ def main() -> int:
     if not berlin and not germany:
         print("No stories found; keeping the previous page.", file=sys.stderr)
         return 1
-    translations, has_key = translate([s["title"] for s in berlin + germany])
-    page = render(berlin, germany, translations, has_key, now)
+    translations, all_translated = translate([s["title"] for s in berlin + germany])
+    page = render(berlin, germany, translations, all_translated, now)
 
     (DOCS / "archive").mkdir(parents=True, exist_ok=True)
     (DOCS / ".nojekyll").touch()

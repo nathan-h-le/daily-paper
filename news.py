@@ -511,15 +511,26 @@ TEMPLATE = """<!DOCTYPE html>
     return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
   }
 
-  function waitForNewPage(oldTs, tries) {
-    if (tries <= 0) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+  // Reads the new page straight from the repository as soon as the workflow has pushed it,
+  // instead of waiting ~30 s more for GitHub Pages to publish it. Checks every 3 s.
+  function waitForNewPage(oldTs, token, started) {
+    var secs = Math.round((Date.now() - started) / 1000);
+    if (secs > 150) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    say("Neue Nachrichten werden geladen … " + secs + " s", "Fetching new headlines … " + secs + " s");
     setTimeout(function () {
-      fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); })
+      fetch("https://api.github.com/repos/" + REPO + "/contents/docs/index.html?ref=main", {
+        cache: "no-store",
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw+json" }
+      }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .catch(function () {   // API not reachable: fall back to the published page
+          return fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); });
+        })
         .then(function (text) {
           var m = text.match(/id="updated" data-ts="(\\d+)"/);
-          if (m && +m[1] > oldTs) { location.reload(); } else { waitForNewPage(oldTs, tries - 1); }
-        }).catch(function () { waitForNewPage(oldTs, tries - 1); });
-    }, 10000);
+          if (m && +m[1] > oldTs) { document.open(); document.write(text); document.close(); }
+          else { waitForNewPage(oldTs, token, started); }
+        }).catch(function () { waitForNewPage(oldTs, token, started); });
+    }, 3000);
   }
 
   btn.addEventListener("click", function () {
@@ -540,8 +551,7 @@ TEMPLATE = """<!DOCTYPE html>
       body: JSON.stringify({ ref: "main" })
     }).then(function (r) {
       if (r.status === 204) {
-        say("Neue Nachrichten werden geladen – ca. 1–2 Min.", "Fetching new headlines – about 1–2 min.");
-        waitForNewPage(+document.getElementById("updated").dataset.ts, 18);
+        waitForNewPage(+document.getElementById("updated").dataset.ts, token, Date.now());
         return;
       }
       var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");

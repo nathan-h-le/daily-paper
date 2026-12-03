@@ -473,10 +473,12 @@ TEMPLATE = """<!DOCTYPE html>
 
   // What to tell the reader when GitHub refuses, and whether the saved token is bad.
   // Returns {de: "...", en: "...", forget: true|false}.
-  function explain(code) {
+  // rateLimited: GitHub said no requests are left for now (X-RateLimit-Remaining: 0).
+  function explain(code, rateLimited) {
+    if ((code === 403 || code === 429) && rateLimited) return { de: "Zu viele Anfragen – bitte in einer Stunde erneut versuchen.", en: "Too many requests – please try again in an hour.", forget: false };
+    if (code === 403) return { de: "Token hat nicht das Recht „Actions: Read and write“ – bitte Token prüfen und neu eingeben.", en: "Token lacks the “Actions: Read and write” permission – check it and enter it again.", forget: true };
     if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
     if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
-    if (code === 403) return { de: "GitHub hat abgelehnt (fehlende Rechte oder zu viele Anfragen). Später erneut versuchen.", en: "GitHub refused (missing permission or too many requests). Try again later.", forget: false };
     return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
   }
 
@@ -513,7 +515,7 @@ TEMPLATE = """<!DOCTYPE html>
         waitForNewPage(+document.getElementById("updated").dataset.ts, 18);
         return;
       }
-      var e = explain(r.status);
+      var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");
       if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
       say(e.de, e.en);
       btn.disabled = false;

@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "feeds.json").read_text(encoding="utf-8"))
 DOCS = ROOT / "docs"
 CACHE_FILE = ROOT / "cache" / "translations.json"
+SHOWN_FILE = ROOT / "cache" / "shown.json"
 TZ = ZoneInfo(CONFIG["timezone"])
 UA = "BerlinBriefing/1.0 (personal headline reader)"
 
@@ -301,6 +302,9 @@ def render(berlin: list[dict], germany: list[dict], translations: dict[str, str]
     date_en = now.strftime("%A, %-d %B %Y")
     note = "" if all_translated else (
         '<p class="note" lang="en">English translation is not available right now, so some headlines are shown in German.</p>')
+    if not berlin and not germany:
+        note += ('<p class="note"><span lang="de">Keine neuen Nachrichten seit dem letzten Update.</span>'
+                 '<span lang="en">No new headlines since the last update.</span></p>')
     sections = []
     start = 1
     for de, en, items in (("Berlin", "Berlin", berlin), ("Deutschland", "Germany", germany)):
@@ -530,18 +534,59 @@ TEMPLATE = """<!DOCTYPE html>
 """
 
 
+# ── Already-shown stories ─────────────────────────────────────────────────────
+# Each update shows only headlines that were not on an earlier page, and no other
+# paper's version of the same story. cache/shown.json maps link -> [first shown
+# (unix time), headline]; entries older than max_age_hours are dropped, because
+# collect() skips stories that old anyway.
+
+def load_shown(now: dt.datetime) -> dict[str, list]:
+    try:
+        shown = json.loads(SHOWN_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        shown = {}
+    # Also count the links on the page that is live right now (covers the first run).
+    try:
+        page = (DOCS / "index.html").read_text(encoding="utf-8")
+        for link in re.findall(r'<a href="([^"]+)" target="_blank"', page):
+            shown.setdefault(html.unescape(link), [now.timestamp(), ""])
+    except OSError:
+        pass
+    cutoff = now.timestamp() - CONFIG["max_age_hours"] * 3600
+    return {link: v for link, v in shown.items() if v[0] >= cutoff}
+
+
+def unseen(stories: list[dict], shown: dict[str, list]) -> list[dict]:
+    """Stories whose link was never shown and that are not the same story as one shown."""
+    by_link = {s["link"]: s["title"] for s in stories}
+    seen = [tokens(title or by_link.get(link, "")) for link, (_, title) in shown.items()]
+    return [s for s in stories
+            if s["link"] not in shown and not any(similar(s["tokens"], t) for t in seen)]
+
+
+def save_shown(shown: dict[str, list], stories: list[dict], now: dt.datetime) -> None:
+    for s in stories:
+        shown[s["link"]] = [now.timestamp(), s["title"]]
+    SHOWN_FILE.parent.mkdir(exist_ok=True)
+    SHOWN_FILE.write_text(json.dumps(shown, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main() -> int:
     now = dt.datetime.now(TZ)
     print("Fetching feeds…", file=sys.stderr)
     stories = collect(now)
-    berlin, germany = pick(stories)
-    if not berlin and not germany:
+    if not stories:
         print("No stories found; keeping the previous page.", file=sys.stderr)
         return 1
+    shown = load_shown(now)
+    fresh = unseen(stories, shown)
+    print(f"{len(stories)} stories, {len(stories) - len(fresh)} already shown before", file=sys.stderr)
+    berlin, germany = pick(fresh)
     translations, all_translated = translate([t for s in berlin + germany for t in (s["title"], s["summary"]) if t])
     page = render(berlin, germany, translations, all_translated, now)
+    save_shown(shown, berlin + germany, now)
 
     (DOCS / "archive").mkdir(parents=True, exist_ok=True)
     (DOCS / ".nojekyll").touch()

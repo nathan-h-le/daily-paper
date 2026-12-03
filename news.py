@@ -311,6 +311,7 @@ def render(berlin: list[dict], germany: list[dict], translations: dict[str, str]
             start += len(items)
     return (TEMPLATE
             .replace("{{TITLE}}", html.escape(CONFIG["title"]))
+            .replace("{{REPO}}", os.environ.get("GITHUB_REPOSITORY", "nathan-h-le/daily-paper"))
             .replace("{{DATE}}", bilingual(date_de, date_en))
             .replace("{{UPDATED}}", str(int(now.timestamp() * 1000)))
             .replace("{{NOTE}}", note)
@@ -395,6 +396,13 @@ TEMPLATE = """<!DOCTYPE html>
   .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
   .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
   footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .refresh {
+    display: block; margin: 12px auto 0; font: 600 13px var(--sans); color: var(--ink);
+    background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; min-height: 36px; cursor: pointer;
+  }
+  .refresh:disabled { opacity: .55; cursor: default; }
+  #status:not(:empty) { display: block; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -413,6 +421,10 @@ TEMPLATE = """<!DOCTYPE html>
 <footer>
   <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
   <span id="updated" data-ts="{{UPDATED}}"></span>
+  <button type="button" class="refresh" id="refresh">
+    <span lang="de">↻ Jetzt aktualisieren</span><span lang="en">↻ Update now</span>
+  </button>
+  <span id="status" role="status"></span>
 </footer>
 <script>
   var root = document.documentElement;
@@ -450,6 +462,66 @@ TEMPLATE = """<!DOCTYPE html>
   });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
   paint();
+
+  // ── "Update now": starts the GitHub workflow, then waits for the new page ──
+  // The GitHub token is asked for once and kept only in this browser (localStorage),
+  // never in the published page.
+  var REPO = "{{REPO}}", KEY = "gh-token";
+  var btn = document.getElementById("refresh"), statusEl = document.getElementById("status");
+
+  function say(de, en) { statusEl.textContent = root.dataset.lang === "de" ? de : en; }
+
+  // What to tell the reader when GitHub refuses, and whether the saved token is bad.
+  // Returns {de: "...", en: "...", forget: true|false}.
+  function explain(code) {
+    if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
+    if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
+    if (code === 403) return { de: "GitHub hat abgelehnt (fehlende Rechte oder zu viele Anfragen). Später erneut versuchen.", en: "GitHub refused (missing permission or too many requests). Try again later.", forget: false };
+    return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
+  }
+
+  function waitForNewPage(oldTs, tries) {
+    if (tries <= 0) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    setTimeout(function () {
+      fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); })
+        .then(function (text) {
+          var m = text.match(/id="updated" data-ts="(\\d+)"/);
+          if (m && +m[1] > oldTs) { location.reload(); } else { waitForNewPage(oldTs, tries - 1); }
+        }).catch(function () { waitForNewPage(oldTs, tries - 1); });
+    }, 10000);
+  }
+
+  btn.addEventListener("click", function () {
+    var token = null;
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+    if (!token) {
+      token = (prompt(root.dataset.lang === "de"
+        ? "GitHub-Token einfügen (wird nur auf diesem Gerät gespeichert):"
+        : "Paste your GitHub token (saved on this device only):") || "").trim();
+      if (!token) return;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+    }
+    btn.disabled = true;
+    say("Wird gestartet …", "Starting …");
+    fetch("https://api.github.com/repos/" + REPO + "/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" })
+    }).then(function (r) {
+      if (r.status === 204) {
+        say("Neue Nachrichten werden geladen – ca. 1–2 Min.", "Fetching new headlines – about 1–2 min.");
+        waitForNewPage(+document.getElementById("updated").dataset.ts, 18);
+        return;
+      }
+      var e = explain(r.status);
+      if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      say(e.de, e.en);
+      btn.disabled = false;
+    }).catch(function () {
+      say("Keine Verbindung.", "No connection.");
+      btn.disabled = false;
+    });
+  });
 </script>
 </body>
 </html>

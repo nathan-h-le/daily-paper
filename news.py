@@ -48,6 +48,17 @@ TOPICS = {
         r"unfall|razzia|festnahme)")),
 }
 
+# Sections for the "more" feeds in feeds.json: (emoji, German label, English label).
+SECTIONS = {
+    "world":    ("🌍", "Welt", "World"),
+    "economy":  ("📈", "Wirtschaft", "Economy"),
+    "science":  ("🔬", "Wissen", "Science"),
+    "tech":     ("💻", "Digital", "Tech"),
+    "panorama": ("📰", "Panorama", "Panorama"),
+    "culture":  ("🎭", "Kultur", "Culture"),
+    "sport":    ("⚽", "Sport", "Sport"),
+}
+
 STOPWORDS = set("""
 aber alle als also auch auf aus bei beim bis dass dem den der des die dies diese doch durch ein eine
 einem einen einer eines für gegen hat haben hier ihre im immer ist jetzt kann kein mehr mit nach nicht
@@ -159,7 +170,7 @@ def similar(a: set[str], b: set[str]) -> bool:
 def collect(now: dt.datetime) -> list[dict]:
     skip_titles = [s.lower() for s in CONFIG.get("skip_titles", [])]
     max_age = CONFIG["max_age_hours"]
-    jobs = [(bucket, feed) for bucket in ("berlin", "germany") for feed in CONFIG[bucket]]
+    jobs = [(bucket, feed) for bucket in ("berlin", "germany", "more") for feed in CONFIG.get(bucket, [])]
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(lambda job: load_feed(job[1]), jobs))
 
@@ -176,7 +187,10 @@ def collect(now: dt.datetime) -> list[dict]:
                 continue
             seen_links.add(s["link"])
             # A national paper writing about Berlin counts as Berlin news.
-            s["bucket"] = "berlin" if bucket == "berlin" or re.search(r"\bberlin", lower) else "germany"
+            if bucket == "more":   # other topics stay in their own section
+                s["bucket"], s["section"] = "more", feed["section"]
+            else:
+                s["bucket"] = "berlin" if bucket == "berlin" or re.search(r"\bberlin", lower) else "germany"
             s["age_hours"] = max(age, 0.0)
             s["topics"] = [key for key, (*_, rx) in TOPICS.items() if rx.search(lower)]
             s["tokens"] = tokens(s["title"])
@@ -204,11 +218,12 @@ def score(story: dict) -> float:
     return 4 * len(story["topics"]) + 3 * story["coverage"] - 0.2 * story["age_hours"] - 0.1 * story["position"]
 
 
-def pick(stories: list[dict]) -> tuple[list[dict], list[dict]]:
+def pick(stories: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
     for s in stories:
         s["score"] = score(s)
     ranked = sorted(stories, key=lambda s: s["score"], reverse=True)
     chosen: list[dict] = []
+    min_score = CONFIG.get("min_score", -1e9)
 
     def take(bucket: str, n: int, per_source: int) -> list[dict]:
         picked: list[dict] = []
@@ -218,7 +233,10 @@ def pick(stories: list[dict]) -> tuple[list[dict], list[dict]]:
                     return picked
                 if s["bucket"] != bucket or s in chosen:
                     continue
-                if sum(p["source"] == s["source"] for p in picked) >= cap:
+                if bucket != "more" and s["score"] < min_score:
+                    continue  # too old or minor: leave the slot to another topic
+                group = s.get("section", s["source"])   # "more": limit per topic, not per paper
+                if sum(p.get("section", p["source"]) == group for p in picked) >= cap:
                     continue
                 if any(similar(s["tokens"], c["tokens"]) for c in chosen):
                     continue  # same story already on the page
@@ -228,7 +246,10 @@ def pick(stories: list[dict]) -> tuple[list[dict], list[dict]]:
 
     berlin = take("berlin", CONFIG["berlin_count"], per_source=4)
     germany = take("germany", CONFIG["germany_count"] + CONFIG["berlin_count"] - len(berlin), per_source=2)
-    return berlin, germany
+    # Not enough new Berlin/Germany headlines: fill the page from other topics.
+    missing = CONFIG["berlin_count"] + CONFIG["germany_count"] - len(berlin) - len(germany)
+    more = take("more", missing, per_source=1) if missing > 0 else []
+    return berlin, germany, more
 
 
 # ── Translation (DeepL) ───────────────────────────────────────────────────────
@@ -280,6 +301,9 @@ def render_item(s: dict, translations: dict[str, str]) -> str:
     tags = "".join(
         f'<span class="tag">{TOPICS[t][0]} {bilingual(TOPICS[t][1], TOPICS[t][2])}</span>'
         for t in s["topics"][:2])
+    if s.get("section") in SECTIONS:
+        emoji, de, en = SECTIONS[s["section"]]
+        tags = f'<span class="tag">{emoji} {bilingual(de, en)}</span>' + tags
     ts = int(s["published"].timestamp() * 1000) if s["published"] else ""
     summary = ""
     if s["summary"]:
@@ -296,18 +320,19 @@ def render_item(s: dict, translations: dict[str, str]) -> str:
     )
 
 
-def render(berlin: list[dict], germany: list[dict], translations: dict[str, str],
+def render(berlin: list[dict], germany: list[dict], more: list[dict], translations: dict[str, str],
            all_translated: bool, now: dt.datetime) -> str:
     date_de = f"{DAYS_DE[now.weekday()]}, {now.day}. {MONTHS_DE[now.month - 1]} {now.year}"
     date_en = now.strftime("%A, %-d %B %Y")
     note = "" if all_translated else (
         '<p class="note" lang="en">English translation is not available right now, so some headlines are shown in German.</p>')
-    if not berlin and not germany:
+    if not berlin and not germany and not more:
         note += ('<p class="note"><span lang="de">Keine neuen Nachrichten seit dem letzten Update.</span>'
                  '<span lang="en">No new headlines since the last update.</span></p>')
     sections = []
     start = 1
-    for de, en, items in (("Berlin", "Berlin", berlin), ("Deutschland", "Germany", germany)):
+    for de, en, items in (("Berlin", "Berlin", berlin), ("Deutschland", "Germany", germany),
+                           ("Weitere Themen", "More topics", more)):
         if items:
             body = "".join(render_item(s, translations) for s in items)
             sections.append(f'<section><h2>{bilingual(de, en)}</h2>'
@@ -583,18 +608,19 @@ def main() -> int:
     shown = load_shown(now)
     fresh = unseen(stories, shown)
     print(f"{len(stories)} stories, {len(stories) - len(fresh)} already shown before", file=sys.stderr)
-    berlin, germany = pick(fresh)
-    translations, all_translated = translate([t for s in berlin + germany for t in (s["title"], s["summary"]) if t])
-    page = render(berlin, germany, translations, all_translated, now)
-    save_shown(shown, berlin + germany, now)
+    berlin, germany, more = pick(fresh)
+    page_stories = berlin + germany + more
+    translations, all_translated = translate([t for s in page_stories for t in (s["title"], s["summary"]) if t])
+    page = render(berlin, germany, more, translations, all_translated, now)
+    save_shown(shown, page_stories, now)
 
     (DOCS / "archive").mkdir(parents=True, exist_ok=True)
     (DOCS / ".nojekyll").touch()
     (DOCS / "index.html").write_text(page, encoding="utf-8")
     (DOCS / "archive" / f"{now:%Y-%m-%d}.html").write_text(page, encoding="utf-8")
 
-    print(f"\nWrote docs/index.html: {len(berlin)} Berlin + {len(germany)} Germany", file=sys.stderr)
-    for i, s in enumerate(berlin + germany, 1):
+    print(f"\nWrote docs/index.html: {len(berlin)} Berlin + {len(germany)} Germany + {len(more)} more", file=sys.stderr)
+    for i, s in enumerate(page_stories, 1):
         print(f"{i:2d}. [{s['score']:5.1f}] {s['source']:<12} {s['title']}  {s['topics']}", file=sys.stderr)
     return 0
 

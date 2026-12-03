@@ -4,16 +4,34 @@
   "berlin_count": 10,
   "germany_count": 5,
   "max_age_hours": 36,
+  "min_score": -4,
+  "min_score_note": "Berlin/Germany headlines scoring below this are skipped and the slot goes to More topics. Each hour of age costs 0.2.",
   "skip_titles": ["Podcast", "Liveblog", "Newsblog", "Live-Ticker", "Ticker:", "Glosse", "SZ am Abend", "Kreuzworträtsel", "Horoskop", "Lotto", "News des Tages"],
   "berlin": [
     { "source": "rbb24",        "url": "https://www.rbb24.de/aktuell/index.xml/feed=rss.xml", "skip_links": ["/brandenburg-"] },
     { "source": "Tagesspiegel", "url": "https://www.tagesspiegel.de/contentexport/feed/berlin", "strip_kicker": true },
-    { "source": "Morgenpost",   "url": "https://www.morgenpost.de/berlin/rss" }
+    { "source": "Morgenpost",   "url": "https://www.morgenpost.de/berlin/rss" },
+    { "source": "taz",          "url": "https://taz.de/!p4649;rss/" }
   ],
   "germany": [
     { "source": "tagesschau", "url": "https://www.tagesschau.de/inland/index~rss2.xml" },
     { "source": "tagesschau", "url": "https://www.tagesschau.de/wirtschaft/index~rss2.xml" },
     { "source": "Spiegel",    "url": "https://www.spiegel.de/politik/deutschland/index.rss" },
-    { "source": "Zeit",       "url": "https://newsfeed.zeit.de/politik/deutschland/index" }
+    { "source": "Zeit",       "url": "https://newsfeed.zeit.de/politik/deutschland/index" },
+    { "source": "Berliner Zeitung", "url": "https://www.berliner-zeitung.de/feed.xml" }
+  ],
+  "more_note": "Used only when there are not enough new Berlin and Germany headlines to fill the page.",
+  "more": [
+    { "source": "tagesschau", "section": "world",   "url": "https://www.tagesschau.de/ausland/index~rss2.xml" },
+    { "source": "Spiegel",    "section": "world",   "url": "https://www.spiegel.de/ausland/index.rss" },
+    { "source": "Spiegel",    "section": "economy", "url": "https://www.spiegel.de/wirtschaft/index.rss" },
+    { "source": "Zeit",       "section": "economy", "url": "https://newsfeed.zeit.de/wirtschaft/index" },
+    { "source": "tagesschau", "section": "science", "url": "https://www.tagesschau.de/wissen/index~rss2.xml" },
+    { "source": "Spiegel",    "section": "science", "url": "https://www.spiegel.de/wissenschaft/index.rss" },
+    { "source": "Spiegel",    "section": "tech",    "url": "https://www.spiegel.de/netzwelt/index.rss" },
+    { "source": "Zeit",       "section": "tech",    "url": "https://newsfeed.zeit.de/digital/index" },
+    { "source": "Spiegel",    "section": "panorama","url": "https://www.spiegel.de/panorama/index.rss" },
+    { "source": "Spiegel",    "section": "culture", "url": "https://www.spiegel.de/kultur/index.rss" },
+    { "source": "Spiegel",    "section": "sport",   "url": "https://www.spiegel.de/sport/index.rss" }
   ]
 }

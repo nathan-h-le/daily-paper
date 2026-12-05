@@ -1,8 +1,4 @@
 {
- "https://taz.de/Streik-an-der-Charite/!6235665/": [
-  1796361949.135741,
-  "Streik an der Charité: Eskalation in der Schlussphase"
- ],
  "https://www.berliner-zeitung.de/article/berliner-chanukka-leuchter-wird-zur-zielscheibe-antisemitischer-kommentare-auf-x-10669238": [
   1796477707.978952,
   "Berliner Chanukka-Leuchter wird zur Zielscheibe antisemitischer Kommentare auf X"
@@ -19,10 +15,6 @@
   1796477707.978952,
   "9/11-Feuerwehrauto aus Delitzsch geht auf Tour: Hier ist die nächste Station"
  ],
- "https://www.berliner-zeitung.de/article/ki-nacktbilder-sind-seit-2-dezember-eu-weit-verboten-verstoesse-kosten-bis-zu-35-millionen-euro-10664621": [
-  1796361949.135741,
-  "KI-Nacktbilder sind seit 2. Dezember EU-weit verboten – Verstöße kosten bis zu 35 Millionen Euro"
- ],
  "https://www.berliner-zeitung.de/article/new-york-plant-verbot-schneller-e-bikes-gruene-wollen-tempo-45-auf-radwegen-10669166": [
   1796469301.172806,
   "New York plant Verbot schneller E-Bikes: Grüne wollen Tempo 45 auf Radwegen"
@@ -31,9 +23,13 @@
   1796392947.822338,
   "Peter Fox zurück mit neuem Song „Tilt“: Vom „Haus am See“ zur Kapitalismuskritik"
  ],
- "https://www.berliner-zeitung.de/article/sachsen-anhalt-afd-tobias-rausch-verfassungsschutz-kontrollgremium-10665064": [
-  1796361949.135741,
-  "Sachsen-Anhalt: AfD-Politiker führt das Kontrollgremium für den Verfassungsschutz"
+ "https://www.berliner-zeitung.de/article/pflege-protest-schwerin-pflegeneuordnungsgesetz-10669915": [
+  1796500761.234295,
+  "Pflege-Protest in Schwerin: Demonstranten fordern Änderungen am neuen Gesetz"
+ ],
+ "https://www.berliner-zeitung.de/article/tiefschlag-beim-thorup-debuet-1-fc-union-berlin-verliert-in-der-nachspielzeit-10669880": [
+  1796500761.234295,
+  "Tiefschlag beim Thorup-Debüt: 1. FC Union Berlin verliert in der Nachspielzeit"
  ],
  "https://www.berliner-zeitung.de/article/wohnungsbrand-in-berlin-reinickendorf-feuerwehr-findet-toten-in-dachgeschosswohnung-10665158": [
   1796392947.822338,
@@ -46,10 +42,6 @@
  "https://www.morgenpost.de/berlin/article413783602/s-bahn-berlin-ringbahn-unterbrechungen-sev-busse.html": [
   1796392947.822338,
   "S-Bahn Berlin: Ringbahn am Wochenende unterbrochen – Ersatzverkehr eingerichtet"
- ],
- "https://www.morgenpost.de/berlin/article413814734/berlin-brandenburg-polizei-blaulicht-news-aktuell-bus-flughafen-ber.html": [
-  1796361949.135741,
-  "Hermsdorf: BVG-Bus und Auto stoßen zusammen – mehrere Verletzte"
  ],
  "https://www.morgenpost.de/berlin/article413814734/berlin-brandenburg-polizei-blaulicht-news-aktuell-schuss-neukoelln-festnahmen.html": [
   1796392947.822338,
@@ -67,21 +59,9 @@
   1796477707.978952,
   "Was die Antisemitismusdebatte um die Linke mit dem Aufstieg der AfD zu tun hat"
  ],
- "https://www.morgenpost.de/berlin/article413846346/geldwaesche-durch-goldschmuggel-polizei-nimmt-drei-maenner-in-neukoelln-fest.html": [
-  1796361949.135741,
-  "Geldwäsche durch Goldschmuggel: Polizei nimmt drei Männer in Neukölln fest"
- ],
- "https://www.morgenpost.de/berlin/article413849178/urteil-mehr-schutz-fuer-radfahrer-auf-zwei-strassen-in-berlin-noetig.html": [
-  1796361949.135741,
-  "Berlin muss Radfahrer auf zwei Straßen besser schützen"
- ],
  "https://www.morgenpost.de/berlin/article413850973/humboldt-universitaet-studierende-wollen-weiter-streiken-sind-sich-aber-auch-uneins.html": [
   1796423964.330933,
   "Humboldt-Universität: Studierende wollen weiter streiken – sind sich aber auch uneins"
- ],
- "https://www.morgenpost.de/berlin/article413851287/chanukka-in-berlin-polizei-bleibt-an-juedischem-lichterfest-wachsam.html": [
-  1796361949.135741,
-  "Chanukka in Berlin: Polizei bleibt an jüdischem Lichterfest wachsam"
  ],
  "https://www.morgenpost.de/berlin/article413851460/landesrechnungshof-berliner-polizei-kontrolliert-waffenbesitzer-zu-lax.html": [
   1796392947.822338,
@@ -99,6 +79,10 @@
   1796423964.330933,
   "Riesiger Chanukka-Leuchter kehrt ans Brandenburger Tor zurück"
  ],
+ "https://www.morgenpost.de/berlin/article413864832/eisstadion-neukoelln-oeffnet-spaeter-und-bleibt-sonntag-zu-wegen-personalmangels.html": [
+  1796500761.234295,
+  "Eisstadion Neukölln öffnet später und bleibt Sonntag zu – wegen Personalmangels"
+ ],
  "https://www.morgenpost.de/berlin/article413864936/hollywood-star-timothC3A9e-chalamet-schaut-amateurfussball-in-berlin.html": [
   1796469301.172806,
   "Hollywood-Star Timothée Chalamet schaut Amateurfußball in Berlin"
@@ -110,6 +94,14 @@
  "https://www.morgenpost.de/berlin/article413865563/frau-liegt-auf-der-strasse-in-berlin-friedrichshagen-autofahrer-ueberrollt-sie.html": [
   1796477707.978952,
   "Frau liegt auf der Straße in Berlin-Friedrichshagen – Autofahrer überrollt sie"
+ ],
+ "https://www.morgenpost.de/berlin/article413865924/ist-der-verkaufsoffene-sonntag-in-berlin-ueberhaupt-noch-zeitgemaess.html": [
+  1796500761.234295,
+  "Ist der verkaufsoffene Sonntag in Berlin überhaupt noch zeitgemäß?"
+ ],
+ "https://www.morgenpost.de/berlin/article413866393/taschendiebe-auf-weihnachtsmaerkten-unterwegs-polizei-warnt-besucher.html": [
+  1796500761.234295,
+  "Taschendiebe auf Weihnachtsmärkten unterwegs: Polizei warnt Besucher"
  ],
  "https://www.morgenpost.de/bezirke/treptow-koepenick/article413837303/berlin-altglienicke-neue-wohnungen-im-suedosten-steigern-sorge-vor-verkehrchaos.html": [
   1796423964.330933,
@@ -123,10 +115,6 @@
   1796423964.330933,
   "Peter Fox und Apsilon treten überraschend in Berlin-Kreuzberg auf"
  ],
- "https://www.rbb24.de/kultur/beitrag/2026/12/jennifer-lopez-konzert-berlin-waldbuehne-2027.html": [
-  1796361949.135741,
-  "Jennifer Lopez tritt im Juni in Berliner Waldbühne auf"
- ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/a9-unfall-lkw-fahrer-tot-klein-marzehns-sperrung.html": [
   1796392947.822338,
   "Lkw-Fahrer stirbt bei Unfall auf A9 - Sperrung Richtung Berlin"
@@ -134,10 +122,6 @@
  "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-behoerden-ping-pong-glosse.html": [
   1796477707.978952,
   "Das Amt weiß, dass es nichts weiß - Behörden-Ping-Pong in Berlin"
- ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-kreuzberg-obdachlosigkeit-queer-lsbtiq-schutzraum.html": [
-  1796361949.135741,
-  "Nächtlicher Schutzraum für wohnungslose queere Menschen öffnet"
  ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-kreuzberg-taborkirche-brandstiftung-ekbo-polizei.html": [
   1796392947.822338,
@@ -147,10 +131,6 @@
   1796469301.172806,
   "Bierpinsel-Blitzer hat bisher 12.000 Mal geblitzt - bis zu 360.000 Euro Bußgeld"
  ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-verkehrsunfall-hermsdorf-mensch-lebensgefaehrlich-verletzt.html": [
-  1796361949.135741,
-  "Berlin-Hermsdorf: Mensch bei Unfall mit Bus lebensgefährlich verletzt"
- ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/drogentote-berlin-oxycodon-synthetische-opioide.html": [
   1796469301.172806,
   "Mehr junge Menschen sterben nach Atemstillstand durch Oxycodon"
@@ -158,6 +138,14 @@
  "https://www.rbb24.de/panorama/beitrag/2026/12/lauchhammer-mieter-wohnblock-gesperrt-risse.html": [
   1796392947.822338,
   "Zwei Monate nach Evakuierung in Lauchhammer: Mieter weiter ohne Möbel und Papiere"
+ ],
+ "https://www.rbb24.de/panorama/beitrag/2026/12/re3-rb61-uckermark-fahren-wieder-nach-entgleisung.html": [
+  1796500761.234295,
+  "Züge zwischen Angermünde und Schwedt fahren wieder"
+ ],
+ "https://www.rbb24.de/panorama/beitrag/2026/12/tram-unfall-70-jaehrige-krankenhaus-gestorben.html": [
+  1796500761.234295,
+  "70-Jährige eine Woche nach Tram-Unfall im Krankenhaus gestorben"
  ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/wetter-berlin-brandenburg-nebel-frost-sonne.html": [
   1796477707.978952,
@@ -171,10 +159,6 @@
   1796477707.978952,
   "Bis 2031 sollen in Berlin 125 neue Frauenhaus-Plätze dazukommen"
  ],
- "https://www.rbb24.de/politik/beitrag/2026/12/berlin-trend-dezember-boeller-verbot-silvester.html": [
-  1796361949.135741,
-  "Böllerverbot: Mehrheit spricht sich im BerlinTrend dafür aus"
- ],
  "https://www.rbb24.de/sport/beitrag/2026/12/eishockey-del-nuernberg-ice-tigers-eisbaeren-berlin.html": [
   1796423964.330933,
   "Eishockey: Eisbären verlieren in Nürnberg und bangen um Ronning"
@@ -182,6 +166,10 @@
  "https://www.rbb24.de/sport/beitrag/2026/12/fussball-2-liga-fc-energie-cottbus-vfl-osnabrueck-audiostream-liveticker-spielbericht.html": [
   1796423964.330933,
   "Cottbus zeigt Comeback-Qualitäten und bezwingt Osnabrück"
+ ],
+ "https://www.rbb24.de/wirtschaft/beitrag/2026/12/mercedes-benz-werke-berlin-deutschland-bleiben-erhalten.html": [
+  1796500761.234295,
+  "Mercedes-Benz will alle Werke in Deutschland erhalten"
  ],
  "https://www.spiegel.de/politik/deutschland/gender-verbot-der-rat-fuer-deutsche-rechtschreibung-hat-genderzeichen-nicht-verboten-a-f7e08f2d-b9bf-426e-ab2e-fd66b54e3811#ref=rss": [
   1796477707.978952,
@@ -195,9 +183,9 @@
   1796392947.822338,
   "Pflegereform: Union und SPD einigen sich bei Gesetz"
  ],
- "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-gruene-ziehen-wegen-ministerpraesidenten-wahlverfahren-vor-gericht-a-5a20597d-66d2-4283-bcb0-4b2ef521db3b#ref=rss": [
-  1796361949.135741,
-  "Sachsen-Anhalt: Grüne ziehen wegen Ministerpräsidenten-Wahlverfahren vor Gericht"
+ "https://www.spiegel.de/politik/deutschland/reiner-holznagel-vom-bund-der-steuerzahler-der-steuernmann-a-efac3c89-d10c-43db-b779-31163cc3bff4#ref=rss": [
+  1796500761.234295,
+  "Reiner Holznagel vom Bund der Steuerzahler: Der Steuernmann"
  ],
  "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-sepp-mueller-zum-cdu-landesvorsitzenden-gewaehlt-a-853757f0-9b73-40b9-8fa5-f0c5126fd1b3#ref=rss": [
   1796477707.978952,
@@ -210,6 +198,10 @@
  "https://www.tagesschau.de/inland/innenpolitik/beschluesse-innenministerkonferenz-hamburg-100.html": [
   1796423964.330933,
   "Innenminister fassen Beschlüsse zu Drohnenabwehr und Schutzräumen"
+ ],
+ "https://www.tagesschau.de/inland/innenpolitik/energiepolitik-reform-100.html": [
+  1796500761.234295,
+  "Union will Nachbesserungen: Energiepaket der Koalition verzögert sich"
  ],
  "https://www.tagesschau.de/inland/innenpolitik/facharzttermine-garantie-plaene-linnemann-100.html": [
   1796392947.822338,
@@ -231,13 +223,17 @@
   1796392947.822338,
   "Nord-Süd-\"Stromautobahn\" Ultranet geht in Betrieb"
  ],
- "https://www.tagesschau.de/wirtschaft/weltwirtschaft/oelpreis-prognose-2027-russland-schattenflotte-100.html": [
-  1796361949.135741,
-  "Kampf gegen Russlands Schattenflotte: Warum die Ölpreise 2027 sinken könnten"
+ "https://www.tagesschau.de/wirtschaft/verbraucher/stromsparen-heizen-tipps-100.html": [
+  1796500761.234295,
+  "Hintergrund: Irrtümer beim Stromsparen - und wie es richtig geht"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-einkaufen-fur-weihnachten-erster-verkaufsoffener-sonntag-in-der-adventszeit-steht-an-16372567.html": [
   1796469301.172806,
   "Erster verkaufsoffener Sonntag in der Adventszeit steht an"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-handball-bundesliga-fuchse-berlin-feiern-kantersieg-gegen-erlangen-16373461.html": [
+  1796500761.234295,
+  "Füchse Berlin feiern Kantersieg gegen Erlangen"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-kriminalitat-feuerwehrleute-bei-brand-in-kreuzberg-mit-flaschen-beworfen-16372664.html": [
   1796469301.172806,
@@ -247,6 +243,10 @@
   1796423964.330933,
   "Mehr als 20 Durchsuchungen wegen mutmaßlicher Geldwäsche"
  ],
+ "https://www.tagesspiegel.de/berlin/dpa-maskierte-uberfallen-geburtstagsparty-im-park-am-gleisdreieck-in-berlin-16372796.html": [
+  1796500761.234295,
+  "Maskierte überfallen Geburtstagsparty im Park am Gleisdreieck in Berlin"
+ ],
  "https://www.tagesspiegel.de/berlin/dpa-raububerfall-vermummte-uberfallen-grosses-geburtstagsfest-in-kreuzberg-16372796.html": [
   1796477707.978952,
   "Vermummte überfallen großes Geburtstagsfest in Kreuzberg"
@@ -254,10 +254,6 @@
  "https://www.tagesspiegel.de/berlin/dpa-regierungsbildung-in-berlin-rot-grun-rot-steht-vor-schwierigen-diskussionen-zum-haushalt-16370008.html": [
   1796392947.822338,
   "Rot-Grün-Rot steht vor schwierigen Diskussionen zum Haushalt"
- ],
- "https://www.tagesspiegel.de/berlin/dpa-sperrzone-streit-um-flurfenster-lost-polizeieinsatz-in-potsdam-aus-16366278.html": [
-  1796361949.135741,
-  "Streit um Flurfenster löst Polizeieinsatz in Potsdam aus"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-stationare-aufnahme-unfall-nach-medizinischem-notfall-zwei-verletzte-16372601.html": [
   1796469301.172806,
@@ -275,6 +271,10 @@
   1796423964.330933,
   "Das ist die Langzeit-Baustelle, über die Angela Merkel witzelt"
  ],
+ "https://www.tagesspiegel.de/berlin/timothee-chalamet-uber-besuch-bei-berliner-sechstliga-fussballspiel-es-gab-kostenlosen-tee-und-fur-die-toiletten-musste-man-auch-nicht-zahlen-16372377.html": [
+  1796500761.234295,
+  "„Es gab kostenlosen Tee und für die Toiletten musste man auch nicht zahlen“"
+ ],
  "https://www.tagesspiegel.de/sport/der-alltag-nach-dem-fest-hertha-bsc-und-die-besondere-herausforderung-hannover-96-16363207.html": [
   1796423964.330933,
   "Hertha BSC und die besondere Herausforderung Hannover 96"
@@ -287,13 +287,13 @@
   1796392947.822338,
   "Innenministerkonferenz: Innenminister beschließen Konzept für mehr Bevölkerungsschutz"
  ],
+ "https://www.zeit.de/politik/deutschland/2026-12/franziska-brantner-gruene-parteivorsitzende-bundesparteitag-berlin-gxe": [
+  1796500761.234295,
+  "Parteitag der Grünen: Brantner und Banaszak als Grünenvorsitzende wiedergewählt"
+ ],
  "https://www.zeit.de/politik/deutschland/2026-12/maximilian-krah-afd-bundestag-wahlkreis-bayern-regensburg": [
   1796423964.330933,
   "Maximilian Krah: AfD-Politiker Maximilian Krah wechselt von Sachsen nach Bayern"
- ],
- "https://www.zeit.de/politik/deutschland/2026-12/ministerpraesidentenwahl-sachsen-anhalt-ulrich-siegmund-afd-gegenkandidatin-eva-von-angern": [
-  1796361949.135741,
-  "Sachsen-Anhalt: SPD und Grüne stellen Petra Grimm-Benne als Gegenkandidatin auf"
  ],
  "https://www.zeit.de/politik/deutschland/2026-12/rentenreform-cda-dennis-radtke-alexander-schweitzer": [
   1796423964.330933,

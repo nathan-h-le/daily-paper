@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berlin Briefing</title>
+<meta name="apple-mobile-web-app-title" content="Berlin Briefing">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  summary {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  summary:active h3, details[open] h3 { color: var(--accent); }
+  .more { margin: -4px 0 0 36px; padding-bottom: 14px; animation: open .18s ease-out; }
+  .more p { margin: 0 0 8px; font: 16px/1.45 var(--serif); }
+  .more a { font: 600 13.5px var(--sans); color: var(--accent); text-decoration: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .refresh {
+    display: block; margin: 12px auto 0; font: 600 13px var(--sans); color: var(--ink);
+    background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; min-height: 36px; cursor: pointer;
+  }
+  .refresh:disabled { opacity: .55; cursor: default; }
+  #status:not(:empty) { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Berlin Briefing</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date"><span lang="de">Sonntag, 6. Dezember 2026</span><span lang="en">Sunday, 6 December 2026</span></p>
+</header>
+
+<main><section><h2><span lang="de">Berlin</span><span lang="en">Berlin</span></h2><ol start="1"><li><details><summary><h3 lang="de">Böllerverbot in Berlin? Wegner will bundesweite Lösung</h3><h3 lang="en">A ban on firecrackers in Berlin? Wegner wants a nationwide solution</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796531499000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Regionale Verkaufsverbote für Pyrotechnik bringen nichts, findet Berlins Bürgermeister Wegner. Wer es krachen lassen will, deckt sich dann halt woanders ein.</p><p lang="en">Berlin’s mayor, Wegner, believes that regional bans on the sale of fireworks are pointless. Anyone who wants to set off fireworks will simply buy them elsewhere.</p><a href="https://www.tagesspiegel.de/berlin/dpa-silvester-feuerwerk-bollerverbot-in-berlin-wegner-will-bundesweite-losung-16373666.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Mehr Aufwand als Ertrag: Jäger kämpfen mit niedrigen Preisen</h3><h3 lang="en">More effort than reward: hunters are struggling with low prices</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796529757000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Für ein Kilo Wildschwein bekommen Jäger vom Händler teils nur 1,60 Euro – und haben zuvor Zeit und Geld investiert. Wie sich der Verkauf je nach Region unterscheidet.</p><p lang="en">Hunters sometimes receive as little as 1.60 euros per kilo of wild boar from the butcher – despite having invested time and money beforehand. How sales vary from region to region.</p><a href="https://www.tagesspiegel.de/berlin/dpa-wildfleisch-mehr-aufwand-als-ertrag-jager-kampfen-mit-niedrigen-preisen-16373654.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">S-Bahn Berlin: Ringbahn am Wochenende unterbrochen – Ersatzverkehr eingerichtet</h3><h3 lang="en">Berlin S-Bahn: Circular service suspended at the weekend – replacement service in place</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796480491000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Seit Freitag müssen sich Fahrgäste der Berliner Ringbahn auf Unterbrechungen einstellen. Die Bauarbeiten im Überblick.</p><p lang="en">Since Friday, passengers on Berlin’s Ringbahn have had to expect disruption. An overview of the construction work.</p><a href="https://www.morgenpost.de/berlin/article413783602/s-bahn-berlin-ringbahn-unterbrechungen-sev-busse.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Berliner Schornsteinfeger: &quot;Mit Ofen ist man krisenresilient&quot;</h3><h3 lang="en">Berlin chimney sweep: “A stove makes you resilient in a crisis”</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1796538763000"></time></p></summary><div class="more"><p lang="de">Ein Kaminofen macht durchaus was her in der Wohnung. Und im Notfall macht er sogar dann warm, wenn es zum Blackout kommt.</p><p lang="en">A wood-burning stove certainly looks the part in the flat. And in an emergency, it’ll even keep you warm if there’s a power cut.</p><a href="https://www.rbb24.de/panorama/beitrag/2026/12/kaminofen-kamin-feuerstelle-schornsteinfeger.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Auf kleinen Weihnachtsmärkten gibt es echte Begegnungen statt unnötigem Chichi</h3><h3 lang="en">At small Christmas markets, you find genuine encounters rather than unnecessary fuss</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796538600000"></time></p></summary><div class="more"><p lang="de">Weihnachtsmärkte sind in der Adventszeit ein Muss. Doch kleine Adventsmärkte sind die bessere Variante, findet unsere Autorin.</p><p lang="en">Christmas markets are a must during Advent. But our author reckons that smaller Advent markets are the better option.</p><a href="https://www.morgenpost.de/bezirke/treptow-koepenick/article413845845/berlin-kleine-weihnachtsmaerkte-in-treptow-koepenick-und-moabit-echte-begegnungen.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Erinnern und Bewahren – Besuch auf dem Jüdischen Friedhof</h3><h3 lang="en">Remembering and Preserving – A Visit to the Jewish Cemetery</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796538202000"></time></p></summary><div class="more"><p lang="de">Zwischen alten Bäumen und historischen Grabsteinen lässt sich in Berlin-Weißensee jüdische Geschichte entdecken. Selbst die Natur erzählt hier etwas über die Vergangenheit.</p><p lang="en">Amidst ancient trees and historic gravestones, Jewish history can be discovered in Berlin-Weißensee. Even nature itself tells a story of the past here.</p><a href="https://www.tagesspiegel.de/berlin/dpa-judisches-kulturerbe-erinnern-und-bewahren--besuch-auf-dem-judischen-friedhof-16373692.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Minister warnt vor Linksextremisten bei Jugendprotesten</h3><h3 lang="en">Minister warns of left-wing extremists at youth protests</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796533308000"></time></p></summary><div class="more"><p lang="de">Brandenburgs Innenminister warnt vor Linksextremisten, die Jugendproteste für ihre Ziele nutzen. Auch in Potsdam sieht er erste Strukturen.</p><p lang="en">Brandenburg’s Minister for the Interior has warned against left-wing extremists exploiting youth protests to further their own agenda. He believes the first signs of such activity are also emerging in Potsdam.</p><a href="https://www.tagesspiegel.de/berlin/dpa-demonstrationen-minister-warnt-vor-linksextremisten-bei-jugendprotesten-16373678.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Urteil zum Schutz von Radfahrern: „Warum meidet man den Abschnitt nicht?“</h3><h3 lang="en">Ruling on the protection of cyclists: “Why not simply avoid that stretch of road?”</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796533200000"></time></p></summary><div class="more"><p lang="de">Eine Auswahl von Leserbriefen an die Morgenpost zur Forderung nach einem Böllerverbot, zu Unfällen mit Radfahrern und „kalter Entmietung“.</p><p lang="en">A selection of letters to the editor of the *Morgenpost* regarding calls for a ban on fireworks, accidents involving cyclists and ‘eviction on the grounds of cold weather’.</p><a href="https://www.morgenpost.de/berlin/article413862982/urteil-zum-schutz-von-radfahrern-warum-meidet-man-den-abschnitt-nicht.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Morgenpost-Adventskalender, Türchen 6: Küchenprofi verrät Geheimrezept für Heiligabend</h3><h3 lang="en">Morgenpost Advent Calendar, Door 6: Culinary expert reveals secret recipe for Christmas Eve</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796533200000"></time></p></summary><div class="more"><p lang="de">Küchenchef Tim Lentl aus dem The Mandala Hotel kreiert regelmäßig Speisen mit Zutaten aus verschiedenen Regionen Deutschlands.</p><p lang="en">Head chef Tim Lentl from The Mandala Hotel regularly creates dishes using ingredients from various regions of Germany.</p><a href="https://www.morgenpost.de/incoming/article413806617/morgenpost-adventskalender-tuerchen-6-kein-stress-beim-kochen-an-heiligabend.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">1:2 gegen HSV: Auch Thorup bringt Union-Nimbus noch nicht zurück</h3><h3 lang="en">1–2 against HSV: Even Thorup hasn’t managed to restore Union’s aura yet</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1796495040000"></time></p></summary><div class="more"><p lang="de">Lange sah es zumindest nach dem ersten Punktgewinn von Union Berlin unter Jess Thorup aus, doch dann knipste der HSV mit dem 1:2 die Lichter aus.</p><p lang="en">For a long time, it looked as though Union Berlin were set to pick up their first point under Jess Thorup, but then HSV put an end to their hopes with a 1–2 win.</p><a href="https://www.rbb24.de/sport/beitrag/2026/12/berlin-fussball-union-hsv-jess-thorup-debuet-niederlage-ilic-koehn-analyse.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section><section><h2><span lang="de">Deutschland</span><span lang="en">Germany</span></h2><ol start="11"><li><details><summary><h3 lang="de">Postfiliale auf dem Land: „Mindestlohn müsste doch drin sein“</h3><h3 lang="en">Rural post office: “Surely the minimum wage should be affordable”</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1796539020000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Auf dem Land kämpfen kleine Läden um ihre Existenz. In Biederitz bei Magdeburg steht eine Postfiliale auf der Kippe – trotz großen Zulaufs.</p><p lang="en">In rural areas, small shops are fighting for their survival. In Biederitz, near Magdeburg, a post office is on the brink of closure – despite high footfall.</p><a href="https://www.berliner-zeitung.de/article/postfiliale-auf-dem-land-mindestlohn-muesste-doch-drin-sein-10641573" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Ministerpräsidentenwahl in Sachsen-Anhalt: Bundesjustizministerin Hubig fordert Prüfung eines AfD-Verbots</h3><h3 lang="en">Minister-President election in Saxony-Anhalt: Federal Minister of Justice Hubig calls for an investigation into banning the AfD</h3><p class="meta"><span class="src">Zeit</span><time data-ts="1796531805000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Zur Ministerpräsidentenwahl in Sachsen-Anhalt fordert Stefanie Hubig, ein AfD-Verbot »systematisch zu prüfen«. Sie rief alle Abgeordneten dazu auf, mit Nein zu stimmen.</p><p lang="en">Regarding the election of the Minister-President of Saxony-Anhalt, Stefanie Hubig has called for a “systematic review” of a ban on the AfD. She urged all members of the state parliament to vote against it.</p><a href="https://www.zeit.de/politik/deutschland/2026-12/ministerpraesidentenwahl-sachsen-anhalt-afd-ulrich-siegmund-stefanie-hubig-gxe" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Pflegeversicherung: Deutlich mehr neue Pflegeanträge vor geplanter Reform</h3><h3 lang="en">Long-term care insurance: A significant rise in new applications ahead of the planned reform</h3><p class="meta"><span class="src">Zeit</span><time data-ts="1796529525000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Die Pflegereform der schwarz-roten Koalition soll zum 1. Januar 2027 greifen.</p><p lang="en">The care reform introduced by the CDU/SPD coalition is due to come into force on 1 January 2027.</p><a href="https://www.zeit.de/politik/deutschland/2026-12/pflegeversicherung-koalition-pflegegrade-antraege-krankenkassen" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Urteil gegen „White Tiger“ erwartet - 204 Taten angeklagt</h3><h3 lang="en">Verdict expected in ‘White Tiger’ case – charged with 204 offences</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1796537670000"></time></p></summary><div class="more"><p lang="de">Der Angeklagte soll unter seinem Foren-Namen „White Tiger“ über das Internet Kinder und Jugendliche missbraucht haben. Ein Kind starb dabei.</p><p lang="en">The defendant is alleged to have abused children and young people online under his forum username ‘White Tiger’. One child died as a result.</p><a href="https://www.berliner-zeitung.de/article/urteil-gegen-white-tiger-erwartet-204-taten-angeklagt-10671068" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Wie China den Bau von Rechenzentren vorantreibt</h3><h3 lang="en">How China is driving forward the construction of data centres</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1796526235000"></time></p></summary><div class="more"><p lang="de">China will die USA an der Weltspitze ablösen, gerade bei Zukunftstechnologien und der Künstlichen Intelligenz. Darum boomt der Bau von Rechenzentren - vor allem in der Inneren Mongolei.</p><p lang="en">China aims to overtake the US as the world leader, particularly in future technologies and artificial intelligence. That is why the construction of data centres is booming – especially in Inner Mongolia.</p><a href="https://www.tagesschau.de/wirtschaft/weltwirtschaft/rechenzentren-ki-china-energieversorgung-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section></main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="1796539537625"></span>
+  <button type="button" class="refresh" id="refresh">
+    <span lang="de">↻ Jetzt aktualisieren</span><span lang="en">↻ Update now</span>
+  </button>
+  <span id="status" role="status"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+
+  // ── "Update now": starts the GitHub workflow, then waits for the new page ──
+  // The GitHub token is asked for once and kept only in this browser (localStorage),
+  // never in the published page.
+  var REPO = "nathan-h-le/daily-paper", KEY = "gh-token";
+  var btn = document.getElementById("refresh"), statusEl = document.getElementById("status");
+
+  function say(de, en) { statusEl.textContent = root.dataset.lang === "de" ? de : en; }
+
+  // What to tell the reader when GitHub refuses, and whether the saved token is bad.
+  // Returns {de: "...", en: "...", forget: true|false}.
+  // rateLimited: GitHub said no requests are left for now (X-RateLimit-Remaining: 0).
+  function explain(code, rateLimited) {
+    if ((code === 403 || code === 429) && rateLimited) return { de: "Zu viele Anfragen – bitte in einer Stunde erneut versuchen.", en: "Too many requests – please try again in an hour.", forget: false };
+    if (code === 403) return { de: "Token hat nicht das Recht „Actions: Read and write“ – bitte Token prüfen und neu eingeben.", en: "Token lacks the “Actions: Read and write” permission – check it and enter it again.", forget: true };
+    if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
+    if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
+    return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
+  }
+
+  // Reads the new page straight from the repository as soon as the workflow has pushed it,
+  // instead of waiting ~30 s more for GitHub Pages to publish it. Checks every 3 s.
+  function waitForNewPage(oldTs, token, started) {
+    var secs = Math.round((Date.now() - started) / 1000);
+    if (secs > 150) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    say("Neue Nachrichten werden geladen … " + secs + " s", "Fetching new headlines … " + secs + " s");
+    setTimeout(function () {
+      fetch("https://api.github.com/repos/" + REPO + "/contents/docs/index.html?ref=main", {
+        cache: "no-store",
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw+json" }
+      }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .catch(function () {   // API not reachable: fall back to the published page
+          return fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); });
+        })
+        .then(function (text) {
+          var m = text.match(/id="updated" data-ts="(\d+)"/);
+          if (m && +m[1] > oldTs) { document.open(); document.write(text); document.close(); }
+          else { waitForNewPage(oldTs, token, started); }
+        }).catch(function () { waitForNewPage(oldTs, token, started); });
+    }, 3000);
+  }
+
+  btn.addEventListener("click", function () {
+    var token = null;
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+    if (!token) {
+      token = (prompt(root.dataset.lang === "de"
+        ? "GitHub-Token einfügen (wird nur auf diesem Gerät gespeichert):"
+        : "Paste your GitHub token (saved on this device only):") || "").trim();
+      if (!token) return;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+    }
+    btn.disabled = true;
+    say("Wird gestartet …", "Starting …");
+    fetch("https://api.github.com/repos/" + REPO + "/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" })
+    }).then(function (r) {
+      if (r.status === 204) {
+        waitForNewPage(+document.getElementById("updated").dataset.ts, token, Date.now());
+        return;
+      }
+      var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");
+      if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      say(e.de, e.en);
+      btn.disabled = false;
+    }).catch(function () {
+      say("Keine Verbindung.", "No connection.");
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>

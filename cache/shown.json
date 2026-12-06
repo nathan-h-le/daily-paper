@@ -1,4 +1,8 @@
 {
+ "https://www.berliner-zeitung.de/article/1-fc-union-berlin-kopfschuetteln-und-laehmendes-entsetzen-10672061": [
+  1796564839.932084,
+  "1. FC Union Berlin: Kopfschütteln und lähmendes Entsetzen"
+ ],
  "https://www.berliner-zeitung.de/article/berliner-chanukka-leuchter-wird-zur-zielscheibe-antisemitischer-kommentare-auf-x-10669238": [
   1796477707.978952,
   "Berliner Chanukka-Leuchter wird zur Zielscheibe antisemitischer Kommentare auf X"
@@ -27,6 +31,10 @@
   1796469301.172806,
   "New York plant Verbot schneller E-Bikes: Grüne wollen Tempo 45 auf Radwegen"
  ],
+ "https://www.berliner-zeitung.de/article/nidal-hassan-erschiessungskommando-des-us-militaers-richtet-attentaeter-hin-10671059": [
+  1796564839.932084,
+  "Todesstrafe: Erschießungskommando des US-Militärs richtet Attentäter hin"
+ ],
  "https://www.berliner-zeitung.de/article/pflege-protest-schwerin-pflegeneuordnungsgesetz-10669915": [
   1796500761.234295,
   "Pflege-Protest in Schwerin: Demonstranten fordern Änderungen am neuen Gesetz"
@@ -42,6 +50,10 @@
  "https://www.berliner-zeitung.de/article/urteil-gegen-white-tiger-erwartet-204-taten-angeklagt-10671068": [
   1796539537.625506,
   "Urteil gegen „White Tiger“ erwartet - 204 Taten angeklagt"
+ ],
+ "https://www.berliner-zeitung.de/article/wieder-verletzt-die-sorgen-um-hertha-stuermer-nilsson-wachsen-10672103": [
+  1796564839.932084,
+  "Wieder verletzt - die Sorgen um Hertha-Stürmer Nilsson wachsen"
  ],
  "https://www.morgenpost.de/berlin/article413049591/berliner-frauen-die-erste-aerztin-deutschlands.html": [
   1796469301.172806,
@@ -63,18 +75,6 @@
   1796477707.978952,
   "Was die Antisemitismusdebatte um die Linke mit dem Aufstieg der AfD zu tun hat"
  ],
- "https://www.morgenpost.de/berlin/article413850973/humboldt-universitaet-studierende-wollen-weiter-streiken-sind-sich-aber-auch-uneins.html": [
-  1796423964.330933,
-  "Humboldt-Universität: Studierende wollen weiter streiken – sind sich aber auch uneins"
- ],
- "https://www.morgenpost.de/berlin/article413859592/spandau-zwei-tote-in-wohnung-polizei-erlaesst-haftbefehl-gegen-38-jaehrigen.html": [
-  1796423964.330933,
-  "Spandau: Zwei Tote in Wohnung – Polizei erlässt Haftbefehl gegen 38-Jährigen"
- ],
- "https://www.morgenpost.de/berlin/article413862733/riesiger-chanukka-leuchter-kehrt-ans-brandenburger-tor-zurueck.html": [
-  1796423964.330933,
-  "Riesiger Chanukka-Leuchter kehrt ans Brandenburger Tor zurück"
- ],
  "https://www.morgenpost.de/berlin/article413862982/urteil-zum-schutz-von-radfahrern-warum-meidet-man-den-abschnitt-nicht.html": [
   1796539537.625506,
   "Urteil zum Schutz von Radfahrern: „Warum meidet man den Abschnitt nicht?“"
@@ -86,6 +86,10 @@
  "https://www.morgenpost.de/berlin/article413864936/hollywood-star-timothC3A9e-chalamet-schaut-amateurfussball-in-berlin.html": [
   1796469301.172806,
   "Hollywood-Star Timothée Chalamet schaut Amateurfußball in Berlin"
+ ],
+ "https://www.morgenpost.de/berlin/article413864959/hohe-kosten-bei-staatsbesuchen-polizei-berlin-will-frueher-informiert-werden.html": [
+  1796564839.932084,
+  "Hohe Kosten bei Staatsbesuchen: Polizei Berlin will früher informiert werden"
  ],
  "https://www.morgenpost.de/berlin/article413865407/die-einen-sehen-sich-sogar-als-verteidiger-der-galaxie-richtungskampf-in-der-spd.html": [
   1796509513.065654,
@@ -115,9 +119,17 @@
   1796509513.065654,
   "Zendaya, Chalamet und Co.: Glamour-Auflauf bei „Dune“-Premiere im Zoo-Palast"
  ],
- "https://www.morgenpost.de/bezirke/treptow-koepenick/article413837303/berlin-altglienicke-neue-wohnungen-im-suedosten-steigern-sorge-vor-verkehrchaos.html": [
-  1796423964.330933,
-  "Neue Wohnungen im Berliner Südosten steigern Sorge vor Verkehrschaos"
+ "https://www.morgenpost.de/berlin/article413868932/grosse-lagerhalle-in-lichtenberg-in-flammen-feuerwehr-mit-grossaufgebot-im-einsatz.html": [
+  1796564839.932084,
+  "Große Lagerhalle in Lichtenberg in Flammen – Feuerwehr mit Großaufgebot im Einsatz"
+ ],
+ "https://www.morgenpost.de/berlin/article413870768/messerangriff-in-berlin-spandau-19-jaehriger-findet-verletzten-mann-vor-wohnhaus.html": [
+  1796564839.932084,
+  "Messerangriff in Berlin-Spandau: 19-Jähriger findet verletzten Mann vor Wohnhaus"
+ ],
+ "https://www.morgenpost.de/bezirke/treptow-koepenick/article413841575/berlin-nervige-baustelle-durch-die-wuhlheide-dauert-laenger-und-wird-teils-missachtet.html": [
+  1796564839.932084,
+  "Nervige Baustelle durch die Wuhlheide dauert länger und wird teils missachtet"
  ],
  "https://www.morgenpost.de/bezirke/treptow-koepenick/article413845845/berlin-kleine-weihnachtsmaerkte-in-treptow-koepenick-und-moabit-echte-begegnungen.html": [
   1796539537.625506,
@@ -134,10 +146,6 @@
  "https://www.rbb24.de/kultur/beitrag/2026/12/berlin-dune-premiere-chalamet-amateurfussball-zendaya-vintage-shoppen.html": [
   1796509513.065654,
   "Hunderte Fans stehen Schlange für \"Dune\"-Premiere - Stars in Berlin unterwegs"
- ],
- "https://www.rbb24.de/kultur/beitrag/2026/12/berliner-musiker-peter-fox-neue-single-tilt-apsilon-auftritt-oranienplatz.html": [
-  1796423964.330933,
-  "Peter Fox und Apsilon treten überraschend in Berlin-Kreuzberg auf"
  ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-behoerden-ping-pong-glosse.html": [
   1796477707.978952,
@@ -183,13 +191,9 @@
   1796539537.625506,
   "1:2 gegen HSV: Auch Thorup bringt Union-Nimbus noch nicht zurück"
  ],
- "https://www.rbb24.de/sport/beitrag/2026/12/eishockey-del-nuernberg-ice-tigers-eisbaeren-berlin.html": [
-  1796423964.330933,
-  "Eishockey: Eisbären verlieren in Nürnberg und bangen um Ronning"
- ],
- "https://www.rbb24.de/sport/beitrag/2026/12/fussball-2-liga-fc-energie-cottbus-vfl-osnabrueck-audiostream-liveticker-spielbericht.html": [
-  1796423964.330933,
-  "Cottbus zeigt Comeback-Qualitäten und bezwingt Osnabrück"
+ "https://www.rbb24.de/sport/beitrag/2026/12/fussball-zweite-bundesliga-hannover-96-hertha-bsc-analyse.html": [
+  1796564839.932084,
+  "Hertha in Hannover: Wie eine Außenwette von \"Wetten, dass..?\""
  ],
  "https://www.rbb24.de/sport/beitrag/2026/12/volleyball-bundesliga-ssc-baden-karlsruhe-berlin-recycling-volleys.html": [
   1796509513.065654,
@@ -219,17 +223,13 @@
   1796500761.234295,
   "Reiner Holznagel vom Bund der Steuerzahler: Der Steuernmann"
  ],
+ "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-cdu-generalsekretaerin-franziska-hoppermann-droht-siegmund-unterstuetzern-a-bf0912c7-aa1f-4f0c-81de-e26bcb3f17ee#ref=rss": [
+  1796564839.932084,
+  "Sachsen-Anhalt: CDU-Generalsekretärin Hoppermann droht Siegmund-Unterstützern"
+ ],
  "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-sepp-mueller-zum-cdu-landesvorsitzenden-gewaehlt-a-853757f0-9b73-40b9-8fa5-f0c5126fd1b3#ref=rss": [
   1796477707.978952,
   "Sachsen-Anhalt: Sepp Müller zum CDU-Landesvorsitzenden gewählt"
- ],
- "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-sozialministerin-grimm-benne-tritt-gegen-afd-mann-siegmund-an-a-0235764e-68f1-4e65-ae9a-d25aae42e3e8#ref=rss": [
-  1796423964.330933,
-  "Sachsen-Anhalt: Sozialministerin Grimm-Benne tritt gegen Ulrich Siegmund an"
- ],
- "https://www.tagesschau.de/inland/innenpolitik/beschluesse-innenministerkonferenz-hamburg-100.html": [
-  1796423964.330933,
-  "Innenminister fassen Beschlüsse zu Drohnenabwehr und Schutzräumen"
  ],
  "https://www.tagesschau.de/inland/innenpolitik/energiepolitik-reform-100.html": [
   1796500761.234295,
@@ -243,9 +243,9 @@
   1796469301.172806,
   "Klingbeil erhöht bei der Einkommensteuerreform den Druck"
  ],
- "https://www.tagesschau.de/inland/ralph-siegel-tot-106.html": [
-  1796423964.330933,
-  "Schlagerkomponist und Produzent Ralph Siegel mit 81 Jahren gestorben"
+ "https://www.tagesschau.de/inland/nato-truppen-autobahnen-100.html": [
+  1796564839.932084,
+  "\"Operationsplan Deutschland\": Wenn Panzer über die Autobahn rollen"
  ],
  "https://www.tagesschau.de/wirtschaft/verbraucher/stromsparen-heizen-tipps-100.html": [
   1796500761.234295,
@@ -255,9 +255,17 @@
   1796539537.625506,
   "Wie China den Bau von Rechenzentren vorantreibt"
  ],
+ "https://www.tagesspiegel.de/berlin/dpa-berliner-feuerwehr-birgt-toten-aus-brennendem-wohnmobil-16374243.html": [
+  1796564839.932084,
+  "Berliner Feuerwehr birgt Toten aus brennendem Wohnmobil"
+ ],
  "https://www.tagesspiegel.de/berlin/dpa-demonstrationen-minister-warnt-vor-linksextremisten-bei-jugendprotesten-16373678.html": [
   1796539537.625506,
   "Minister warnt vor Linksextremisten bei Jugendprotesten"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-drei-menschen-bei-unfall-in-kreuzberg-lebensgefahrlich-verletzt-16373934.html": [
+  1796564839.932084,
+  "Drei Menschen bei Unfall in Kreuzberg lebensgefährlich verletzt"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-einkaufen-fur-weihnachten-erster-verkaufsoffener-sonntag-in-der-adventszeit-steht-an-16372567.html": [
   1796469301.172806,
@@ -275,10 +283,6 @@
   1796469301.172806,
   "Feuerwehrleute bei Brand in Kreuzberg mit Flaschen beworfen"
  ],
- "https://www.tagesspiegel.de/berlin/dpa-kriminalitat-mehr-als-20-durchsuchungen-wegen-mutmasslicher-geldwasche-16371606.html": [
-  1796423964.330933,
-  "Mehr als 20 Durchsuchungen wegen mutmaßlicher Geldwäsche"
- ],
  "https://www.tagesspiegel.de/berlin/dpa-kriminalitat-zwei-manner-nach-schussen-auf-lokal-in-berlin-in-u-haft-16373545.html": [
   1796509513.065654,
   "Zwei Männer nach Schüssen auf Lokal in Berlin in U-Haft"
@@ -290,6 +294,10 @@
  "https://www.tagesspiegel.de/berlin/dpa-neuen-mut-gefasst-ilka-bessin-habe-mich-aufgerappelt-und-gegen-amt-gekampft-16373190.html": [
   1796509513.065654,
   "Ilka Bessin: Habe mich aufgerappelt und gegen Amt gekämpft"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-raububerfall-mann-bei-date-in-wohnung-uberfallen-und-schwer-verletzt-16374383.html": [
+  1796564839.932084,
+  "Mann bei Date in Wohnung überfallen und schwer verletzt"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-raububerfall-vermummte-uberfallen-grosses-geburtstagsfest-in-kreuzberg-16372796.html": [
   1796477707.978952,
@@ -303,6 +311,10 @@
   1796469301.172806,
   "Unfall nach medizinischem Notfall - zwei Verletzte"
  ],
+ "https://www.tagesspiegel.de/berlin/dpa-unfalle-unfall-in-friedrichshagen-63-jahrige-in-klinik-gestorben-16374271.html": [
+  1796564839.932084,
+  "Unfall in Friedrichshagen: 63-Jährige in Klinik gestorben"
+ ],
  "https://www.tagesspiegel.de/berlin/dpa-verkehr-elsenbrucke-fahrspuren-wegen-bauarbeiten-gesperrt-16372218.html": [
   1796469301.172806,
   "Elsenbrücke ist am Samstag wegen Bauarbeiten teilweise gesperrt"
@@ -315,17 +327,13 @@
   1796539537.625506,
   "Mehr Aufwand als Ertrag: Jäger kämpfen mit niedrigen Preisen"
  ],
- "https://www.tagesspiegel.de/berlin/in-berlin-steht-seit-2005-ein-bauzaun-das-ist-die-langzeit-baustelle-uber-die-angela-merkel-witzelt-16371165.html": [
-  1796423964.330933,
-  "Das ist die Langzeit-Baustelle, über die Angela Merkel witzelt"
- ],
  "https://www.tagesspiegel.de/berlin/timothee-chalamet-uber-besuch-bei-berliner-sechstliga-fussballspiel-es-gab-kostenlosen-tee-und-fur-die-toiletten-musste-man-auch-nicht-zahlen-16372377.html": [
   1796500761.234295,
   "„Es gab kostenlosen Tee und für die Toiletten musste man auch nicht zahlen“"
  ],
- "https://www.tagesspiegel.de/sport/der-alltag-nach-dem-fest-hertha-bsc-und-die-besondere-herausforderung-hannover-96-16363207.html": [
-  1796423964.330933,
-  "Hertha BSC und die besondere Herausforderung Hannover 96"
+ "https://www.zeit.de/politik/deutschland/2026-12/abschlagsfreie-fruehrente-rente-mit-63-union-alexander-schweitzer": [
+  1796564839.932084,
+  "Abschlagsfreie Frührente: Junge Union nennt Rentenkompromiss »einen Witz«"
  ],
  "https://www.zeit.de/politik/deutschland/2026-12/bsw-spenden-grossspender-lotte-salingre-thomas-stanger-afd-gxe": [
   1796469301.172806,
@@ -339,10 +347,6 @@
   1796500761.234295,
   "Parteitag der Grünen: Brantner und Banaszak als Grünenvorsitzende wiedergewählt"
  ],
- "https://www.zeit.de/politik/deutschland/2026-12/maximilian-krah-afd-bundestag-wahlkreis-bayern-regensburg": [
-  1796423964.330933,
-  "Maximilian Krah: AfD-Politiker Maximilian Krah wechselt von Sachsen nach Bayern"
- ],
  "https://www.zeit.de/politik/deutschland/2026-12/ministerpraesidentenwahl-sachsen-anhalt-afd-ulrich-siegmund-stefanie-hubig-gxe": [
   1796539537.625506,
   "Ministerpräsidentenwahl in Sachsen-Anhalt: Bundesjustizministerin Hubig fordert Prüfung eines AfD-Verbots"
@@ -354,9 +358,5 @@
  "https://www.zeit.de/politik/deutschland/2026-12/pflegeversicherung-koalition-pflegegrade-antraege-krankenkassen": [
   1796539537.625506,
   "Pflegeversicherung: Deutlich mehr neue Pflegeanträge vor geplanter Reform"
- ],
- "https://www.zeit.de/politik/deutschland/2026-12/rentenreform-cda-dennis-radtke-alexander-schweitzer": [
-  1796423964.330933,
-  "Rentenreform: CDU-Arbeitnehmerflügel fordert mehr Zeit für Rentenreform"
  ]
 }

@@ -1,15 +1,15 @@
 {
- "https://taz.de/Berliner-Geschichtsrevisionismus/!6235744/": [
-  1796590046.093151,
-  "Berliner Geschichtsrevisionismus: Geschichte ist keine Altlast"
- ],
- "https://taz.de/Diebstahl-in-Berlin/!6236536/": [
-  1796595908.806794,
-  "Diebstahl in Berlin: Florierende Kleinkriminalität"
- ],
  "https://taz.de/Gegen-Kuerzungen-und-Militarisierung/!6236730/": [
   1796707006.864598,
   "Gegen Kürzungen und Militarisierung: Studis: Der Streik geht weiter"
+ ],
+ "https://taz.de/Hagel-darf-Eralp-nicht-als-Clan-Buergermeisterin-bezeichnen/!6237129/": [
+  1796749099.586404,
+  "Gericht gibt Linke Recht: Hagel darf Eralp nicht als „Clan-Bürgermeisterin“ bezeichnen"
+ ],
+ "https://taz.de/Senat-beschliesst-Expo-Bewerbung/!6236970/": [
+  1796749099.586404,
+  "Senat beschließt Expo-Bewerbung: Berlin soll sich was trauen"
  ],
  "https://www.berliner-zeitung.de/article/audi-verschaerft-sparkurs-12500-weitere-stellen-sollen-wegfallen-10676800": [
   1796707006.864598,
@@ -23,21 +23,17 @@
   1796644702.184232,
   "Eisregen und Schneewalze: Ab Dienstagnacht rollt das gefährlichste Winterwetter an"
  ],
- "https://www.berliner-zeitung.de/article/g20-gipfel-putin-will-nicht-kommen-selenskyj-soll-nicht-10672788": [
-  1796595908.806794,
-  "G20-Gipfel: Putin will nicht kommen, Selenskyj soll nicht"
- ],
- "https://www.berliner-zeitung.de/article/mais-ohne-abnehmer-ukrainisches-getreide-sitzt-fest-warschau-bremst-10673104": [
-  1796590046.093151,
-  "Mais ohne Abnehmer: Ukrainisches Getreide sitzt fest – Warschau bremst"
+ "https://www.berliner-zeitung.de/article/gabriele-gysi-siegmund-wahl-magdeburg-feueralarm-10679895": [
+  1796749099.586404,
+  "Gabriele Gysi über Wahl von Ulrich Siegmund: „Der Gipfel war der Feueralarm“"
  ],
  "https://www.berliner-zeitung.de/article/sachsen-anhalt-ministerpraesidentenwahl-ulrich-siegmund-10674503": [
   1796707006.864598,
   "„Drei Juristinnen gegen einen Parfümverkäufer“: So läuft die Ministerpräsidentenwahl"
  ],
- "https://www.berliner-zeitung.de/article/steinmeiers-abschied-in-jerusalem-ein-freund-israels-der-alles-besser-wissen-will-10673184": [
-  1796595908.806794,
-  "Steinmeiers Abschied in Jerusalem: Ein Freund Israels, der alles besser wissen will?"
+ "https://www.berliner-zeitung.de/article/trotz-spritpreisdeckel-benzin-und-diesel-drohen-ab-januar-bis-zu-30-cent-teurer-zu-werden-10678937": [
+  1796749099.586404,
+  "Trotz Spritpreisdeckel: Benzin und Diesel drohen ab Januar bis zu 30 Cent teurer zu werden"
  ],
  "https://www.berliner-zeitung.de/article/warum-die-neue-stromtrasse-fuer-dresdens-chipfabriken-fuer-buergerproteste-sorgt-10674991": [
   1796658844.97209,
@@ -46,26 +42,6 @@
  "https://www.morgenpost.de/berlin/article413824086/polizei-auf-fahrradstreife-so-viele-verstoesse-wurden-in-diesem-jahr-erfasst.html": [
   1796707006.864598,
   "Polizei auf Fahrradstreife: So viele Verstöße wurden in diesem Jahr erfasst"
- ],
- "https://www.morgenpost.de/berlin/article413869346/berlin-wie-oft-gab-es-weisse-weihnachten-in-den-vergangenen-jahren.html": [
-  1796590046.093151,
-  "Berlin: Wie oft gab es weiße Weihnachten in den vergangenen Jahren?"
- ],
- "https://www.morgenpost.de/berlin/article413870643/mann-stirbt-nach-wohnmobil-brand-in-friedrichshagen-jetzt-ermittelt-die-polizei.html": [
-  1796590046.093151,
-  "Mann stirbt nach Wohnmobil-Brand in Friedrichshagen – jetzt ermittelt die Polizei"
- ],
- "https://www.morgenpost.de/berlin/article413871539/pressen-mieter-aus-wie-zitronen-linken-chef-pantisano-macht-gegen-vonovia-mobil.html": [
-  1796590046.093151,
-  "„Pressen Mieter aus wie Zitronen“: Linken-Chef Pantisano macht gegen Vonovia mobil"
- ],
- "https://www.morgenpost.de/berlin/article413872327/schwulenfeindliche-attacke-bei-sex-date-in-prenzlauer-berg-das-ist-bekannt.html": [
-  1796595908.806794,
-  "Schwulenfeindliche Attacke bei Sex-Date in Prenzlauer Berg: Das ist bekannt"
- ],
- "https://www.morgenpost.de/berlin/article413872999/polizist-bedroht-maenner-privat-mit-dienstwaffe-strafverfahren-eingeleitet.html": [
-  1796595908.806794,
-  "Polizist bedroht Männer privat mit Dienstwaffe: Strafverfahren eingeleitet"
  ],
  "https://www.morgenpost.de/berlin/article413877578/nach-frostigem-zweiten-advent-in-berlin-bleibt-es-winterlich.html": [
   1796644702.184232,
@@ -103,9 +79,17 @@
   1796707006.864598,
   "Mordprozess in Berlin: Ein Angeklagter belastet den anderen – der schweigt"
  ],
- "https://www.morgenpost.de/bezirke/treptow-koepenick/article413717319/berlin-altglienicke-drogen-armut-und-gewalt-jugendliche-im-kosmosviertel.html": [
-  1796590046.093151,
-  "Sie leisten im Kosmosviertel „wichtige Arbeit“ – die ist aber nicht gesichert"
+ "https://www.morgenpost.de/berlin/article413892840/hu-professor-wegen-sexueller-gewalt-verurteilt-er-stuerzte-sich-auf-mich.html": [
+  1796749099.586404,
+  "HU-Professor wegen sexueller Gewalt verurteilt – „Er stürzte sich auf mich“"
+ ],
+ "https://www.morgenpost.de/bezirke/lichtenberg/article413888190/der-kampf-der-lichtenberger-kleingaertner-gegen-die-deutsche-bahn-ist-vorbei.html": [
+  1796749099.586404,
+  "Der Kampf der Lichtenberger Kleingärtner gegen die Deutsche Bahn ist vorbei"
+ ],
+ "https://www.morgenpost.de/bezirke/pankow/article413895163/bvg-verpasst-baustellen-neues-design-und-verraet-die-groessten-plaene-fuer-2027.html": [
+  1796749099.586404,
+  "BVG verpasst Baustellen neues Design und verrät die größten Pläne für 2027"
  ],
  "https://www.morgenpost.de/bezirke/treptow-koepenick/article413861531/weihnachtsmaerkte-bekommt-berlin-seinen-rummel-zurueck-so-reagiert-die-bvg.html": [
   1796644702.184232,
@@ -114,6 +98,14 @@
  "https://www.morgenpost.de/bezirke/treptow-koepenick/article413862439/berlin-hunderte-mieter-im-suedosten-zeigen-ihre-vermieter-an-oft-ohne-folge.html": [
   1796707006.864598,
   "Hunderte Mieter im Berliner Südosten zeigen ihre Vermieter an – oft ohne Folge"
+ ],
+ "https://www.rbb24.de/kultur/beitrag/2026/12/berlin-saengerin-schauspielerin-cornelia-froboess-gestorben.html": [
+  1796749099.586404,
+  "\"Pack die Badehose ein\"-Sängerin Cornelia Froboess gestorben"
+ ],
+ "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-ehemaliger-polizist-angeklagt-betrug-dienstunfaehigkeit.html": [
+  1796749099.586404,
+  "Trotz Krankmeldung gearbeitet - Ehemaliger Berliner Polizist wegen Betrugs angeklagt"
  ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-polizei-hund-vermisst-casper-nikolaus.html": [
   1796644702.184232,
@@ -127,77 +119,33 @@
   1796707006.864598,
   "Merz entzündet Kerze beim Chanukka-Fest in Berlin"
  ],
- "https://www.rbb24.de/sport/beitrag/2026/12/basketball-bundesliga-bbl-mitteldeutscher-bc-mbc-alba-berlin-spielbericht.html": [
-  1796595908.806794,
-  "Basketball-Bundesliga: Alba Berlin siegt nach Aufholjagd bei MBC"
- ],
- "https://www.rbb24.de/sport/beitrag/2026/12/basketball-frauen-pokal-alba-berlin-herner-tc.html": [
-  1796590046.093151,
-  "DBBL-Pokal: Alba-Basketballerinnen ziehen ins Viertelfinale ein"
- ],
- "https://www.rbb24.de/sport/beitrag/2026/12/eiskunstlauf-grand-prix-finale-china-chongqing-hase-volodin-hocke-kunkel-kurzprogramm-kuer-favoriten-livestream-sportschau.html": [
-  1796595908.806794,
-  "Eiskunstlauf: Kommen Hase/Volodin zurück auf Grand-Prix-Thron?"
- ],
- "https://www.rbb24.de/sport/beitrag/2026/12/fussball-regionalliga-nordost-bfc-preussen-chemnitzer-fc-carl-zeiss-jena-sv-babelsberg-03-chemie-leipzig-bfc-dynamo-spielbericht.html": [
-  1796595908.806794,
-  "Regionalliga: BFC Dynamo punktet in Leipzig, Babelsberg in Jena"
- ],
- "https://www.rbb24.de/sport/beitrag/2026/12/handball-frauen-europameisterschaft-deutschland-serbien-farrelle-njinkeu.html": [
-  1796590046.093151,
-  "Handball-EM: Berlinerin Njinkeu glänzt gegen Serbien"
- ],
- "https://www.rbb24.de/sport/beitrag/2026/12/marathon-laufen-ultra-running-joyce-huebner-ankunft-olympiastadion-berlin.html": [
-  1796590046.093151,
-  "Joyce Hübner beendet ihre 459 Marathons durch 2059 Städte"
- ],
- "https://www.rbb24.de/sport/beitrag/2026/12/wintersport-bob-weltcup-zweierbob-lisa-buckwitz-viererbob-friedrich-georg-fleischhauer.html": [
-  1796595908.806794,
-  "Weltcup: Berlinerin Buckwitz fährt im Zweierbob auf Platz zwei"
+ "https://www.rbb24.de/politik/beitrag/2026/12/bundesrat-pruefung-antrag-afd-verbot-berlin-brandenburg.html": [
+  1796749099.586404,
+  "Berlin und weitere Länder wollen AfD-Verbot prüfen lassen"
  ],
  "https://www.rbb24.de/wirtschaft/beitrag/2026/12/berlin-brandenburg-metall-elektro-industrie-tarif-vertrag-abschluss-igmetall.html": [
   1796644702.184232,
   "Tarifabschluss: Mehr Geld für Beschäftigte der Metall- und Elektroindustrie"
  ],
- "https://www.spiegel.de/politik/deutschland/bsw-fruehere-vertraute-legen-gegen-wagenknecht-nach-weitere-austritte-a-0524c79c-f3f1-41b9-971b-32845473688b#ref=rss": [
-  1796595908.806794,
-  "BSW: Frühere Vertraute legen gegen Sahra Wagenknecht nach - weitere Austritte"
- ],
  "https://www.spiegel.de/politik/deutschland/news-ministerpraesidentenwahl-in-sachsen-anhalt-chinas-uebermacht-waechst-kuenftiger-kita-personalbedarf-a-b46d9dcc-c713-4fe6-8edd-a1638204a9b5#ref=rss": [
   1796707006.864598,
   "News: Ministerpräsidentenwahl in Sachsen-Anhalt, Chinas Übermacht wächst, künftiger Kita-Personalbedarf"
- ],
- "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-cdu-benennt-eigene-kandidatin-fuer-ministerpraesidentenwahl-innenministerin-tamara-zieschang-tritt-an-a-ae4b78c4-b331-4a7e-8f9e-5787c605c245#ref=rss": [
-  1796590046.093151,
-  "Sachsen-Anhalt: CDU benennt eigene Kandidatin für Ministerpräsidentenwahl – Innenministerin Tamara Zieschang tritt an"
- ],
- "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-ueberraschende-wendung-cdu-bleibt-im-saal-und-kandidiert-a-ed6e983c-176d-44e1-90ef-1e4be7348ca0#ref=rss": [
-  1796595908.806794,
-  "Sachsen-Anhalt: Überraschende Wendung – CDU bleibt im Saal und kandidiert"
  ],
  "https://www.spiegel.de/politik/deutschland/sachsen-anhalt-ulrich-siegmund-hat-keine-mehrheit-die-demokraten-duerfen-ihm-keine-verschaffen-a-19c71c65-2b1d-4ec5-b128-0442aab1374d#ref=rss": [
   1796658844.97209,
   "Sachsen-Anhalt: Ulrich Siegmund hat keine Mehrheit. Die Demokraten dürfen ihm keine verschaffen"
  ],
- "https://www.tagesschau.de/inland/alkohol-jugendliche-106.html": [
-  1796595908.806794,
-  "DAK-Gesundheit: Rauschtrinken bei jungen Menschen nimmt wieder zu"
- ],
  "https://www.tagesschau.de/inland/gesellschaft/umfrage-facharzttermine-wartezeit-krankenversicherungen-100.html": [
   1796658844.97209,
   "Umfrage: Gesetzlich Versicherte warten 14 Tage auf Facharzttermin"
  ],
+ "https://www.tagesschau.de/inland/innenpolitik/erste-afd-regierung-einfluss-100.html": [
+  1796749099.586404,
+  "Sachsen-Anhalt: Was eine AfD-Regierung ohne eigene Mehrheit verändern könnte"
+ ],
  "https://www.tagesschau.de/inland/innenpolitik/rentenpaket-verschoben-102.html": [
   1796707006.864598,
   "Medienberichte: Rentenpaket offenbar verschoben"
- ],
- "https://www.tagesschau.de/inland/sachsen-anhalt-cdu-100.html": [
-  1796590046.093151,
-  "CDU-Landesvorstand öffnet Weg für eigenen Kandidaten in Sachsen-Anhalt"
- ],
- "https://www.tagesschau.de/wirtschaft/energie/energiewende-strom-speicher-100.html": [
-  1796590046.093151,
-  "Wo die Energiewende gerade in Fahrt kommt"
  ],
  "https://www.tagesschau.de/wirtschaft/lg-batterieproduktion-stopp-cyberangriff-100.html": [
   1796644702.184232,
@@ -207,25 +155,17 @@
   1796658844.97209,
   "Tesla und SpaceX beenden Fusionsgespräche"
  ],
+ "https://www.tagesschau.de/wirtschaft/verbraucher/aktiengewinne-versteuern-bundesverfassungsgericht-100.html": [
+  1796749099.586404,
+  "Steuerregelung bei Aktienverkäufen verfassungswidrig"
+ ],
  "https://www.tagesschau.de/wirtschaft/verbraucher/flixtrain-deutsche-bahn-tickets-100.html": [
   1796644702.184232,
   "Ab heute sind FlixTrain-Tickets bei der Deutschen Bahn buchbar"
  ],
- "https://www.tagesspiegel.de/berlin/dpa-2-fussball-bundesliga-30-in-wolfsburg-magdeburg-gewinnt-zweitliga-topspiel-16374478.html": [
-  1796595908.806794,
-  "3:0 in Wolfsburg: Magdeburg gewinnt Zweitliga-Topspiel"
- ],
- "https://www.tagesspiegel.de/berlin/dpa-beliebte-lichterfahren-warum-traktoren-im-advent-mit-lichterketten-fahren-durfen-16374373.html": [
-  1796595908.806794,
-  "Warum Traktoren im Advent mit Lichterketten fahren dürfen"
- ],
  "https://www.tagesspiegel.de/berlin/dpa-berlin-mitte-randale-in-berlin-polizei-pruft-verbindung-zu-rigaer-strasse-16379601.html": [
   1796707006.864598,
   "Randale in Berlin: Polizei prüft Verbindung zu Rigaer Straße"
- ],
- "https://www.tagesspiegel.de/berlin/dpa-deutsche-eishockey-liga-eisbaren-berlin-verlieren-auch-gegen-koln-16374908.html": [
-  1796590046.093151,
-  "Eisbären Berlin verlieren auch gegen Köln"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-gewaltverbrechen-unternehmer-getotet-32-jahriger-bezichtigt-mitangeklagten-16379209.html": [
   1796658844.97209,
@@ -239,17 +179,21 @@
   1796644702.184232,
   "Informationen zu Hitzeinseln in Berlin gibt es online"
  ],
- "https://www.tagesspiegel.de/berlin/dpa-parteichef-luigi-pantisano-informiert-vonovia-mieter-in-berlin-personlich-16374744.html": [
-  1796590046.093151,
-  "Parteichef Luigi Pantisano informiert Vonovia-Mieter in Berlin persönlich"
- ],
  "https://www.tagesspiegel.de/berlin/dpa-schallschutzwand-und-s-bahn-graffitis-bei-bahnhofen-polizei-nimmt-sieben-sprayer-fest-16375914.html": [
   1796644702.184232,
   "Graffitis bei Bahnhöfen - Polizei nimmt sieben Sprayer fest"
  ],
+ "https://www.tagesspiegel.de/berlin/dpa-verbotsverfahren-brandenburg-berat-noch-uber-prufung-von-afd-verbot-16383182.html": [
+  1796749099.586404,
+  "Brandenburg berät noch über Prüfung von AfD-Verbot"
+ ],
  "https://www.tagesspiegel.de/berlin/dpa-wahl-in-sachsen-anhalt-evers-ruft-zur-wahl-der-cdu-kandidatin-in-magdeburg-auf-16376691.html": [
   1796658844.97209,
   "Evers ruft zur Wahl der CDU-Kandidatin in Magdeburg auf"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-weltausstellung-berlin-will-expo-2035-ausrichten-16381268.html": [
+  1796749099.586404,
+  "Berlin will Expo 2035 ausrichten"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-weltausstellung-senat-will-die-expo-nach-berlin-holen-16379649.html": [
   1796707006.864598,
@@ -275,13 +219,13 @@
   1796707006.864598,
   "Apple eröffnet Zentrum für App-Entwickler in Berlin"
  ],
- "https://www.tagesspiegel.de/sport/dpa-basketball-bundesliga-nach-schwachem-start-alba-dreht-partie-beim-mbc-16374821.html": [
-  1796595908.806794,
-  "Albas Basketballer drehen Partie beim MBC"
- ],
  "https://www.zeit.de/politik/deutschland/2026-12/ministerpraesidentenwahl-sachsen-anhalt-afd-ulrich-siegmund-cdu-thorsten-frei-tamara-zieschang-gxe": [
   1796644702.184232,
   "Ministerpräsidentenwahl Sachsen-Anhalt: Thorsten Frei kritisiert Zahl der Gegenkandidaten in Sachsen-Anhalt"
+ ],
+ "https://www.zeit.de/politik/deutschland/2026-12/ministerpraesidentenwahl-sachsen-anhalt-ulrich-siegmund-afd-reaktion-landespolitik": [
+  1796749099.586404,
+  "Ministerpräsidentenwahl in Sachsen-Anhalt: SPD, Grüne und CDU kritisieren zusätzliche Stimmen für Siegmund"
  ],
  "https://www.zeit.de/politik/deutschland/2026-12/ministerpraesidentenwahl-sachsen-anhalt-verfassungsgericht-stimmzettel-nein-option-gxe": [
   1796658844.97209,
@@ -290,10 +234,6 @@
  "https://www.zeit.de/politik/deutschland/2026-12/niedriglohnsektor-deutschland-mindestlohn-jobs-gastgewerbe-gxe": [
   1796644702.184232,
   "Niedriglohnsektor: Niedriglohnsektor in Deutschland schrumpft durch höheren Mindestlohn"
- ],
- "https://www.zeit.de/politik/deutschland/2026-12/sachsen-anhalt-cdu-kandidat-afd": [
-  1796590046.093151,
-  "Sachsen-Anhalt : Wie die CDU versucht, sich vor sich selbst zu schützen"
  ],
  "https://www.zeit.de/politik/deutschland/2026-12/urteil-white-tiger-prozess-internet-gericht-hamburg": [
   1796707006.864598,

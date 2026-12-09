@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berlin Briefing</title>
+<meta name="apple-mobile-web-app-title" content="Berlin Briefing">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  summary {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  summary:active h3, details[open] h3 { color: var(--accent); }
+  .more { margin: -4px 0 0 36px; padding-bottom: 14px; animation: open .18s ease-out; }
+  .more p { margin: 0 0 8px; font: 16px/1.45 var(--serif); }
+  .more a { font: 600 13.5px var(--sans); color: var(--accent); text-decoration: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .refresh {
+    display: block; margin: 12px auto 0; font: 600 13px var(--sans); color: var(--ink);
+    background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; min-height: 36px; cursor: pointer;
+  }
+  .refresh:disabled { opacity: .55; cursor: default; }
+  #status:not(:empty) { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Berlin Briefing</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date"><span lang="de">Mittwoch, 9. Dezember 2026</span><span lang="en">Wednesday, 9 December 2026</span></p>
+</header>
+
+<main><section><h2><span lang="de">Berlin</span><span lang="en">Berlin</span></h2><ol start="1"><li><details><summary><h3 lang="de">Menschen in Berlin und Potsdam demonstrieren nach Wahl in Sachsen-Anhalt</h3><h3 lang="en">People in Berlin and Potsdam are demonstrating following the election in Saxony-Anhalt</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1796757720000"></time></p></summary><div class="more"><a href="https://www.rbb24.de/politik/beitrag/2026/12/demos-berlin-potsdam-nach-wahl-sachsen-anhalt.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Fußball-WM, Stromausfall, Timmy: Das interessierte die Menschen in Berlin besonders</h3><h3 lang="en">The World Cup, the power cut, Timmy: these were the things that particularly interested people in Berlin</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796803158000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Google zeigt, welche Themen die Berliner 2026 besonders häufig gesucht haben. Auch ein rätselhaftes Jugend-Meme schaffte es in die Top Ten.</p><p lang="en">Google reveals which topics Berliners searched for most frequently in 2026. A baffling youth meme even made it into the top ten.</p><a href="https://www.morgenpost.de/berlin/article413897714/fussball-wm-stromausfall-timmy-das-interessierte-die-menschen-in-berlin-besonders.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Champions League: Alba gewinnt gegen KK Igokea</h3><h3 lang="en">Champions League: Alba beat KK Igokea</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1796767539000"></time></p></summary><div class="more"><a href="https://www.rbb24.de/sport/beitrag/2026/12/basketball-alba-berlin-champions-league-igokea.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Erneute monatelange Baustelle in Adlershof entnervt Anwohner – Bezirk klärt auf</h3><h3 lang="en">Another months-long building site in Adlershof is getting on residents’ nerves – the borough provides clarification</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796794200000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Drei Jahre lang wurde der Marktplatz Adlershof an der Dörpfeldstraße umfassend saniert, nur der Brunnen nicht. Doch jetzt ist genau dieser eine Baustelle.</p><p lang="en">For three years, the Adlershof market square on Dörpfeldstraße underwent extensive refurbishment – except for the fountain. But now that very fountain is a building site.</p><a href="https://www.morgenpost.de/bezirke/treptow-koepenick/article413884642/berlin-adlershof-erneute-monatelange-baustelle-entnervt-anwohner-bezirk-klaert-auf.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Weihnachtsmarkt im Regen, Schnee zum Wochenende</h3><h3 lang="en">Christmas market in the rain, snow at the weekend</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796794946000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Erst Regen, dann Schneeschauer und Frost: In Berlin und Brandenburg wird es zum Wochenende winterlich. Wer heute unterwegs ist, sollte im Osten morgens noch auf mögliche Glätte achten.</p><p lang="en">First rain, then snow showers and frost: Berlin and Brandenburg are set for wintry weather this weekend. Anyone travelling today should watch out for possible slippery conditions in the east this morning.</p><a href="https://www.tagesspiegel.de/berlin/dpa-wetter-weihnachtsmarkt-im-regen-schnee-zum-wochenende-16384415.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Weniger Inlandsflüge: „Gute Nachricht – und sie könnte noch besser ausfallen“</h3><h3 lang="en">Fewer domestic flights: “Good news – and it could get even better”</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796792460000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Leserbriefe – heute mit Zuschriften zum sinkenden Angebot für Inlandsflüge, zu Forderungen der Berliner Linken und zum Spritpreisdeckel.</p><p lang="en">Letters to the Editor – today’s letters cover the decline in domestic flight services, demands from Berlin’s Left Party and the cap on fuel prices.</p><a href="https://www.morgenpost.de/berlin/article413893140/weniger-inlandsfluege-gute-nachricht-und-sie-koennte-noch-besser-ausfallen.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Expo: Flughafen Tempelhof statt Buchholz Nord? Was Architekt und Naturschützer sagen</h3><h3 lang="en">Expo: Tempelhof Airport instead of Buchholz Nord? What architects and conservationists have to say</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1796792400000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Der Architekt Christoph Langhof sieht in Tempelhof den besseren Ort. Und Naturschützer haben generell Bedenken, ob das Areal am äußersten Stadtrand geeignet ist.</p><p lang="en">The architect Christoph Langhof believes Tempelhof is the better location. And conservationists generally have reservations about whether the site on the very outskirts of the city is suitable.</p><a href="https://www.morgenpost.de/berlin/article413890286/expo-flughafen-tempelhof-statt-buchholz-nord-was-architekt-und-naturschuetzer-sagen.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Regionalliga-Reform: Ostclubs mehrheitlich für Kompassmodell</h3><h3 lang="en">Regional League reform: majority of eastern clubs in favour of the ‘Kompass’ model</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796772312000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Die Vereine aus dem Osten setzen in der Debatte um die Regionalliga-Reform ein klares Statement. Sie sprechen sich mit klarer Mehrheit für das Kompassmodell aus.</p><p lang="en">The clubs from the east are making a clear statement in the debate on the Regionalliga reform. They are backing the ‘Kompass’ model by a clear majority.</p><a href="https://www.tagesspiegel.de/berlin/dpa-sitzung-in-berlin-regionalliga-reform-ostclubs-mehrheitlich-fur-kompassmodell-16383966.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Zwei Politiker aus Berlin und Brandenburg im neuen Kabinett in Sachsen-Anhalt</h3><h3 lang="en">Two politicians from Berlin and Brandenburg in the new cabinet in Saxony-Anhalt</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1796748398000"></time></p></summary><div class="more"><p lang="de">Erstmals wird in Deutschland ein Bundesland von einem AfD-Ministerpräsidenten geführt.</p><p lang="en">For the first time in Germany, a federal state is being led by an AfD Minister-President.</p><a href="https://www.rbb24.de/politik/beitrag/2026/12/sachsen-anhalt-afd-minister-peter-kurth-bennet-braemer.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Initiative zieht wegen Baumfäll-Plänen des Senats vor Gericht</h3><h3 lang="en">Initiative takes Senate to court over tree-felling plans</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1796748486000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Mehr als einen Monat nach der Wahl hat die Verkehrsverwaltung den Auftrag zum vierspurigen Umbau der Achse vergeben. Kritiker wollen die Rodung von 32 Bäumen per Eilantrag stoppen.</p><p lang="en">More than a month after the election, the transport authority has awarded the contract for the four-lane upgrade of the road. Critics are seeking to halt the felling of 32 trees by means of an urgent application.</p><a href="https://www.tagesspiegel.de/berlin/eilantrag-gegen-kahlschlag-auf-der-torstrasse-initiative-zieht-wegen-baumfall-planen-des-senats-vor-gericht-16382636.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section><section><h2><span lang="de">Deutschland</span><span lang="en">Germany</span></h2><ol start="11"><li><details><summary><h3 lang="de">Nach Siegmund-Wahl: &quot;AfD wird in Sachsen-Anhalt ein Modell sehen&quot;</h3><h3 lang="en">According to Siegmund-Wahl: &quot;The AfD will see Saxony-Anhalt as a model&quot;</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1796801834000"></time></p></summary><div class="more"><p lang="de">Der AfD-Politiker Siegmund ist zum Regierungschef Sachsen-Anhalts gewählt worden. Für den Rechtsextremismus-Experten Begrich ist das ein &quot;tiefer zeitgeschichtlicher Einschnitt&quot;.</p><p lang="en">The AfD politician Siegmund has been elected head of the government of Saxony-Anhalt. For Begrich, an expert on right-wing extremism, this marks a “major turning point in contemporary history”.</p><a href="https://www.tagesschau.de/inland/innenpolitik/afd-ministerpraesident-sachsen-anhalt-folgen-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">News: Sachsen-Anhalt, AfD, Friedrich Merz, Organspende, Strompreise</h3><h3 lang="en">News: Saxony-Anhalt, AfD, Friedrich Merz, organ donation, electricity prices</h3><p class="meta"><span class="src">Spiegel</span><time data-ts="1796791380000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Der Kanzler rät nach Magdeburg zur Gelassenheit – und zeigt sich gereizt, wenn man ihn nach der Rolle der CDU fragt. Der Bundestag könnte uns alle zu Organspendern machen.</p><p lang="en">The Chancellor is urging people in Magdeburg to remain calm – and appears irritated when asked about the CDU’s role. The Bundestag could make us all organ donors.</p><a href="https://www.spiegel.de/politik/deutschland/news-sachsen-anhalt-afd-friedrich-merz-organspende-strompreise-a-0c108ab8-c462-4643-9446-71b7e0326821#ref=rss" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">AfD-Verbotsverfahren: Merz lehnt Bund-Länder-Arbeitsgruppe zum Umgang mit der AfD ab</h3><h3 lang="en">Proceedings to ban the AfD: Merz rejects a federal-state working group on how to deal with the AfD</h3><p class="meta"><span class="src">Zeit</span><time data-ts="1796777835000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Merz kritisiert die Debatte über die Prüfung eines AfD‑Verbotsverfahrens. Erst müsse gerichtlich festgestellt werden, ob die Partei wirklich gesichert rechtsextrem sei.</p><p lang="en">Merz has criticised the debate surrounding the consideration of proceedings to ban the AfD. He argues that the courts must first determine whether the party is, in fact, definitively far-right.</p><a href="https://www.zeit.de/politik/deutschland/2026-12/afd-verbot-friedrich-merz-rechtsextrem-bundesrat-parteienfinanzierung" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Ulrich Siegmund: »Alte Tabus sind gefallen« – so blickt die internationale Presse auf Sachsen-Anhalt</h3><h3 lang="en">Ulrich Siegmund: “Old taboos have been broken” – this is how the international press views Saxony-Anhalt</h3><p class="meta"><span class="src">Spiegel</span><time data-ts="1796752620000"></time></p></summary><div class="more"><p lang="de">Auch internationale Medien räumen den Vorgängen in Sachsen-Anhalt prominent Platz ein und geben sich mit Blick auf Deutschland sorgenvoll: »Historischer Bruch«, »Parallelen zum Ende der Weimarer Republik«.</p><p lang="en">International media are also giving prominent coverage to the events in Saxony-Anhalt and expressing concern about the situation in Germany: “A historic rupture”, “Parallels with the end of the Weimar Republic”.</p><a href="https://www.spiegel.de/politik/deutschland/ulrich-siegmund-alte-tabus-sind-gefallen-so-blickt-die-internationale-presse-auf-die-wahl-in-sachsen-anhalt-a-e27d7b6a-0b94-4e5e-b8de-ce96be482da4#ref=rss" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Zahl der Anträge auf Kriegsdienstverweigerung steigt</h3><h3 lang="en">Number of applications for conscientious objection rises</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1796790373000"></time></p></summary><div class="more"><p lang="de">Die Zahl der Kriegsdienstverweigerer in Deutschland steigt weiter steil an. Von Anfang Januar bis Ende November gingen bereits über 18.000 Anträge auf Kriegsdienstverweigerung beim zuständigen Amt ein.</p><p lang="en">The number of conscientious objectors in Germany continues to rise sharply. From the beginning of January to the end of November, the relevant authority had already received over 18,000 applications for conscientious objection.</p><a href="https://www.tagesschau.de/inland/gesellschaft/kriegsdienstverweigerer-130.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section></main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="1796803217865"></span>
+  <button type="button" class="refresh" id="refresh">
+    <span lang="de">↻ Jetzt aktualisieren</span><span lang="en">↻ Update now</span>
+  </button>
+  <span id="status" role="status"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+
+  // ── "Update now": starts the GitHub workflow, then waits for the new page ──
+  // The GitHub token is asked for once and kept only in this browser (localStorage),
+  // never in the published page.
+  var REPO = "nathan-h-le/daily-paper", KEY = "gh-token";
+  var btn = document.getElementById("refresh"), statusEl = document.getElementById("status");
+
+  function say(de, en) { statusEl.textContent = root.dataset.lang === "de" ? de : en; }
+
+  // What to tell the reader when GitHub refuses, and whether the saved token is bad.
+  // Returns {de: "...", en: "...", forget: true|false}.
+  // rateLimited: GitHub said no requests are left for now (X-RateLimit-Remaining: 0).
+  function explain(code, rateLimited) {
+    if ((code === 403 || code === 429) && rateLimited) return { de: "Zu viele Anfragen – bitte in einer Stunde erneut versuchen.", en: "Too many requests – please try again in an hour.", forget: false };
+    if (code === 403) return { de: "Token hat nicht das Recht „Actions: Read and write“ – bitte Token prüfen und neu eingeben.", en: "Token lacks the “Actions: Read and write” permission – check it and enter it again.", forget: true };
+    if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
+    if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
+    return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
+  }
+
+  // Reads the new page straight from the repository as soon as the workflow has pushed it,
+  // instead of waiting ~30 s more for GitHub Pages to publish it. Checks every 3 s.
+  function waitForNewPage(oldTs, token, started) {
+    var secs = Math.round((Date.now() - started) / 1000);
+    if (secs > 150) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    say("Neue Nachrichten werden geladen … " + secs + " s", "Fetching new headlines … " + secs + " s");
+    setTimeout(function () {
+      fetch("https://api.github.com/repos/" + REPO + "/contents/docs/index.html?ref=main", {
+        cache: "no-store",
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw+json" }
+      }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .catch(function () {   // API not reachable: fall back to the published page
+          return fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); });
+        })
+        .then(function (text) {
+          var m = text.match(/id="updated" data-ts="(\d+)"/);
+          if (m && +m[1] > oldTs) { document.open(); document.write(text); document.close(); }
+          else { waitForNewPage(oldTs, token, started); }
+        }).catch(function () { waitForNewPage(oldTs, token, started); });
+    }, 3000);
+  }
+
+  btn.addEventListener("click", function () {
+    var token = null;
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+    if (!token) {
+      token = (prompt(root.dataset.lang === "de"
+        ? "GitHub-Token einfügen (wird nur auf diesem Gerät gespeichert):"
+        : "Paste your GitHub token (saved on this device only):") || "").trim();
+      if (!token) return;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+    }
+    btn.disabled = true;
+    say("Wird gestartet …", "Starting …");
+    fetch("https://api.github.com/repos/" + REPO + "/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" })
+    }).then(function (r) {
+      if (r.status === 204) {
+        waitForNewPage(+document.getElementById("updated").dataset.ts, token, Date.now());
+        return;
+      }
+      var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");
+      if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      say(e.de, e.en);
+      btn.disabled = false;
+    }).catch(function () {
+      say("Keine Verbindung.", "No connection.");
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>

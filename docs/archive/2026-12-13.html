@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berlin Briefing</title>
+<meta name="apple-mobile-web-app-title" content="Berlin Briefing">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  summary {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  summary:active h3, details[open] h3 { color: var(--accent); }
+  .more { margin: -4px 0 0 36px; padding-bottom: 14px; animation: open .18s ease-out; }
+  .more p { margin: 0 0 8px; font: 16px/1.45 var(--serif); }
+  .more a { font: 600 13.5px var(--sans); color: var(--accent); text-decoration: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .refresh {
+    display: block; margin: 12px auto 0; font: 600 13px var(--sans); color: var(--ink);
+    background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; min-height: 36px; cursor: pointer;
+  }
+  .refresh:disabled { opacity: .55; cursor: default; }
+  #status:not(:empty) { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Berlin Briefing</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date"><span lang="de">Sonntag, 13. Dezember 2026</span><span lang="en">Sunday, 13 December 2026</span></p>
+</header>
+
+<main><section><h2><span lang="de">Berlin</span><span lang="en">Berlin</span></h2><ol start="1"><li><details><summary><h3 lang="de">Unfallfrei: 15-Jähriger fährt mit geklautem Bus durch Berlin</h3><h3 lang="en">Accident-free: 15-year-old drives a stolen bus through Berlin</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1797176340000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Spritztour mit einem geklauten Bus: Ein 15-Jähriger ist mit dem Fahrzeug am Samstag eine Stunde durch Berlin gefahren - unfallfrei.</p><p lang="en">A joyride in a stolen bus: a 15-year-old drove the vehicle around Berlin for an hour on Saturday – without causing any accidents.</p><a href="https://www.rbb24.de/panorama/beitrag/2026/12/reisebus-15-jaehriger-gestohlen-fahrt-durch-berlin-polizei.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Schöneberg: 22-Jähriger durch Stiche lebensgefährlich verletzt – Polizei ermittelt</h3><h3 lang="en">Schöneberg: 22-year-old man critically injured in stabbing – police are investigating</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1797159958000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">In Schöneberg ist ein 22-jähriger Mann in der Nacht durch mehrere Stiche lebensgefährlich verletzt worden. Die Blaulicht-News im Blog.</p><p lang="en">A 22-year-old man was critically injured after being stabbed several times in Schöneberg last night. The latest emergency news on the blog.</p><a href="https://www.morgenpost.de/berlin/article413876031/berlin-brandenburg-polizei-blaulicht-news-aktuell-stiche-opfer-toedlich-verletzt.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Flixbus auf Fahrt von Berlin kippt auf A24 um - Tote und Verletzte</h3><h3 lang="en">Flixbus overturns on the A24 whilst travelling from Berlin – fatalities and injuries</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1797177021000"></time></p></summary><div class="more"><p lang="de">Bei einem Unfall mit einem Flixbus auf der A24 in Mecklenburg-Vorpommern sind nach neuen Angaben zwei Menschen ums Leben gekommen, mehrere sind verletzt. Der Bus kam aus Berlin.</p><p lang="en">According to the latest reports, two people have died and several others have been injured in an accident involving a Flixbus on the A24 in Mecklenburg-Western Pomerania. The bus was travelling from Berlin.</p><a href="https://www.rbb24.de/panorama/beitrag/2026/12/flixbus-unfall-a24-hagenow-aus-berlin.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Feuer in Cottbuser Blechen-Carré: Verdacht auf Brandstiftung</h3><h3 lang="en">Fire at the Blechen-Carré in Cottbus: suspected arson</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1797169186000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><a href="https://www.rbb24.de/panorama/beitrag/2026/12/brand-blechen-carre-eine-person-verletzt-cottbus-brandenburg.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Mann stirbt bei Wohnungsbrand</h3><h3 lang="en">Man dies in flat fire</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1797171133000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">In der Küche einer Wohnung bricht ein Feuer aus. Die Einsatzkräfte finden bei ihrem Einsatz einen Mann.</p><p lang="en">A fire breaks out in the kitchen of a flat. The emergency services find a man whilst carrying out their operation.</p><a href="https://www.tagesspiegel.de/berlin/dpa-brande-mann-stirbt-bei-wohnungsbrand-16402704.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">FAQ: Warum gibt es noch kein Böllerverbot, obwohl viele es wollen?</h3><h3 lang="en">FAQ: Why hasn’t there been a ban on fireworks yet, even though many people want one?</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1797176252000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Seit Jahren gibt es Debatten um ein Feuerwerksverbot - und mittlerweile auch deutliche Mehrheiten dafür. Warum es trotzdem noch nicht Realität ist und wie es Realität werden könnte.</p><p lang="en">There have been debates about a ban on fireworks for years – and there are now clear majorities in favour of it. Why it has not yet become a reality, and how it could become one.</p><a href="https://www.rbb24.de/politik/beitrag/2026/12/berlin-brandenburg-boellerverbot-feuerwerk-silvester-faq.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Neue Doppelspitze: Berliner BSW setzt auf King und Lindemann</h3><h3 lang="en">New co-leadership: Berlin-based BSW puts its trust in King and Lindemann</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1797174812000"></time></p></summary><div class="more"><p lang="de">Alexander King (57) bleibt Co-Landeschef, neu an seiner Seite ist Alina Lindemann (32). Der Landesverband hatte zuletzt Austritte verkraften müssen.</p><p lang="en">Alexander King (57) remains co-regional leader, with Alina Lindemann (32) now joining him in the role. The regional association had recently had to cope with a number of resignations.</p><a href="https://www.morgenpost.de/berlin/article413936526/neue-doppelspitze-berliner-bsw-setzt-auf-king-und-lindemann.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Union-Frauen enttäuschen im letzten Heimspiel des Jahres</h3><h3 lang="en">Union women’s team disappoint in their final home match of the year</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1797175007000"></time></p></summary><div class="more"><p lang="de">Fünf Liga-Spiele in Folge ohne Sieg und die drei letzten sogar ohne eigenes Tor: Das Team von Marie-Louise Eta bleibt weiter deutlich hinter den eigenen Ansprüchen zurück.</p><p lang="en">Five league matches in a row without a win, and the last three without even scoring a goal: Marie-Louise Eta’s team continues to fall well short of its own expectations.</p><a href="https://www.tagesspiegel.de/sport/nur-00-gegen-schlusslicht-mainz-union-frauen-enttauschen-im-letzten-heimspiel-des-jahres-16402934.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Streit über Siegmund in Ost-Länderrunde – Aus für MPK-Ost?</h3><h3 lang="en">Controversy over Siegmund in the Eastern States’ Committee – Is this the end for MPK-Ost?</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1797153909000"></time></p></summary><div class="more"><p lang="de">Drei statt sechs? Die Regierungschefs der fünf Ost-Länder und Berlins treffen sich regelmäßig.</p><p lang="en">Three instead of six? The heads of government of the five eastern states and Berlin meet regularly.</p><a href="https://www.tagesspiegel.de/politik/dpa-ost-ministerprasidenten-streit-uber-siegmund-in-ost-landerrunde--aus-fur-mpk-ost-16401646.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Fahrplanwechsel: Diese Änderungen stehen in Berlin für Fahrgäste der S-Bahn an</h3><h3 lang="en">Timetable change: These changes are coming for S-Bahn passengers in Berlin</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1797151789000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Auf die Fahrgäste der Berliner S-Bahn und im Regionalverkehr warten mit dem Winterfahrplan ab heute diverse Neuerungen.</p><p lang="en">Passengers on Berlin’s S-Bahn and regional services can expect a number of changes with the winter timetable, which comes into effect today.</p><a href="https://www.morgenpost.de/berlin/article413903150/fahrplanwechsel-diese-aenderungen-stehen-in-berlin-fuer-fahrgaeste-der-s-bahn-an.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section><section><h2><span lang="de">Deutschland</span><span lang="en">Germany</span></h2><ol start="11"><li><details><summary><h3 lang="de">Die Linke beschließt Anti-AfD-Plan nach Siegmund-Wahl</h3><h3 lang="en">The Left adopts an anti-AfD plan following Siegmund’s election</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1797138212000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Die AfD gewinnt an Einfluss, die Linke sucht nach einer Antwort. Mit einem Antifaschismus-Plan will die Parteispitze verlorenes Terrain zurückgewinnen - vor allem im ländlichen Raum.</p><p lang="en">The AfD is gaining influence, whilst the Left is searching for a response. With an anti-fascism plan, the party leadership aims to regain lost ground – particularly in rural areas.</p><a href="https://www.tagesschau.de/inland/innenpolitik/linke-schwerdtner-pantisano-afd-siegmund-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Riesenrad-Defekt am Leipziger Weihnachtsmarkt: Etwa 100 Gäste saßen fest</h3><h3 lang="en">Ferris wheel breakdown at the Leipzig Christmas market: around 100 visitors were stranded</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1797162618000"></time></p></summary><div class="more"><p lang="de">Am Samstagabend fiel auf dem Augustusplatz nach bisherigen Erkenntnissen der Antrieb des Riesenrads aus, etwa 100 Fahrgäste mussten evakuiert werden.</p><p lang="en">According to current information, the drive system of the Ferris wheel on Augustusplatz failed on Saturday evening, and around 100 passengers had to be evacuated.</p><a href="https://www.berliner-zeitung.de/article/ausfall-am-leipziger-weihnachtsmarkt-etwa-100-gaeste-sassen-im-riesenrad-fest-10696728" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Hoof Nails: Der neue Nageltrend zum Jahr der Feuerziege: Soll das jetzt schön sein?</h3><h3 lang="en">Hoof Nails: The new nail trend for the Year of the Fire Goat: Is this supposed to be pretty?</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1797175174000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Wer Tabi-Boots liebt, dem gefällt vielleicht auch das: Hoof Nails erobern die sozialen Medien. War hier ein verwirrter Algorithmus am Werk?</p><p lang="en">If you love Tabi boots, you might also like this: Hoof Nails are taking social media by storm. Was a confused algorithm at work here?</p><a href="https://www.berliner-zeitung.de/article/hoof-nails-der-neue-nageltrend-zum-jahr-der-feuerziege-soll-das-jetzt-schoen-sein-10697302" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Heizen für viele Haushalte deutlich teurer als 2025</h3><h3 lang="en">Heating will be significantly more expensive for many households than in 2025</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1797158174000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Heizen ist in diesem Herbst deutlich teurer als vor einem Jahr: Besonders Haushalte mit Ölheizung müssen laut einer Verbraucheranalyse mehr bezahlen. Wärmepumpenbesitzer zahlen dagegen weniger.</p><p lang="en">Heating is significantly more expensive this autumn than it was a year ago: according to a consumer survey, households with oil-fired heating systems in particular are having to pay more. Owners of heat pumps, on the other hand, are paying less.</p><a href="https://www.tagesschau.de/wirtschaft/verbraucher/heizen-haushalte-teurer-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">AfD-Proteste: Jetzt müssen alle auf die Straße – auch die CDU</h3><h3 lang="en">AfD protests: Now everyone must take to the streets – including the CDU</h3><p class="meta"><span class="src">Spiegel</span><time data-ts="1797177540000"></time></p></summary><div class="more"><p lang="de">Am Samstag sind vergleichsweise wenig Menschen auf die Straße gegangen, um gegen die rechtsextreme Regierung in Magdeburg zu demonstrieren. Die Linken sollten aufhören, die CDU zu beschimpfen.</p><p lang="en">On Saturday, relatively few people took to the streets to demonstrate against the far-right government in Magdeburg. The Left should stop hurling abuse at the CDU.</p><a href="https://www.spiegel.de/politik/deutschland/afd-proteste-jetzt-muessen-alle-auf-die-strasse-auch-die-cdu-a-e02000f5-b52c-4c71-be74-5783bc90c6c2#ref=rss" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section></main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="1797177649312"></span>
+  <button type="button" class="refresh" id="refresh">
+    <span lang="de">↻ Jetzt aktualisieren</span><span lang="en">↻ Update now</span>
+  </button>
+  <span id="status" role="status"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+
+  // ── "Update now": starts the GitHub workflow, then waits for the new page ──
+  // The GitHub token is asked for once and kept only in this browser (localStorage),
+  // never in the published page.
+  var REPO = "nathan-h-le/daily-paper", KEY = "gh-token";
+  var btn = document.getElementById("refresh"), statusEl = document.getElementById("status");
+
+  function say(de, en) { statusEl.textContent = root.dataset.lang === "de" ? de : en; }
+
+  // What to tell the reader when GitHub refuses, and whether the saved token is bad.
+  // Returns {de: "...", en: "...", forget: true|false}.
+  // rateLimited: GitHub said no requests are left for now (X-RateLimit-Remaining: 0).
+  function explain(code, rateLimited) {
+    if ((code === 403 || code === 429) && rateLimited) return { de: "Zu viele Anfragen – bitte in einer Stunde erneut versuchen.", en: "Too many requests – please try again in an hour.", forget: false };
+    if (code === 403) return { de: "Token hat nicht das Recht „Actions: Read and write“ – bitte Token prüfen und neu eingeben.", en: "Token lacks the “Actions: Read and write” permission – check it and enter it again.", forget: true };
+    if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
+    if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
+    return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
+  }
+
+  // Reads the new page straight from the repository as soon as the workflow has pushed it,
+  // instead of waiting ~30 s more for GitHub Pages to publish it. Checks every 3 s.
+  function waitForNewPage(oldTs, token, started) {
+    var secs = Math.round((Date.now() - started) / 1000);
+    if (secs > 150) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    say("Neue Nachrichten werden geladen … " + secs + " s", "Fetching new headlines … " + secs + " s");
+    setTimeout(function () {
+      fetch("https://api.github.com/repos/" + REPO + "/contents/docs/index.html?ref=main", {
+        cache: "no-store",
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw+json" }
+      }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .catch(function () {   // API not reachable: fall back to the published page
+          return fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); });
+        })
+        .then(function (text) {
+          var m = text.match(/id="updated" data-ts="(\d+)"/);
+          if (m && +m[1] > oldTs) { document.open(); document.write(text); document.close(); }
+          else { waitForNewPage(oldTs, token, started); }
+        }).catch(function () { waitForNewPage(oldTs, token, started); });
+    }, 3000);
+  }
+
+  btn.addEventListener("click", function () {
+    var token = null;
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+    if (!token) {
+      token = (prompt(root.dataset.lang === "de"
+        ? "GitHub-Token einfügen (wird nur auf diesem Gerät gespeichert):"
+        : "Paste your GitHub token (saved on this device only):") || "").trim();
+      if (!token) return;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+    }
+    btn.disabled = true;
+    say("Wird gestartet …", "Starting …");
+    fetch("https://api.github.com/repos/" + REPO + "/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" })
+    }).then(function (r) {
+      if (r.status === 204) {
+        waitForNewPage(+document.getElementById("updated").dataset.ts, token, Date.now());
+        return;
+      }
+      var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");
+      if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      say(e.de, e.en);
+      btn.disabled = false;
+    }).catch(function () {
+      say("Keine Verbindung.", "No connection.");
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,4 +1,8 @@
 {
+ "https://taz.de/Infrastrukturprobleme-bei-der-BVG/!6239043/": [
+  1797537050.424281,
+  "Infrastrukturprobleme bei der BVG: Substanzielle Verbesserungen in Sicht"
+ ],
  "https://taz.de/Raeumungsklage-gegen-Habersaath-Mieter/!6238924/": [
   1797435095.231688,
   "Räumungsklage gegen Habersaath-Mieter: Abriss ohne Auszug"
@@ -7,14 +11,6 @@
   1797462582.296096,
   "Studierende und Pflegekräfte im Streik: Alle zusammen gegen den Sparkurs"
  ],
- "https://www.berliner-zeitung.de/article/9000-asylklagen-und-eilantraege-in-einem-jahr-jetzt-setzt-berlin-auf-ki-10704413": [
-  1797381363.865845,
-  "Fast 17 Monate bis zur Entscheidung – wie Berlin und Brandenburg Asylklagen beschleunigen wollen"
- ],
- "https://www.berliner-zeitung.de/article/explosion-in-serbien-ist-die-bundeswehr-vom-tnt-ausfall-betroffen-berlin-verweigert-die-antwort-10703005": [
-  1797381363.865845,
-  "Explosion in Serbien: Ist die Bundeswehr vom TNT-Ausfall betroffen? Berlin verweigert die Antwort"
- ],
  "https://www.berliner-zeitung.de/article/haushaltssperre-tafeln-vereine-sachsen-anhalt-10710896": [
   1797505729.850583,
   "Haushaltssperre in Sachsen-Anhalt: Erste Geldsorgen bei Tafeln und Vereinen"
@@ -22,6 +18,14 @@
  "https://www.berliner-zeitung.de/article/linken-kandidat-ahmed-abed-scheitert-bei-buergermeisterwahl-in-berlin-neukoelln-10709684": [
   1797462582.296096,
   "Linken-Kandidat Ahmed Abed scheitert bei Bürgermeisterwahl in Berlin-Neukölln"
+ ],
+ "https://www.berliner-zeitung.de/article/mietreform-moeblierte-wohnungen-untervermietung-berlin-10710830": [
+  1797537050.424281,
+  "Neue Mietregeln beschlossen: Doch wer mit fremdem Eigentum Geld verdient, kommt davon"
+ ],
+ "https://www.berliner-zeitung.de/article/protest-gegen-stromtrasse-fuer-dresdner-chipfabriken-12700-unterschriften-uebergeben-10711000": [
+  1797537050.424281,
+  "Protest gegen Stromtrasse für Dresdner Chipfabriken: 12.700 Unterschriften übergeben"
  ],
  "https://www.berliner-zeitung.de/article/raeumung-in-der-rigaer-94-3000-polizisten-fuer-vier-wohnungen-10708019": [
   1797462582.296096,
@@ -39,17 +43,9 @@
   1797505729.850583,
   "Mieter über die Linken-Pläne: „Hätte lieber nur eine bessere Hausverwaltung“"
  ],
- "https://www.morgenpost.de/berlin/article413898483/rigaer-strasse-94-berlins-krawallhaus-linksextreme-szene-darum-geht-es-fragen-antworten.html": [
-  1797381363.865845,
-  "Berlins bekanntestes Krawallhaus: Darum geht es bei der Rigaer Straße 94"
- ],
  "https://www.morgenpost.de/berlin/article413938764/berlin-brandenburg-polizei-blaulicht-feuerwehr-news-aktuell-16-dezember-feuer-restaurant-hackescher-markt.html": [
   1797435095.231688,
   "Hackescher Markt: Feuer wütet in Restaurant unter der S‑Bahn – enormer Schaden"
- ],
- "https://www.morgenpost.de/berlin/article413942389/bahn-ausbau-um-berlin-diese-projekte-kommen-voran-und-diese-stocken.html": [
-  1797381363.865845,
-  "Bahn-Ausbau um Berlin: Diese Projekte kommen voran – und diese stocken"
  ],
  "https://www.morgenpost.de/berlin/article413959479/berliner-feuerwehr-auto-steht-unweit-der-rigaer-strasse-in-flammen.html": [
   1797435095.231688,
@@ -75,9 +71,17 @@
   1797505729.850583,
   "S-Bahn mit Verspätungen und Ausfällen am Donnerstag – S3, S5, S7 und S75 betroffen"
  ],
- "https://www.morgenpost.de/berlin/wohnen/article413952735/dobrindt-bringt-gesetz-gegen-vergesellschaftung-von-wohnungen-ein.html": [
-  1797381363.865845,
-  "Dobrindt bringt Gesetz gegen Vergesellschaftung von Wohnungen ein"
+ "https://www.morgenpost.de/berlin/article413971792/verdacht-des-hausfriedensbruchs-polizei-erneut-in-der-rigaer-strasse.html": [
+  1797537050.424281,
+  "Verdacht des Hausfriedensbruchs: Polizei erneut in der Rigaer Straße"
+ ],
+ "https://www.morgenpost.de/berlin/article413975524/u6-sanierung-in-tegel-bvg-entdeckt-neue-maengel-beim-u-bahn-grossprojekt.html": [
+  1797537050.424281,
+  "„Missstände aufgedeckt“: Schon wieder Probleme bei U6-Sanierung in Tegel"
+ ],
+ "https://www.morgenpost.de/bezirke/neukoelln/article413973229/ahmed-abed-erlebt-wahlniederlage-in-neukoelln-linke-macht-hikel-schwere-vorwuerfe.html": [
+  1797537050.424281,
+  "Ahmed Abed erlebt Wahlniederlage in Neukölln: Linke macht Hikel schwere Vorwürfe"
  ],
  "https://www.morgenpost.de/bezirke/spandau/article413967468/nach-25-jahren-polizei-loest-cold-case-um-toetungsversuch-in-spandau.html": [
   1797462582.296096,
@@ -91,17 +95,17 @@
   1797505729.850583,
   "Nach Räumung der Rigaer Straße 94: Mehrere kleinere Brände in Friedrichshain"
  ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/flixbus-unfall-tote-fahrer-untersuchungshaft-berlin-hamburg.html": [
-  1797381363.865845,
-  "Flixbus-Fahrer nach tödlichem Busunfall in Untersuchungshaft"
+ "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-lichtenrade-polizei-explosion-wohnhaus-mehrfamilienhaus-schaden.html": [
+  1797537050.424281,
+  "Berlin-Lichtenrade: Heftige Detonation schleudert Tür in Wohnung"
  ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/lauchhammer-mieter-wohnblock-einsturzgefahr.html": [
-  1797381363.865845,
-  "Mieter in Lauchhammer dürfen für fünf Minuten zurück in ihre Wohnungen"
+ "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-polizei-flucht-kontrolle-schuesse-unfaelle.html": [
+  1797537050.424281,
+  "Mann flieht vor Polizeikontrolle - Schüsse und Unfälle"
  ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/oranienburg-bombenfund-entschaerfung-sachsenhausen-sperrkreis-havelwiesen.html": [
-  1797381363.865845,
-  "Oranienburg: Bombe entschärft - Sperrkreis wieder aufgehoben"
+ "https://www.rbb24.de/panorama/beitrag/2026/12/junge-woltersdorf-unfall-auto.html": [
+  1797537050.424281,
+  "Oder-Spree: 13-Jähriger bei Verkehrsunfall in Woltersdorf schwer verletzt"
  ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/polizei-illegale-boellerhaendler-feuerwerkskoerper-verdeckte-kaeufe-aktionen-berlin.html": [
   1797435095.231688,
@@ -111,13 +115,13 @@
   1797505729.850583,
   "Früherer Kinderarzt wegen mehrfachen Missbrauchs zu zwölf Jahren Haft verurteilt"
  ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/termin-raeumung-wohnungen-rigaer-strasse-94-polizei-berlin.html": [
-  1797381363.865845,
-  "Rigaer Straße 94: Vier Wohnungen geräumt - Polizei durchsucht Gebäude"
- ],
  "https://www.rbb24.de/politik/beitrag/2026/12/andreas-scheuer-ex-bundesverkehrsminister-geldstrafe-vorwurf-falschaussage-gericht.html": [
   1797505729.850583,
   "Maut-Prozess: Ex-Bundesverkehrsminister Scheuer wegen Falschaussage zu Bewährungsstrafe verurteilt"
+ ],
+ "https://www.rbb24.de/politik/beitrag/2026/12/berlin-mitte-bvv-christoph-keller-neuer-bezirksbuergermeister.html": [
+  1797537050.424281,
+  "Berlin: Christoph Keller ist neuer Bezirksbürgermeister von Mitte"
  ],
  "https://www.rbb24.de/politik/beitrag/2026/12/woidke-demmer-medienstaatsvertraege-sachsen-anhalt.html": [
   1797462582.296096,
@@ -135,13 +139,13 @@
   1797435095.231688,
   "Verdi fordert sieben Prozent mehr Geld für BVG-Beschäftigte"
  ],
- "https://www.spiegel.de/politik/deutschland/ulrich-siegmund-afd-die-erste-regierungserklaerung-und-was-sie-bedeutet-a-9f44c32e-40c4-4b9d-8e03-dca493597fed#ref=rss": [
-  1797381363.865845,
-  "Ulrich Siegmund (AfD): Die erste Regierungserklärung - und was sie bedeutet"
+ "https://www.spiegel.de/politik/deutschland/alexander-dobrindt-innenminister-schlaegt-neues-vorgehen-bei-pruefung-von-afd-verbotsantrag-vor-a-23071cf1-ed48-4f4c-8127-c7f75a95db10#ref=rss": [
+  1797537050.424281,
+  "Alexander Dobrindt: Innenminister schlägt neues Vorgehen bei Prüfung von AfD-Verbotsantrag vor"
  ],
- "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-siegmund-afd-regierungserklaerung-landtag-kritik-100.html": [
-  1797381363.865845,
-  "Breite Kritik an Siegmunds Regierungserklärung"
+ "https://www.tagesschau.de/inland/innenpolitik/bundestag-beschliesst-investitionspflicht-fuer-streaminganbieter-100.html": [
+  1797537050.424281,
+  "Bundestag beschließt Investitionspflicht für Streamingdienste"
  ],
  "https://www.tagesschau.de/inland/innenpolitik/schwesig-heil-spd-spitze-100.html": [
   1797435095.231688,
@@ -151,10 +155,6 @@
   1797505729.850583,
   "Schwesig stellt sich hinter Koalition und Kanzler"
  ],
- "https://www.tagesschau.de/inland/innenpolitik/steuerreform-108.html": [
-  1797381363.865845,
-  "Steuererleichterung und Arbeitsrecht: Regierung vertagt Reformen"
- ],
  "https://www.tagesschau.de/inland/innenpolitik/wohnungswirtschaft-vergesellschaftung-dobrindt-100.html": [
   1797462582.296096,
   "Wohnungswirtschaft begrüßt Pläne gegen Vergesellschaftungen"
@@ -162,6 +162,10 @@
  "https://www.tagesschau.de/inland/regional/niedersachsen/vw-chef-blume-weiterbetrieb-von-fabriken-moeglich-volkswagen,vw-aufsichtsrat-106.html": [
   1797435095.231688,
   "VW-Aufsichtsrat stimmt Audi-Werk in USA zu"
+ ],
+ "https://www.tagesschau.de/wirtschaft/finanzen/ezb-sitzung-leitzins-102.html": [
+  1797537050.424281,
+  "EZB hebt Leitzins zum dritten Mal an und erwartet mehr Inflation"
  ],
  "https://www.tagesschau.de/wirtschaft/weltwirtschaft/freihandelsabkommen-indien-auswirkungen-deutschland-100.html": [
   1797462582.296096,
@@ -187,17 +191,21 @@
   1797435095.231688,
   "Nach Räumungseinsatz sieben Wohnungen in Eigentümerhand"
  ],
- "https://www.tagesspiegel.de/berlin/dpa-linkes-szeneobjekt-polizeieinsatz-in-rigaer-94-beendet-16413896.html": [
-  1797381363.865845,
-  "Polizeieinsatz in „Rigaer 94“ beendet"
- ],
  "https://www.tagesspiegel.de/berlin/dpa-weihnachten-und-neujahr-ber-erwartet-rund-840000-reisende-uber-die-feiertage-16421182.html": [
   1797505729.850583,
   "BER erwartet rund 840.000 Reisende über die Feiertage"
  ],
+ "https://www.tagesspiegel.de/berlin/ein-absolutes-armutszeugnis-berliner-u-bahn-linie-u6-nach-tegel-konnte-noch-langer-gesperrt-bleiben-16423352.html": [
+  1797537050.424281,
+  "Berliner U-Bahn-Linie U6 nach Tegel könnte noch länger gesperrt bleiben"
+ ],
  "https://www.tagesspiegel.de/berlin/gibt-es-bald-wieder-streiks-bei-der-bvg-verdi-fordert-deutlich-mehr-gehalt-fur-berlins-bus-und-bahnfahrer-16414694.html": [
   1797435095.231688,
   "Verdi fordert deutlich mehr Gehalt für Berlins Bus- und Bahnfahrer"
+ ],
+ "https://www.tagesspiegel.de/gesellschaft/dpa-appell-prominente-fordern-afd-verbotsverfahren-sofort-vorbereiten-16421357.html": [
+  1797537050.424281,
+  "Prominente fordern: AfD-Verbotsverfahren sofort vorbereiten"
  ],
  "https://www.tagesspiegel.de/politik/dpa-gescheiterte-pkw-maut-urteil-im-prozess-gegen-ex-verkehrsminister-scheuer-erwartet-16419905.html": [
   1797505729.850583,
@@ -206,14 +214,6 @@
  "https://www.tagesspiegel.de/wissen/dpa-erkaltungszeit-rki-zahl-gemeldeter-grippe-falle-steigt-stark-16420927.html": [
   1797505729.850583,
   "RKI: Zahl gemeldeter Grippe-Fälle steigt stark"
- ],
- "https://www.zeit.de/politik/deutschland/2026-12/afd-rechtsextremismus-verfassungsschutz-verwaltungsgericht-koeln": [
-  1797381363.865845,
-  "Verfassungsschutz: 682 Seiten Material. Reicht das für ein AfD-Verbotsverfahren?"
- ],
- "https://www.zeit.de/politik/deutschland/2026-12/arztbesuch-gebuehren-gesundheitskommission-zuzahlungen": [
-  1797381363.865845,
-  "Reform der Krankenversicherung: Das System funktioniert nicht mehr"
  ],
  "https://www.zeit.de/politik/deutschland/2026-12/frauenhaeuser-sachsen-anhalt-afd-ulrich-siegmund-finanzierung-haushaltssperre": [
   1797462582.296096,

@@ -1,4 +1,8 @@
 {
+ "https://taz.de/Koalitionsverhandlungen-in-Berlin/!6236254/": [
+  1797748094.438903,
+  "Koalitionsverhandlungen in Berlin: Stoppt die SPD-Basis Rot-Grün-Rot?"
+ ],
  "https://taz.de/Raeumung-der-Rigaer-94/!6239872/": [
   1797675202.271484,
   "Räumung der Rigaer 94: In ihren Wohnungen eingeschlossen"
@@ -10,6 +14,10 @@
  "https://www.berliner-zeitung.de/article/afd-verbotsverfahren-die-laenderchefs-und-ihre-motive-10719152": [
   1797707555.22867,
   "AfD-Verbotsprüfung im Bundesrat: Die Parteien kämpfen für ihre Interessen, nicht für die Bürger"
+ ],
+ "https://www.berliner-zeitung.de/article/algaecytes-algenproduktion-neubrandenburg-75-millionen-10719259": [
+  1797748094.438903,
+  "Algen statt Heizkraftwerk: Neubrandenburg hofft auf Millioneninvestition"
  ],
  "https://www.berliner-zeitung.de/article/alle-gegen-trump-bringen-die-epstein-akten-das-kartenhaus-zu-fall-10716570": [
   1797623678.357385,
@@ -27,9 +35,17 @@
   1797675202.271484,
   "Mit 71 vor dem letzten Kraftakt: Der Chef der Taskforce A100 und sein Rennen gegen die Zeit"
  ],
+ "https://www.berliner-zeitung.de/article/rohingya-myanmar-voelkermord-10701630": [
+  1797748094.438903,
+  "Völkermord in Myanmar: „Facebook muss für seine Rolle beim Völkermord zur Rechenschaft gezogen werden“"
+ ],
  "https://www.berliner-zeitung.de/article/s-bahn-berlin-nord-sued-tunnel-zwei-wochen-gesperrt-und-das-ist-erst-der-anfang-10719008": [
   1797707555.22867,
   "S-Bahn Berlin: Nord-Süd-Tunnel zwei Wochen gesperrt – und das ist erst der Anfang"
+ ],
+ "https://www.berliner-zeitung.de/article/suizidale-empathie-am-tresen-eine-abrechnung-mit-meinen-liberalen-freundinnen-10683666": [
+  1797748094.438903,
+  "Suizidale Empathie am Tresen: Eine Abrechnung mit meinen liberalen Freundinnen"
  ],
  "https://www.berliner-zeitung.de/article/tor-premiere-in-england-ex-union-stuermer-ansah-trifft-fuer-neuen-klub-10719978": [
   1797747322.160728,
@@ -38,6 +54,10 @@
  "https://www.berliner-zeitung.de/article/wer-kann-schon-von-sich-sagen-dass-er-marlene-dietrich-nach-hause-begleitet-hat-10717068": [
   1797747322.160728,
   "Wer kann schon von sich sagen, dass er Marlene Dietrich nach Hause begleitet hat"
+ ],
+ "https://www.morgenpost.de/berlin/article413938764/berlin-brandenburg-polizei-blaulicht-feuerwehr-news-aktuell-19-dezember-charlottenburg-schuesse.html": [
+  1797748094.438903,
+  "Wieder Schüsse in Berlin: Mann in Charlottenburg angeschossen"
  ],
  "https://www.morgenpost.de/berlin/article413955578/schueler-machen-medien-der-grosse-projekttag-der-berliner-morgenpost.html": [
   1797747322.160728,
@@ -79,6 +99,10 @@
   1797623678.357385,
   "Der Eintritt im Schloss Charlottenburg wird teurer – „während Millionen in Neubau fließen“"
  ],
+ "https://www.morgenpost.de/bezirke/pankow/article413976359/berlin-pankow-bauarbeiten-m1-haelt-ab-montag-nicht-mehr-in-der-schoenhauser-allee.html": [
+  1797748094.438903,
+  "M1 hält ab Montag nicht mehr an wichtigem Bahnhof – und das ist erst der Anfang"
+ ],
  "https://www.morgenpost.de/bezirke/treptow-koepenick/article413976811/berlin-treptow-koepenick-geht-mit-einem-politischen-newcomer-in-die-zukunft.html": [
   1797747322.160728,
   "Treptow-Köpenick geht mit einem politischen Newcomer in die Zukunft"
@@ -86,6 +110,10 @@
  "https://www.rbb24.de/kultur/beitrag/2026/12/berlin-no-angels-weihnachtskonzert-uber-arena-lucy-diakovska.html": [
   1797675202.271484,
   "No Angels-Konzertkritik: \"Let It Snow\" um jeden Preis"
+ ],
+ "https://www.rbb24.de/kultur/beitrag/2026/12/berlin-partyszene-clubs-guenstigere-tickets-junge-menschen.html": [
+  1797748094.438903,
+  "Berliner Clubs wollen mehr junge Leute zum Feiern bewegen"
  ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-charlottenburg-schuesse-firmengelaende-schwerverletzter.html": [
   1797675202.271484,
@@ -115,9 +143,17 @@
   1797707555.22867,
   "2. Liga: Hertha BSC krönt perfektes Halbjahr bei St. Pauli"
  ],
+ "https://www.rbb24.de/sport/beitrag/2026/12/basketball-dbbl-marburg-alba-berlin-topduell-spielbericht.html": [
+  1797748094.438903,
+  "DBBL: Albas Basketballerinnen verlieren Topspiel-Krimi in Marburg"
+ ],
  "https://www.rbb24.de/sport/beitrag/2026/12/darts-wm-london-ally-pally-ricardo-pietreczko-erste-runde-sieg-daniel-klose.html": [
   1797747322.160728,
   "Darts-WM: Pietreczko als sechster Deutscher in Runde zwei"
+ ],
+ "https://www.rbb24.de/sport/beitrag/2026/12/eishockey-del-eisbaeren-berlin-nuernberg-ice-tigers.html": [
+  1797748094.438903,
+  "Eishockey: Eisbären siegen gegen Nürnberg"
  ],
  "https://www.rbb24.de/sport/beitrag/2026/12/energie-cottbus-sieg-gegen-kiel-analyse-.html": [
   1797707555.22867,
@@ -130,6 +166,10 @@
  "https://www.rbb24.de/sport/beitrag/2026/12/handball-bundesliga-fuechse-berlin-auswaertssieg-rhein-neckar-loewen-spielbericht.html": [
   1797747322.160728,
   "Bei Lichtlein-Comeback: Füchse überrollen Rhein-Neckar Löwen"
+ ],
+ "https://www.rbb24.de/sport/beitrag/2026/12/wasserspringen-berliner-tsc-zwillinge-marla-lotta.html": [
+  1797748094.438903,
+  "12-jährige Wasserspring-Zwillinge: \"Verbringe fast jede Sekunde mit ihr\""
  ],
  "https://www.spiegel.de/politik/deutschland/bundesrat-stimmt-fuer-kommission-die-afd-verbot-pruefen-soll-a-87f1e547-f3d2-4961-abf1-e0048267dcbc#ref=rss": [
   1797623678.357385,
@@ -191,6 +231,14 @@
   1797747322.160728,
   "Berliner Drugchecking: Fast jede zweite Probe auffällig"
  ],
+ "https://www.tagesspiegel.de/berlin/dpa-fussball-bundesliga-thorups-dritter-anlauf-union-will-fans-bescheren-16433752.html": [
+  1797748094.438903,
+  "Thorups dritter Anlauf: Union will Fans bescheren"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-gemeindetag-dobrindt-geht-anti-israel-demonstranten-scharf-an-16432922.html": [
+  1797748094.438903,
+  "Dobrindt geht Anti-Israel-Demonstranten scharf an"
+ ],
  "https://www.tagesspiegel.de/berlin/dpa-ice-rammt-auto-an-bahnubergang--ost-west-achse-vorerst-gesperrt-16429985.html": [
   1797675202.271484,
   "ICE rammt Auto an Bahnübergang – Ost-West-Achse vorerst gesperrt"
@@ -198,6 +246,10 @@
  "https://www.tagesspiegel.de/berlin/dpa-mann-mit-messer-in-berliner-supermarkt-verletzt-16431738.html": [
   1797707555.22867,
   "Mann muss nach Messerangriff im Supermarkt zur Not-OP"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-wiedereroffnung-2029-erinnerungsstatte-notaufnahmelager-marienfelde-wird-saniert-16433764.html": [
+  1797748094.438903,
+  "Erinnerungsstätte Notaufnahmelager Marienfelde wird saniert"
  ],
  "https://www.tagesspiegel.de/berlin/hochzeit-im-clan-milieu-berliner-polizei-beobachtet-trauung-in-neukolln--moschee-vorsitzender-distanziert-sich-16426652.html": [
   1797623678.357385,
@@ -235,8 +287,16 @@
   1797747322.160728,
   "Sachsen-Anhalt: CDU-Kommission in Sachsen-Anhalt berät ab Januar über Umgang mit AfD"
  ],
+ "https://www.zeit.de/politik/deutschland/2026-12/freie-waehler-bayern-fabian-mehring-sonja-rahm-hubert-aiwanger-gxe": [
+  1797748094.438903,
+  "Freie Wähler Bayern: Fabian Mehring und Sonja Rahm führen Freie Wähler als Doppelspitze"
+ ],
  "https://www.zeit.de/politik/deutschland/2026-12/spd-manuela-schwesig-hubertus-heil-alexander-hoffmann-boris-rhein-gxe": [
   1797675202.271484,
   "Koalition: Union mahnt designierte SPD-Spitze zu Zusammenarbeit"
+ ],
+ "https://www.zeit.de/politik/deutschland/2026-12/spd-parteispitze-manuela-schwesig-hubertus-heil-parteivorstand-bremen-gxe": [
+  1797748094.438903,
+  "SPD-Parteiführung: SPD nominiert unter anderem Andreas Bovenschulte als Parteivize"
  ]
 }

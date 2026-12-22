@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berlin Briefing</title>
+<meta name="apple-mobile-web-app-title" content="Berlin Briefing">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  summary {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  summary:active h3, details[open] h3 { color: var(--accent); }
+  .more { margin: -4px 0 0 36px; padding-bottom: 14px; animation: open .18s ease-out; }
+  .more p { margin: 0 0 8px; font: 16px/1.45 var(--serif); }
+  .more a { font: 600 13.5px var(--sans); color: var(--accent); text-decoration: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .refresh {
+    display: block; margin: 12px auto 0; font: 600 13px var(--sans); color: var(--ink);
+    background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; min-height: 36px; cursor: pointer;
+  }
+  .refresh:disabled { opacity: .55; cursor: default; }
+  #status:not(:empty) { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Berlin Briefing</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date"><span lang="de">Dienstag, 22. Dezember 2026</span><span lang="en">Tuesday, 22 December 2026</span></p>
+</header>
+
+<main><section><h2><span lang="de">Berlin</span><span lang="en">Berlin</span></h2><ol start="1"><li><details><summary><h3 lang="de">VBB-Chef Heuing sieht Bund beim Nahverkehr in der Pflicht</h3><h3 lang="en">VBB chief Heuing believes the federal government has a responsibility regarding local transport</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1797912129000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Der VBB-Chef sieht einen Widerspruch: Der Bund wirbt mit dem Deutschlandticket für Bus und Bahn, zugleich drohten vielerorts ausgedünnte Verbindungen. Was Heuing von der Bundesregierung fordert.</p><p lang="en">The head of the VBB sees a contradiction: whilst the federal government is promoting the Deutschlandticket for buses and trains, there are fears that services are set to be cut back in many places. What Heuing is calling for from the federal government.</p><a href="https://www.tagesspiegel.de/berlin/dpa-nahverkehr-vbb-chef-heuing-sieht-bund-beim-nahverkehr-in-der-pflicht-16442714.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Das Wetter zum Fest: Wolken und Regen statt weißer Weihnacht</h3><h3 lang="en">The weather for the festive season: clouds and rain instead of a white Christmas</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1797923060000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Von weißen Weihnachten müssen die Menschen in Berlin und Brandenburg wohl weiter träumen. Statt Schnee satt gibt es einen grauen Mix aus Wolken und Regen.</p><p lang="en">It seems the people of Berlin and Brandenburg will have to keep dreaming of a white Christmas. Instead of plenty of snow, there’s a grey mix of clouds and rain.</p><a href="https://www.tagesspiegel.de/berlin/dpa-vorhersage-das-wetter-zum-fest-wolken-und-regen-statt-weisser-weihnacht-16442851.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Straßenbahn M10 in Berlin: Strecke nach Jungfernheide kommt viel später – das ist das neue Datum</h3><h3 lang="en">The M10 tram in Berlin: the extension to Jungfernheide will be completed much later – here’s the new date</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1797939306000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Die Verlängerung der stark genutzten Linie M10 nach Charlottenburg verzögert sich weiter. Laut BVG-Ausschreibung soll die 3,7 Kilometer lange Trasse erst 2032 fertig sein.</p><p lang="en">The extension of the busy M10 line to Charlottenburg is facing further delays. According to the BVG’s tender, the 3.7-kilometre route is not due to be completed until 2032.</p><a href="https://www.berliner-zeitung.de/article/strassenbahn-m10-in-berlin-strecke-nach-jungfernheide-kommt-viel-spaeter-das-ist-das-neue-datum-10726734" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Messerangriff auf Mutter: Mann soll dauerhaft in Psychiatrie</h3><h3 lang="en">Knife attack on mother: Man to be placed in long-term psychiatric care</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1797938321000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Er soll seine Mutter ihm Wahn getötet haben. Jetzt beantragt die Staatsanwaltschaft, dass der 43-Jährige dauerhaft in eine Psychiatrie kommt.</p><p lang="en">He is alleged to have killed his mother in a fit of madness. The prosecution is now seeking to have the 43-year-old committed to a psychiatric hospital indefinitely.</p><a href="https://www.tagesspiegel.de/berlin/dpa-frau-starb-im-juli-messerangriff-auf-mutter-mann-soll-dauerhaft-in-psychiatrie-16444446.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Ein Grundstück in Köpenick sorgt für Zoff zwischen Bezirk und Senat</h3><h3 lang="en">A plot of land in Köpenick is causing a row between the borough and the Senate</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1797936288000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Ein großes Areal an der Wendenschloßstraße sorgt für einen offenen Konflikt. Pläne für Wohnungsbau bedrohen zahlreiche Gewerbebetriebe.</p><p lang="en">A large site on Wendenschloßstraße is at the centre of a public dispute. Plans for housing development are threatening numerous businesses.</p><a href="https://www.morgenpost.de/bezirke/treptow-koepenick/article413986754/berlin-ein-grundstueck-in-koepenick-sorgt-fuer-zoff-zwischen-bezirk-und-senat.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Unbekannte überfallen Geldtransporter und flüchten mit Beute</h3><h3 lang="en">Unidentified individuals raid a cash-in-transit van and make off with the loot</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1797940008000"></time></p></summary><div class="more"><p lang="de">Polizeieinsatz in Berlin-Moabit: Am Schultheiß-Quartier hat es einen Raubüberfall auf einen Geldtransporter gegeben. Der Bereich ist weiträumig abgesperrt.</p><p lang="en">Police operation in Berlin-Moabit: A cash-in-transit van has been robbed in the Schultheiß-Quartier. A wide area has been cordoned off.</p><a href="https://www.tagesspiegel.de/berlin/polizeieinsatz-am-berliner-schultheiss-quartier-unbekannte-uberfallen-geldtransporter-und-fluchten-mit-beute-16444559.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Ostprignitz-Ruppin: Großbrand in Neustadt (Dosse) gelöscht</h3><h3 lang="en">Ostprignitz-Ruppin: Major fire in Neustadt (Dosse) brought under control</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1797931913000"></time></p></summary><div class="more"><p lang="de">Das Feuer in einer Lagerhalle am Bahnhof in Neustadt (Dosse) ist gelöscht. Rund 60 Feuerwehrkräfte waren seit Montag im Einsatz.</p><p lang="en">The fire in a warehouse at the railway station in Neustadt (Dosse) has been extinguished. Around 60 firefighters had been on the scene since Monday.</p><a href="https://www.rbb24.de/panorama/beitrag/2026/12/neustadt-dosse-brand-lagerhaus-sperrung-bahn.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">„Finanzpolitische Bankrotterklärung“: Thüringer Landrätin tobt und wettert gegen Berlin</h3><h3 lang="en">“A declaration of financial bankruptcy”: Thuringian district administrator rages and rails against Berlin</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1797932136000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Dem Ilm-Kreis fehlt das Geld. Landrätin Petra Enders rechnet nun mit der Berliner Haushaltspolitik ab und steht mit ihrem Hilferuf aus Ostdeutschland längst nicht mehr allein.</p><p lang="en">The Ilm district is short of money. District Administrator Petra Enders is now taking issue with Berlin’s budgetary policy, and she is by no means alone in her plea for help from eastern Germany.</p><a href="https://www.berliner-zeitung.de/article/finanzpolitische-bankrotterklaerung-eine-thueringer-landraetin-probt-den-aufstand-gegen-berlin-10724468" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Frau stirbt nach Sturz beim Weihnachtssingen – so reagiert der Verein</h3><h3 lang="en">Woman dies after falling during Christmas carol singing – here’s how the society has responded</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1797933581000"></time></p></summary><div class="more"><p lang="de">Im Stadion von Ludwigsfelde stürzte eine Frau schwer. Ersthelfer und Sanitäter kämpften um ihr Leben, konnten die Frau aber nicht mehr retten.</p><p lang="en">A woman suffered a serious fall at the Ludwigsfelde stadium. First-aiders and paramedics fought to save her life, but were unable to save her.</p><a href="https://www.morgenpost.de/brandenburg/article414012874/frau-stirbt-nach-sturz-beim-weihnachtssingen-so-reagiert-der-verein.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Essen für Obdachlose im Estrel Berlin: Zander-Familie lädt zum 32. Mal ein</h3><h3 lang="en">Meals for the homeless at the Estrel Berlin: the Zander family hosts the event for the 32nd time</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1797926898000"></time></p></summary><div class="more"><a href="https://www.rbb24.de/panorama/beitrag/2026/12/berlin-neukoelln-estrel-hotel-essen-obdachlose-zander.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section><section><h2><span lang="de">Deutschland</span><span lang="en">Germany</span></h2><ol start="11"><li><details><summary><h3 lang="de">Verkehrswende: Deutsche Umwelthilfe fordert höhere Parkpreise in Innenstädten</h3><h3 lang="en">Transport revolution: German Environmental Aid calls for higher parking charges in city centres</h3><p class="meta"><span class="src">Zeit</span><time data-ts="1797928769000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Umweltschützer haben die Preise fürs Parken in deutschen Innenstädten als zu niedrig kritisiert. Städte »verramschten« kostbaren öffentlichen Raum.</p><p lang="en">Environmentalists have criticised parking charges in German city centres as being too low. They claim that cities are ‘giving away’ valuable public space.</p><a href="https://www.zeit.de/mobilitaet/2026-12/parkgebuehren-staedte-parken-kosten-deutsche-umwelthilfe-gxe" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">AfD-Verbot: Merz ist gegen Bund-Länder-Gruppe zur Prüfung eines AfD-Verbots</h3><h3 lang="en">Ban on the AfD: Merz opposes a federal-state working group to examine a ban on the AfD</h3><p class="meta"><span class="src">Zeit</span><time data-ts="1797923343000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Der Bundesrat hatte eine Bund-Länder-Gruppe beschlossen. Friedrich Merz spricht sich dagegen aus: Es werde so einen Arbeitskreis nicht geben, sagte er in einem Interview.</p><p lang="en">The Bundesrat had decided to set up a federal-state working group. Friedrich Merz has spoken out against this: ‘There will be no such working group,’ he said in an interview.</p><a href="https://www.zeit.de/politik/deutschland/2026-12/afd-verbot-friedrich-merz-bundesrat-cdu" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Bargeld bei Stromausfall: EZB-Aufseherin empfiehlt eine Reserve für den Notfall</h3><h3 lang="en">Cash during a power cut: ECB supervisor recommends keeping a reserve for emergencies</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1797930314000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Anneli Tuominen erwartet häufigere Ausfälle bei Bankdiensten. In Österreich nennt die Notenbank einen konkreten Richtwert für die Bargeldreserve.</p><p lang="en">Anneli Tuominen expects banking services to experience more frequent disruptions. In Austria, the central bank specifies a concrete target figure for the cash reserve.</p><a href="https://www.berliner-zeitung.de/article/bargeld-bei-stromausfall-ezb-aufseherin-empfiehlt-eine-reserve-fuer-den-notfall-10726965" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Trainsurfer zwingt Zug nach Rostock zum Halten: Bundespolizei warnt vor tödlichem Trend</h3><h3 lang="en">Train surfer forces train to Rostock to stop: Federal Police warn of deadly trend</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1797937985000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Ein Mann fuhr am Montag außen an einem Regionalexpress zwischen Schwerin und Rostock mit. Der Lokführer stoppte den Zug bei Blankenberg, der Trainsurfer verschwand.</p><p lang="en">On Monday, a man rode on the outside of a regional express train travelling between Schwerin and Rostock. The train driver stopped the train at Blankenberg, and the train surfer disappeared.</p><a href="https://www.berliner-zeitung.de/article/trainsurfer-regionalexpress-blankenberg-rostock-10727263" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Baden-Württemberg: Männer sollen Brandanschlag auf Rüstungsfirma geplant haben – Festnahmen</h3><h3 lang="en">Baden-Württemberg: Men are alleged to have planned an arson attack on an arms manufacturer – arrests made</h3><p class="meta"><span class="src">Spiegel</span><time data-ts="1797933000000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">In Baden-Württemberg sind zwei Männer festgenommen worden. Nach SPIEGEL-Informationen wird ihnen Agententätigkeit zu Sabotagezwecken vorgeworfen.</p><p lang="en">Two men have been arrested in Baden-Württemberg. According to information obtained by SPIEGEL, they are accused of acting as agents with the aim of carrying out acts of sabotage.</p><a href="https://www.spiegel.de/politik/deutschland/baden-wuerttemberg-maenner-sollen-brandanschlag-auf-ruestungsfirma-geplant-haben-festnahmen-a-cca84088-21cf-44da-b4db-db32701014ce#ref=rss" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section></main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="1797940430301"></span>
+  <button type="button" class="refresh" id="refresh">
+    <span lang="de">↻ Jetzt aktualisieren</span><span lang="en">↻ Update now</span>
+  </button>
+  <span id="status" role="status"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+
+  // ── "Update now": starts the GitHub workflow, then waits for the new page ──
+  // The GitHub token is asked for once and kept only in this browser (localStorage),
+  // never in the published page.
+  var REPO = "nathan-h-le/daily-paper", KEY = "gh-token";
+  var btn = document.getElementById("refresh"), statusEl = document.getElementById("status");
+
+  function say(de, en) { statusEl.textContent = root.dataset.lang === "de" ? de : en; }
+
+  // What to tell the reader when GitHub refuses, and whether the saved token is bad.
+  // Returns {de: "...", en: "...", forget: true|false}.
+  // rateLimited: GitHub said no requests are left for now (X-RateLimit-Remaining: 0).
+  function explain(code, rateLimited) {
+    if ((code === 403 || code === 429) && rateLimited) return { de: "Zu viele Anfragen – bitte in einer Stunde erneut versuchen.", en: "Too many requests – please try again in an hour.", forget: false };
+    if (code === 403) return { de: "Token hat nicht das Recht „Actions: Read and write“ – bitte Token prüfen und neu eingeben.", en: "Token lacks the “Actions: Read and write” permission – check it and enter it again.", forget: true };
+    if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
+    if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
+    return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
+  }
+
+  // Reads the new page straight from the repository as soon as the workflow has pushed it,
+  // instead of waiting ~30 s more for GitHub Pages to publish it. Checks every 3 s.
+  function waitForNewPage(oldTs, token, started) {
+    var secs = Math.round((Date.now() - started) / 1000);
+    if (secs > 150) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    say("Neue Nachrichten werden geladen … " + secs + " s", "Fetching new headlines … " + secs + " s");
+    setTimeout(function () {
+      fetch("https://api.github.com/repos/" + REPO + "/contents/docs/index.html?ref=main", {
+        cache: "no-store",
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw+json" }
+      }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .catch(function () {   // API not reachable: fall back to the published page
+          return fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); });
+        })
+        .then(function (text) {
+          var m = text.match(/id="updated" data-ts="(\d+)"/);
+          if (m && +m[1] > oldTs) { document.open(); document.write(text); document.close(); }
+          else { waitForNewPage(oldTs, token, started); }
+        }).catch(function () { waitForNewPage(oldTs, token, started); });
+    }, 3000);
+  }
+
+  btn.addEventListener("click", function () {
+    var token = null;
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+    if (!token) {
+      token = (prompt(root.dataset.lang === "de"
+        ? "GitHub-Token einfügen (wird nur auf diesem Gerät gespeichert):"
+        : "Paste your GitHub token (saved on this device only):") || "").trim();
+      if (!token) return;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+    }
+    btn.disabled = true;
+    say("Wird gestartet …", "Starting …");
+    fetch("https://api.github.com/repos/" + REPO + "/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" })
+    }).then(function (r) {
+      if (r.status === 204) {
+        waitForNewPage(+document.getElementById("updated").dataset.ts, token, Date.now());
+        return;
+      }
+      var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");
+      if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      say(e.de, e.en);
+      btn.disabled = false;
+    }).catch(function () {
+      say("Keine Verbindung.", "No connection.");
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>

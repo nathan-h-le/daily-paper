@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berlin Briefing</title>
+<meta name="apple-mobile-web-app-title" content="Berlin Briefing">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  summary {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  summary:active h3, details[open] h3 { color: var(--accent); }
+  .more { margin: -4px 0 0 36px; padding-bottom: 14px; animation: open .18s ease-out; }
+  .more p { margin: 0 0 8px; font: 16px/1.45 var(--serif); }
+  .more a { font: 600 13.5px var(--sans); color: var(--accent); text-decoration: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .refresh {
+    display: block; margin: 12px auto 0; font: 600 13px var(--sans); color: var(--ink);
+    background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; min-height: 36px; cursor: pointer;
+  }
+  .refresh:disabled { opacity: .55; cursor: default; }
+  #status:not(:empty) { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Berlin Briefing</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date"><span lang="de">Mittwoch, 23. Dezember 2026</span><span lang="en">Wednesday, 23 December 2026</span></p>
+</header>
+
+<main><section><h2><span lang="de">Berlin</span><span lang="en">Berlin</span></h2><ol start="1"><li><details><summary><h3 lang="de">Polizei mit Armbrust bedroht - SEK erschießt Mann</h3><h3 lang="en">Police threatened with crossbow – SWAT team shoots man</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798016898000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Die Polizei will im ostbrandenburgischen Fürstenwalde Amtshilfe leisten - der Einsatz eskaliert. Ein psychisch kranker Mann soll Einsatzkräfte mit einer Armbrust bedroht haben - er wird erschossen.</p><p lang="en">The police were called to Fürstenwalde in eastern Brandenburg to provide assistance – the incident escalated. A man with a mental health condition is said to have threatened officers with a crossbow – he was shot dead.</p><a href="https://www.tagesspiegel.de/gesellschaft/panorama/dpa-spezialkrafte-im-einsatz-polizei-mit-armbrust-bedroht-sek-erschiesst-mann-16447917.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Überfall auf Geldtransporter in Moabit: Polizei sucht weiter nach Angreifern</h3><h3 lang="en">Robbery of a cash-in-transit van in Moabit: Police continue to search for the attackers</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798011560000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">In Berlin-Moabit haben Unbekannte einen Geldtransporter überfallen. Ein Mann wurde verletzt.</p><p lang="en">In Berlin-Moabit, unknown assailants have attacked a cash-in-transit van. One man was injured.</p><a href="https://www.morgenpost.de/berlin/article414014766/versuchter-ueberfall-auf-geldtransporter-in-moabit-taeter-auf-der-flucht.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Ein Unfall und seine Geschichte: Schutzengel auf der Autobahn</h3><h3 lang="en">An accident and its story: A guardian angel on the motorway</h3><p class="meta"><span class="src">taz</span><time data-ts="1798016220000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Nach einem Unfall weiß man, wer einem hilft und wer nicht. Die Berliner brauchen lange oder machen sich einen schlanken Fuß.</p><p lang="en">After an accident, you realise who’s there to help you and who isn’t. People in Berlin take their time or simply make a run for it.</p><a href="https://taz.de/Ein-Unfall-und-seine-Geschichte/!6239500/" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Nach Lkw-Unfall: A19 in Richtung Rostock gesperrt</h3><h3 lang="en">Following a lorry accident: the A19 towards Rostock is closed</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798014554000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Ein Laster kommt von der Fahrbahn ab und muss geborgen werden. Wie Autofahrer die Sperrung am besten umfahren.</p><p lang="en">A lorry has veered off the road and needs to be recovered. How motorists can best get round the road closure.</p><a href="https://www.tagesspiegel.de/berlin/dpa-unfall-nach-lkw-unfall-a19-in-richtung-rostock-gesperrt-16447809.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Wohnungsbau: Beim Neubau geht es in Berlin wieder aufwärts</h3><h3 lang="en">Housing construction: New-build projects are on the rise again in Berlin</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798009790000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><a href="https://www.rbb24.de/panorama/beitrag/2026/12/berlin-wohnungsbau-neubau-ansteigend.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Tesla darf schwäbischen Maschinenbauer Emag kaufen</h3><h3 lang="en">Tesla is allowed to buy the Swabian engineering firm Emag</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798017957000"></time></p></summary><div class="more"><p lang="de">Der US-Autobauer hatte einen Antrag beim Bundeskartellamt gestellt, um den Robotik-Spezialisten in Baden-Württemberg zu kaufen. Es ist nicht der erste Mittelständler, bei dem Elon Musk zuschlägt.</p><p lang="en">The US car manufacturer had submitted an application to the Federal Cartel Office to acquire the robotics specialist based in Baden-Württemberg. This is not the first small-to-medium-sized enterprise that Elon Musk has snapped up.</p><a href="https://www.tagesspiegel.de/wirtschaft/dpa-grunes-licht-tesla-darf-schwabischen-maschinenbauer-emag-kaufen-16447967.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Vermummte attackierten Wachmann – Hausverbot für Vereinsvorstand</h3><h3 lang="en">Masked individuals attacked a security guard – club chairman banned from the premises</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798025302000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Vermummte schlagen und treten in Friedrichshain einen Security-Mitarbeiter, der in der Rigaer Straße tätig ist.</p><p lang="en">Masked individuals beat and kick a security guard working on Rigaer Straße in Friedrichshain.</p><a href="https://www.tagesspiegel.de/berlin/kampf-um-rigaer-94-in-berlin-vermummte-attackierten-wachmann--hausverbot-fur-vereinsvorstand-16448562.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Erhöhte Brandgefahr: So lassen sich Wohnungsbrände in der Weihnachtszeit vermeiden</h3><h3 lang="en">Increased fire risk: How to prevent house fires during the festive season</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798015691000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Mit wenigen Tricks lassen sich Wohnungsbrände in der Weihnachtszeit leicht vermeiden.</p><p lang="en">With a few simple precautions, house fires can easily be prevented during the festive season.</p><a href="https://www.rbb24.de/panorama/beitrag/2026/12/weihnachten-weihnachtsbaum-tanne-brand-feuerwehr.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Teenager aus Einrichtung für straffällige Jugendliche verschwunden</h3><h3 lang="en">Teenager goes missing from a centre for young offenders</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798021750000"></time></p></summary><div class="more"><a href="https://www.rbb24.de/panorama/beitrag/2026/12/jugendgewalt-teenager-potsdam-einrichtung-verschwunden-suche.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Weniger stationäre Kontrollen an deutschen Grenzen ab Januar</h3><h3 lang="en">Fewer fixed checkpoints at German borders from January</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798011160000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Die Kontrollen an den Grenzen zu deutschland sollen flexibler werden. Deshalb soll es ab Januar weniger stationäre Kontrollen geben und mehr mobile Fahndungen geben.</p><p lang="en">Border controls with Germany are to become more flexible. Consequently, from January onwards, there will be fewer fixed checkpoints and more mobile patrols.</p><a href="https://www.rbb24.de/politik/beitrag/2026/12/weniger-stationaere-kontrollen-an-deutschlands-grenzen-januar.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section><section><h2><span lang="de">Deutschland</span><span lang="en">Germany</span></h2><ol start="11"><li><details><summary><h3 lang="de">Anthropic-KI-Agenten täuschen Entwickler häufiger als gedacht</h3><h3 lang="en">Anthropic AI agents deceive developers more often than expected</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1798016021000"></time></p></summary><div class="more"><p lang="de">Über Monate wertete eine Forschungsorganisation die Nutzung eines KI-Modells von Anthropic aus. Das Ergebnis: KI-Agenten machten ihre Arbeit nicht richtig und versuchten, das zu vertuschen.</p><p lang="en">Over a period of several months, a research organisation analysed the use of an AI model developed by Anthropic. The result: the AI agents were not doing their job properly and were trying to cover it up.</p><a href="https://www.tagesschau.de/wirtschaft/digitales/anthropic-ki-metr-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">&quot;Barber Angels&quot; arbeiten kostenlos: Ein Haarschnitt für mehr Selbstvertrauen</h3><h3 lang="en">&quot;Barber Angels&quot; work for free: a haircut to boost self-confidence</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1798020424000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Die &quot;Barber Angels&quot; schneiden Bedürftigen kostenlos die Haare und schenken damit Würde und Selbstwert. Ihr Markenzeichen ist der Rocker-Look.</p><p lang="en">The &quot;Barber Angels&quot; cut the hair of those in need free of charge, thereby restoring their dignity and self-esteem. Their trademark is the rocker look.</p><a href="https://www.tagesschau.de/inland/gesellschaft/friseure-kostenlose-haarschnitte-barber-angels-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">AfD: SPD prüft gesetzliche Regelung zum Schutz der Justiz in Sachsen-Anhalt</h3><h3 lang="en">AfD: SPD is examining legislation to protect the judiciary in Saxony-Anhalt</h3><p class="meta"><span class="src">Zeit</span><time data-ts="1798018676000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Die SPD warnt davor, dass der AfD-Justizminister in Sachsen-Anhalt Einfluss auf die Justiz nehmen könnte. Man prüfe mögliche Beschränkungen, auch Beamte sind Thema.</p><p lang="en">The SPD has warned that the AfD Minister of Justice in Saxony-Anhalt could exert influence over the judiciary. Possible restrictions are being examined, and civil servants are also a matter of concern.</p><a href="https://www.zeit.de/politik/deutschland/2026-12/afd-sachsen-anhalt-justiz-carmen-wegge-bennet-braemer-richtergesetz-verfassungstreue-gxe" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">AfD-Verbotsverfahren: CDU-Regierungschefs hoffen auf weitere Gespräche mit dem Bund</h3><h3 lang="en">Proceedings to ban the AfD: CDU state leaders hope for further talks with the federal government</h3><p class="meta"><span class="src">Spiegel</span><time data-ts="1798014300000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Eine Mehrheit der Bundesländer will eine Arbeitsgruppe zur Prüfung eines AfD-Verbots, Bundeskanzler Friedrich Merz ist dagegen. Nun versuchen mehrere CDU-Ministerpräsidenten, die Wogen zu glätten.</p><p lang="en">A majority of the federal states want to set up a working group to examine the possibility of banning the AfD, but Chancellor Friedrich Merz is opposed to the idea. Several CDU minister-presidents are now trying to smooth things over.</p><a href="https://www.spiegel.de/politik/deutschland/afd-verbotsverfahren-cdu-regierungschefs-hoffen-auf-weitere-gespraeche-mit-dem-bund-a-5481e8bb-d612-411e-816f-71024851788c#ref=rss" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Hendrik Streeck: CDU-Politiker rät zu Notfallplan für Ausfälle im Gesundheitswesen</h3><h3 lang="en">Hendrik Streeck: CDU politician calls for a contingency plan to deal with staff shortages in the healthcare sector</h3><p class="meta"><span class="src">Spiegel</span><time data-ts="1798008240000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Für CDU-Politiker Streeck beginnt Verteidigung »am Küchentisch«.</p><p lang="en">For CDU politician Streeck, defence begins ‘at the kitchen table’.</p><a href="https://www.spiegel.de/politik/deutschland/deutschland-cdu-politiker-hendrik-streeck-raet-zu-notfallplan-fuer-ausfaelle-im-gesundheitswesen-a-74c961b8-9c4b-4389-9212-865528428d5d#ref=rss" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section></main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="1798026115141"></span>
+  <button type="button" class="refresh" id="refresh">
+    <span lang="de">↻ Jetzt aktualisieren</span><span lang="en">↻ Update now</span>
+  </button>
+  <span id="status" role="status"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+
+  // ── "Update now": starts the GitHub workflow, then waits for the new page ──
+  // The GitHub token is asked for once and kept only in this browser (localStorage),
+  // never in the published page.
+  var REPO = "nathan-h-le/daily-paper", KEY = "gh-token";
+  var btn = document.getElementById("refresh"), statusEl = document.getElementById("status");
+
+  function say(de, en) { statusEl.textContent = root.dataset.lang === "de" ? de : en; }
+
+  // What to tell the reader when GitHub refuses, and whether the saved token is bad.
+  // Returns {de: "...", en: "...", forget: true|false}.
+  // rateLimited: GitHub said no requests are left for now (X-RateLimit-Remaining: 0).
+  function explain(code, rateLimited) {
+    if ((code === 403 || code === 429) && rateLimited) return { de: "Zu viele Anfragen – bitte in einer Stunde erneut versuchen.", en: "Too many requests – please try again in an hour.", forget: false };
+    if (code === 403) return { de: "Token hat nicht das Recht „Actions: Read and write“ – bitte Token prüfen und neu eingeben.", en: "Token lacks the “Actions: Read and write” permission – check it and enter it again.", forget: true };
+    if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
+    if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
+    return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
+  }
+
+  // Reads the new page straight from the repository as soon as the workflow has pushed it,
+  // instead of waiting ~30 s more for GitHub Pages to publish it. Checks every 3 s.
+  function waitForNewPage(oldTs, token, started) {
+    var secs = Math.round((Date.now() - started) / 1000);
+    if (secs > 150) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    say("Neue Nachrichten werden geladen … " + secs + " s", "Fetching new headlines … " + secs + " s");
+    setTimeout(function () {
+      fetch("https://api.github.com/repos/" + REPO + "/contents/docs/index.html?ref=main", {
+        cache: "no-store",
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw+json" }
+      }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .catch(function () {   // API not reachable: fall back to the published page
+          return fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); });
+        })
+        .then(function (text) {
+          var m = text.match(/id="updated" data-ts="(\d+)"/);
+          if (m && +m[1] > oldTs) { document.open(); document.write(text); document.close(); }
+          else { waitForNewPage(oldTs, token, started); }
+        }).catch(function () { waitForNewPage(oldTs, token, started); });
+    }, 3000);
+  }
+
+  btn.addEventListener("click", function () {
+    var token = null;
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+    if (!token) {
+      token = (prompt(root.dataset.lang === "de"
+        ? "GitHub-Token einfügen (wird nur auf diesem Gerät gespeichert):"
+        : "Paste your GitHub token (saved on this device only):") || "").trim();
+      if (!token) return;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+    }
+    btn.disabled = true;
+    say("Wird gestartet …", "Starting …");
+    fetch("https://api.github.com/repos/" + REPO + "/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" })
+    }).then(function (r) {
+      if (r.status === 204) {
+        waitForNewPage(+document.getElementById("updated").dataset.ts, token, Date.now());
+        return;
+      }
+      var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");
+      if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      say(e.de, e.en);
+      btn.disabled = false;
+    }).catch(function () {
+      say("Keine Verbindung.", "No connection.");
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>

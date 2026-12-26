@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berlin Briefing</title>
+<meta name="apple-mobile-web-app-title" content="Berlin Briefing">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  summary {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  summary:active h3, details[open] h3 { color: var(--accent); }
+  .more { margin: -4px 0 0 36px; padding-bottom: 14px; animation: open .18s ease-out; }
+  .more p { margin: 0 0 8px; font: 16px/1.45 var(--serif); }
+  .more a { font: 600 13.5px var(--sans); color: var(--accent); text-decoration: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .refresh {
+    display: block; margin: 12px auto 0; font: 600 13px var(--sans); color: var(--ink);
+    background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; min-height: 36px; cursor: pointer;
+  }
+  .refresh:disabled { opacity: .55; cursor: default; }
+  #status:not(:empty) { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Berlin Briefing</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date"><span lang="de">Samstag, 26. Dezember 2026</span><span lang="en">Saturday, 26 December 2026</span></p>
+</header>
+
+<main><section><h2><span lang="de">Berlin</span><span lang="en">Berlin</span></h2><ol start="1"><li><details><summary><h3 lang="de">Nur 16 Kilometer Radwege - Berlin verpasst Ziel weit</h3><h3 lang="en">Just 16 kilometres of cycle paths – Berlin falls well short of its target</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798271130000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Eigentlich wollte der scheidende schwarz-rote Senat mehr Kilometer Radwege bauen als die Vorgängerregierung.</p><p lang="en">In fact, the outgoing CDU-SPD Senate wanted to build more kilometres of cycle paths than the previous government.</p><a href="https://www.rbb24.de/panorama/beitrag/2026/12/fahrradwege-berlin-ziel-2026-verpasst.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Mann aus Berlin in Therme in Bad Saarow durch Schüsse verletzt</h3><h3 lang="en">Man from Berlin injured by gunshots at the thermal baths in Bad Saarow</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798281060000"></time></p></summary><div class="more"><p lang="de">In der Therme in Bad Saarow in Brandenburg ist am späten Freitagabend ein 25-jähriger Mann aus Berlin durch mehrere Schüsse schwer verletzt worden.</p><p lang="en">Late on Friday evening, a 25-year-old man from Berlin was seriously injured after being shot several times at the thermal baths in Bad Saarow, Brandenburg.</p><a href="https://www.rbb24.de/panorama/beitrag/2026/12/schuesse-auf-berliner-in-therme-bad-saarow.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Mildes, aber sehr tristes Wetter in Berlin und Brandenburg</h3><h3 lang="en">Mild but very dreary weather in Berlin and Brandenburg</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798282636000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><a href="https://www.rbb24.de/panorama/beitrag/2026/12/wetter-mild-weihnachstfeiertage-berlin-brandenburg-12-grad.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Berlinale hält an Ticketpreisen fest</h3><h3 lang="en">Berlinale sticks to its ticket prices</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798268462000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Gute Nachricht für Filmliebhaber: In wenigen Wochen beginnen die Filmfestspiele in Berlin. Wann der Ticketvorverkauf beginnt.</p><p lang="en">Good news for film lovers: the Berlin Film Festival is due to start in a few weeks’ time. When does ticket sales begin?</p><a href="https://www.tagesspiegel.de/berlin/dpa-filmfestspiele-berlinale-halt-an-ticketpreisen-fest-16452929.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Besonderer Service für Bürger: Bezirk testet Anfang 2027 das mobile Bürgeramt</h3><h3 lang="en">A special service for residents: the borough is to trial the mobile citizens’ service centre in early 2027</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798270500000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Im Januar erprobt Treptow-Köpenick an zwei Standorten ein mobiles Serviceangebot. Das müssen interessierte Bürger dazu wissen.</p><p lang="en">In January, Treptow-Köpenick is trialling a mobile service at two locations. Here’s what interested residents need to know.</p><a href="https://www.morgenpost.de/bezirke/treptow-koepenick/article414012386/berlin-besonderer-service-fuer-buerger-bezirk-testet-anfang-2027-das-mobile-buergeramt.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Täter sollen in Bademänteln aus der Therme geflüchtet sein</h3><h3 lang="en">The perpetrators are said to have fled the spa in their bathrobes</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798277688000"></time></p></summary><div class="more"><p lang="de">Am ersten Weihnachtsfeiertag wurden in einem Bad in Bad Saarow Schüsse auf einen Gast abgegeben. Der 25-jährige Berliner wurde schwer verletzt, die Mordkommission ermittelt.</p><p lang="en">On Christmas Day, shots were fired at a guest at a spa in Bad Saarow. The 25-year-old man from Berlin was seriously injured; the homicide squad is investigating.</p><a href="https://www.tagesspiegel.de/potsdam/brandenburg/schusse-in-therme-in-bad-saarow-tater-sollen-in-bademanteln-gefluchtet-sein-16453235.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Kosmischer Jahresrückblick 2026 in Berlin und Brandenburg</h3><h3 lang="en">Cosmic Review of 2026 in Berlin and Brandenburg</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798280528000"></time></p></summary><div class="more"><p lang="de">Neben der spektakulären Sonnenfinsternis verzauberten auch andere Himmelsphänomene die Region.</p><p lang="en">As well as the spectacular solar eclipse, other celestial phenomena also captivated the region.</p><a href="https://www.rbb24.de/panorama/beitrag/2026/12/bildergalerie-himmel-sonnenfinsternis-hera-mission-berlin-brandenburg-2026.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Berlins CDU-Chef Evers warnt vor Folgen von Rot-Grün-Rot</h3><h3 lang="en">Berlin’s CDU leader Evers warns of the consequences of a Red-Green-Red coalition</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798272082000"></time></p></summary><div class="more"><p lang="de">Berlins CDU-Chef Stefan Evers befürchtet wirtschaftliche Rückschläge durch Rot-Grün-Rot. Schon jetzt seien Investitionen aufgeschoben und Kredite zurückgestellt worden.</p><p lang="en">Berlin’s CDU leader, Stefan Evers, fears economic setbacks as a result of the Red-Green-Red coalition. He says investments have already been postponed and loans put on hold.</p><a href="https://www.tagesspiegel.de/berlin/dpa-berlins-cdu-chef-evers-warnt-vor-folgen-von-rot-grun-rot-16453144.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Berlins ältester Kartenladen steht vor dem Aus und sucht dringend einen Retter</h3><h3 lang="en">Berlin’s oldest map shop is on the brink of closure and is urgently seeking a saviour</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798282800000"></time></p></summary><div class="more"><p lang="de">Seit 1742 verkauft Schropp Landkarten, im März soll Schluss sein. Doch es gibt Interessenten.</p><p lang="en">Schropp has been selling maps since 1742, but is set to close in March. However, there are interested parties.</p><a href="https://www.morgenpost.de/bezirke/charlottenburg-wilmersdorf/article414028249/berlin-charlottenburg-285-jahre-alter-traditionsladen-schropp-hofft-auf-wunder.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Fußfessel schlägt Alarm – Polizei überprüft Gefährderin</h3><h3 lang="en">Ankle monitor triggers an alarm – police check on a woman deemed a threat</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798241184000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Polizisten in Berlin rücken nach dem Alarm einer Fußfessel aus und überprüfen eine Frau. Warum der Vorfall für die Gefährderin zunächst keine Konsequenzen hatte.</p><p lang="en">Police officers in Berlin were called out following an alarm triggered by an electronic tag and checked a woman. Why the incident initially had no consequences for the woman in question.</p><a href="https://www.tagesspiegel.de/berlin/dpa-berlin-fussfessel-schlagt-alarm--polizei-uberpruft-gefahrderin-16452884.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section><section><h2><span lang="de">Deutschland</span><span lang="en">Germany</span></h2><ol start="11"><li><details><summary><h3 lang="de">Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China</h3><h3 lang="en">Artificial intelligence: Wildberger warns against dependence on the US and China</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1798266082000"></time></p></summary><div class="more"><p lang="de">Bei KI-Entwicklung legen die USA und China ein hohes Tempo vor. Digitalminister Wildberger warnte aber davor, durch zu viel Regulierung die Entwicklung in Europa auszubremsen.</p><p lang="en">The US and China are setting a fast pace in AI development. However, Digital Minister Wildberger warned against stifling development in Europe through excessive regulation.</p><a href="https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Einst ausgestorben: Dieses Wildtier erobert Thüringen zurück</h3><h3 lang="en">Once extinct: this wild animal is reclaiming Thuringia</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798282251000"></time></p></summary><div class="more"><p lang="de">Jahrzehntelang galt der Fischotter als ausgestorben. Heute ist er fast überall im Freistaat wieder heimisch.</p><p lang="en">For decades, the otter was thought to be extinct. Today, it is once again native to almost every part of the Free State.</p><a href="https://www.berliner-zeitung.de/article/fischotter-thueringen-artenschutz-teichwirtschaft-10735508" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Drei Stunden Papierkram am Tag: Warum die Bürokratie im Gesundheitswesen ab 2027 weiter wächst</h3><h3 lang="en">Three hours of paperwork a day: Why bureaucracy in the healthcare sector will continue to grow from 2027 onwards</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798280309000"></time></p></summary><div class="more"><p lang="de">Klinikärzte kämpfen mit Dokumentation, Praxen bald mit der Teilkrankschreibung: Der Chef muss zustimmen, doch wie erfährt der Arzt davon?</p><p lang="en">Hospital doctors are struggling with paperwork, whilst GP practices will soon have to deal with partial sick leave: the boss must give their approval, but how will the doctor find out about it?</p><a href="https://www.berliner-zeitung.de/article/drei-stunden-papierkram-am-tag-warum-die-buerokratie-im-gesundheitswesen-ab-2027-weiter-waechst-10735229" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Edle Tropfen aus Fernost: Japans Winzer wollen klimaresistente Weine produzieren</h3><h3 lang="en">Fine wines from the Far East: Japan’s winegrowers aim to produce climate-resilient wines</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1798270291000"></time></p></summary><div class="more"><p lang="de">Ramen, Sushi, Matcha: Japanische Ess- und Trinkkultur ist weltweit verbreitet. Nun versuchen sich Winzer in dem ostasiatischen Land mit Wein aus besonders klimaresistenten Trauben.</p><p lang="en">Ramen, sushi, matcha: Japanese food and drink culture is popular all over the world. Now, winemakers in this East Asian country are trying their hand at producing wine from particularly climate-resilient grapes.</p><a href="https://www.tagesschau.de/wirtschaft/unternehmen/japanischer-wein-export-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Andrij Melnyk nennt AfD »fünfte Kolonne« Wladimir Putins in Deutschland</h3><h3 lang="en">Andrij Melnyk calls the AfD Vladimir Putin’s ‘fifth column’ in Germany</h3><p class="meta"><span class="src">Spiegel</span><time data-ts="1798268640000"></time></p></summary><div class="more"><p lang="de">»Diese Aussicht raubt mir den Schlaf«: Der ukrainische Uno-Botschafter Andrij Melnyk sorgt sich um Europas Unterstützung für die Ukraine und warnt vor der AfD.</p><p lang="en">“This prospect is keeping me awake at night”: Ukraine’s UN Ambassador Andriy Melnyk is concerned about Europe’s support for Ukraine and warns against the AfD.</p><a href="https://www.spiegel.de/politik/deutschland/andrij-melnyk-nennt-afd-fuenfte-kolonne-wladimir-putins-in-deutschland-a-1b985ee3-70ae-4371-8bab-6fadd2eb5ee3#ref=rss" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section></main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="1798283423260"></span>
+  <button type="button" class="refresh" id="refresh">
+    <span lang="de">↻ Jetzt aktualisieren</span><span lang="en">↻ Update now</span>
+  </button>
+  <span id="status" role="status"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+
+  // ── "Update now": starts the GitHub workflow, then waits for the new page ──
+  // The GitHub token is asked for once and kept only in this browser (localStorage),
+  // never in the published page.
+  var REPO = "nathan-h-le/daily-paper", KEY = "gh-token";
+  var btn = document.getElementById("refresh"), statusEl = document.getElementById("status");
+
+  function say(de, en) { statusEl.textContent = root.dataset.lang === "de" ? de : en; }
+
+  // What to tell the reader when GitHub refuses, and whether the saved token is bad.
+  // Returns {de: "...", en: "...", forget: true|false}.
+  // rateLimited: GitHub said no requests are left for now (X-RateLimit-Remaining: 0).
+  function explain(code, rateLimited) {
+    if ((code === 403 || code === 429) && rateLimited) return { de: "Zu viele Anfragen – bitte in einer Stunde erneut versuchen.", en: "Too many requests – please try again in an hour.", forget: false };
+    if (code === 403) return { de: "Token hat nicht das Recht „Actions: Read and write“ – bitte Token prüfen und neu eingeben.", en: "Token lacks the “Actions: Read and write” permission – check it and enter it again.", forget: true };
+    if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
+    if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
+    return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
+  }
+
+  // Reads the new page straight from the repository as soon as the workflow has pushed it,
+  // instead of waiting ~30 s more for GitHub Pages to publish it. Checks every 3 s.
+  function waitForNewPage(oldTs, token, started) {
+    var secs = Math.round((Date.now() - started) / 1000);
+    if (secs > 150) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    say("Neue Nachrichten werden geladen … " + secs + " s", "Fetching new headlines … " + secs + " s");
+    setTimeout(function () {
+      fetch("https://api.github.com/repos/" + REPO + "/contents/docs/index.html?ref=main", {
+        cache: "no-store",
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw+json" }
+      }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .catch(function () {   // API not reachable: fall back to the published page
+          return fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); });
+        })
+        .then(function (text) {
+          var m = text.match(/id="updated" data-ts="(\d+)"/);
+          if (m && +m[1] > oldTs) { document.open(); document.write(text); document.close(); }
+          else { waitForNewPage(oldTs, token, started); }
+        }).catch(function () { waitForNewPage(oldTs, token, started); });
+    }, 3000);
+  }
+
+  btn.addEventListener("click", function () {
+    var token = null;
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+    if (!token) {
+      token = (prompt(root.dataset.lang === "de"
+        ? "GitHub-Token einfügen (wird nur auf diesem Gerät gespeichert):"
+        : "Paste your GitHub token (saved on this device only):") || "").trim();
+      if (!token) return;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+    }
+    btn.disabled = true;
+    say("Wird gestartet …", "Starting …");
+    fetch("https://api.github.com/repos/" + REPO + "/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" })
+    }).then(function (r) {
+      if (r.status === 204) {
+        waitForNewPage(+document.getElementById("updated").dataset.ts, token, Date.now());
+        return;
+      }
+      var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");
+      if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      say(e.de, e.en);
+      btn.disabled = false;
+    }).catch(function () {
+      say("Keine Verbindung.", "No connection.");
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>

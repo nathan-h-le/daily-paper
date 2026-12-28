@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berlin Briefing</title>
+<meta name="apple-mobile-web-app-title" content="Berlin Briefing">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  summary {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  summary:active h3, details[open] h3 { color: var(--accent); }
+  .more { margin: -4px 0 0 36px; padding-bottom: 14px; animation: open .18s ease-out; }
+  .more p { margin: 0 0 8px; font: 16px/1.45 var(--serif); }
+  .more a { font: 600 13.5px var(--sans); color: var(--accent); text-decoration: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .refresh {
+    display: block; margin: 12px auto 0; font: 600 13px var(--sans); color: var(--ink);
+    background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; min-height: 36px; cursor: pointer;
+  }
+  .refresh:disabled { opacity: .55; cursor: default; }
+  #status:not(:empty) { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Berlin Briefing</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date"><span lang="de">Montag, 28. Dezember 2026</span><span lang="en">Monday, 28 December 2026</span></p>
+</header>
+
+<main><section><h2><span lang="de">Berlin</span><span lang="en">Berlin</span></h2><ol start="1"><li><details><summary><h3 lang="de">Silvesternacht: In Berlin fahren mehr U-Bahnen und Trams – mit Einschränkungen</h3><h3 lang="en">New Year’s Eve: More underground trains and trams will be running in Berlin – subject to restrictions</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798463409000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Hunderttausende feiern den Jahreswechsel in Berlin. Wie die BVG alle Fahrgäste in der Stadt sicher durch die Silvesternacht bringen will.</p><p lang="en">Hundreds of thousands of people are celebrating New Year’s Eve in Berlin. How the BVG plans to get all passengers safely around the city on New Year’s Eve.</p><a href="https://www.morgenpost.de/berlin/article414045108/silvesternacht-in-berlin-fahren-mehr-u-bahnen-und-trams-mit-einschraenkungen.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Ein Jahr nach Stromausfall: Giffey will ICC zum Lagezentrum für Krisen ausbauen</h3><h3 lang="en">One year on from the power cut: Giffey wants to expand the ICC into a crisis management centre</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798453918000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Aus dem stillgelegten ICC könnte eine Kommandozentrale für Krisenfälle werden. Wirtschaftssenatorin Franziska Giffey schlägt vor, dort ein rund um die Uhr besetztes Sicherheitszentrum einzurichten.</p><p lang="en">The disused ICC could be turned into a command centre for emergencies. Senator for Economic Affairs Franziska Giffey proposes setting up a security centre there that would be staffed round the clock.</p><a href="https://www.rbb24.de/panorama/beitrag/2026/12/berlin-icc-giffey-vorschlag-lagezentrum.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Wetter Berlin und Brandenburg: Zwischen den Jahren wird es windig und nass</h3><h3 lang="en">Weather in Berlin and Brandenburg: It will be windy and wet over the New Year period</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798442124000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><a href="https://www.rbb24.de/panorama/beitrag/2026/12/berlin-brandenburg-wind-regen-silvester-neujahr.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Böllern in Berlin: Die Mehrheit spricht sich gegen das Knallen an Silvester aus</h3><h3 lang="en">Fireworks in Berlin: The majority are against setting off fireworks on New Year’s Eve</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798448653000"></time></p></summary><div class="more"><p lang="de">Eine deutliche Mehrheit in Berlin legt einer Umfrage zufolge keinen großen Wert aufs Böllern. Berlin schafft aber eine Böllerverbotszone ab.</p><p lang="en">According to a survey, a clear majority of people in Berlin do not attach much importance to setting off fireworks. However, Berlin is abolishing a fireworks-free zone.</p><a href="https://www.morgenpost.de/berlin/article414041863/boellern-in-berlin-die-mehrheit-spricht-sich-gegen-das-knallen-an-silvester-aus.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">43 Kugelbomben in Wohnung mit Baby entdeckt</h3><h3 lang="en">43 ball bombs discovered in a flat with a baby</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798461223000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Rauchende Familienmitglieder, ein acht Monate altes Kind und 132 Kilogramm Sprengstoff: In einer Wohnung im Berliner Stadtteil Wedding entdeckte die Polizei ein gefährliches Lager.</p><p lang="en">Family members who smoke, an eight-month-old baby and 132 kilograms of explosives: the police discovered a dangerous cache in a flat in Berlin’s Wedding district.</p><a href="https://www.tagesspiegel.de/berlin/dpa-43-kugelbomben-in-wohnung-mit-baby-entdeckt-16458280.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">„Wir werden mit Pyrotechnik beworfen“: Berliner Feuerwehr vor Silvester</h3><h3 lang="en">“We’re being pelted with fireworks”: Berlin Fire Brigade ahead of New Year’s Eve</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798459612000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Die Berliner Feuerwehr bereitet sich auf eine einsatzreiche Silvesternacht vor. Und bangt um die Sicherheit der Einsatzkräfte.</p><p lang="en">The Berlin Fire Brigade is preparing for a busy New Year’s Eve. And is concerned for the safety of its personnel.</p><a href="https://www.morgenpost.de/berlin/article414039031/wir-werden-mit-pyrotechnik-beworfen-berliner-feuerwehr-vor-silvester.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Messerstiche in Hellersdorf +++ Kellerbrand in Hohenschönhausen</h3><h3 lang="en">Stabbing in Hellersdorf +++ Cellar fire in Hohenschönhausen</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798458791000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">In Hohenschönhausen wird eine Person verletzt. Zwei Jugendliche nach Verkehrsunfall in Oranienburg im Krankenhaus.</p><p lang="en">One person has been injured in Hohenschönhausen. Two teenagers are in hospital following a road accident in Oranienburg.</p><a href="https://www.morgenpost.de/berlin/article414043045/berlin-brandenburg-polizei-blaulicht-feuerwehr-news-aktuell-28-dezember-messerstiche-hellersdorf-kellerbrand.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Feuerfeste Container werden zur Entsorgung aufgestellt</h3><h3 lang="en">Fireproof containers are being set up for waste disposal</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798458416000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Nach Silvester liegt für gewöhnlich viel abgebrannte Pyrotechnik in den Innenstädten. In Potsdam werden nun erneut feuerfeste Container zur Entsorgung aufgestellt.</p><p lang="en">After New Year’s Eve, there are usually large quantities of spent fireworks lying around in city centres. In Potsdam, fireproof containers are once again being set up for their disposal.</p><a href="https://www.tagesspiegel.de/berlin/dpa-silvester-feuerfeste-container-werden-zur-entsorgung-aufgestellt-16457919.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Berlin hat zwei Linke gewählt: Eine will um jeden Preis regieren, die andere recht behalten</h3><h3 lang="en">Berlin has elected two left-wing parties: one wants to govern at any cost, the other wants to be proved right</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798460083000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Während Abed in Neukölln scheitert, verhandelt Eralp um das Rote Rathaus. Der Antisemitismusstreit überschattet den roten Aufbruch, wie auch Eralps größter Gegner: das Haushaltsloch.</p><p lang="en">Whilst Abed fails in Neukölln, Eralp is negotiating over the Red Town Hall. The row over anti-Semitism is casting a shadow over the left’s new beginning, as is Eralp’s greatest adversary: the budget deficit.</p><a href="https://www.berliner-zeitung.de/article/berlin-hat-zwei-linke-gewaehlt-eine-will-um-jeden-preis-regieren-die-andere-recht-behalten-10739121" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">E-Scooter, Musterung, Klassenarbeiten: Das ändert sich für Verbraucher 2027</h3><h3 lang="en">E-scooters, medical examinations, school exams: what’s changing for consumers in 2027</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798462565000"></time></p></summary><div class="more"><p lang="de">Die Musterung beim Bund soll verpflichtend, Akkus austauschbar und der Führerschein künftig billiger werden. Diese und weitere Änderungen warten 2027 auf die Menschen in Berlin und Brandenburg.</p><p lang="en">Military conscription is to become compulsory, battery packs will be replaceable, and driving licences are set to become cheaper in future. These and other changes await the people of Berlin and Brandenburg in 2027.</p><a href="https://www.rbb24.de/panorama/beitrag/2026/12/berlin-brandenburg-kindergeld-akkus-bundeswehr-musterung-fuehrerschein.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section><section><h2><span lang="de">Deutschland</span><span lang="en">Germany</span></h2><ol start="11"><li><details><summary><h3 lang="de">Merz lehnt Prüfung eines AfD-Verbots ab – nun wollen die Grünen den Bundestag einschalten</h3><h3 lang="en">Merz refuses to consider a ban on the AfD – now the Greens want to involve the Bundestag</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798457036000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Zwölf Länder haben sich für eine gemeinsame Arbeitsgruppe ausgesprochen. Die Grünen wollen nun auch eine Mehrheit im Bundestag dafür gewinnen.</p><p lang="en">Twelve countries have come out in favour of a joint working group. The Greens now want to secure a majority in the Bundestag in support of this.</p><a href="https://www.berliner-zeitung.de/article/grune-bundestag-prufung-afd-verbot-10739195" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">28.000 Baustellen: Deutsche Bahn bremst Fahrgäste 2027 auf diesen Strecken aus</h3><h3 lang="en">28,000 construction sites: Deutsche Bahn to slow down passengers on these routes in 2027</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798455675000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Bis zu 80 Minuten längere ICE-Fahrten, monatelange Streckensperrungen: Was Bahnreisende 2027 erwartet – die wichtigsten Strecken im Überblick.</p><p lang="en">ICE journeys up to 80 minutes longer, months-long line closures: what rail passengers can expect in 2027 – an overview of the key routes.</p><a href="https://www.berliner-zeitung.de/article/28000-baustellen-deutsche-bahn-bremst-fahrgaeste-2027-auf-diesen-strecken-aus-10739036" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Rentenreform: Chef der Rentenkommission warnt vor Scheitern der Reformpläne</h3><h3 lang="en">Pension reform: Head of the Pension Commission warns that the reform plans could fail</h3><p class="meta"><span class="src">Zeit</span><time data-ts="1798415803000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">Frank-Jürgen Weise hält die sich hinziehende Diskussion über die Rentenreform für kontraproduktiv. Es drohe ein historisches Versagen, sagt der Kommissionschef.</p><p lang="en">Frank-Jürgen Weise considers the protracted debate on pension reform to be counterproductive. The commission chairman says there is a risk of a historic failure.</p><a href="https://www.zeit.de/politik/deutschland/2026-12/rentenreform-schwarz-rote-koalition-frank-juergen-weise-alterssicherungskommission" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Was der US-Angriff auf Kuba für die Finanzmärkte bedeutet</h3><h3 lang="en">What the US attack on Cuba means for the financial markets</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1798460614000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Der US-Angriff auf Kuba verschärft die geopolitische Lage. Während der DAX recht robust bleibt, geraten Kryptowährungen unter Druck.</p><p lang="en">The US attack on Cuba is exacerbating the geopolitical situation. Whilst the DAX remains fairly resilient, cryptocurrencies are coming under pressure.</p><a href="https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/us-angriff-kuba-maerkte-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Bahn rechnet mit zwei Jahren &quot;Geduldsprobe&quot; wegen Baustellen</h3><h3 lang="en">Railway expects two years of &quot;testing patience&quot; due to construction work</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1798440418000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Durchhalten, weil es besser werden soll: Auch in den kommenden Jahren wird auf wichtigen Bahnstrecken gebaut. Für Fahrgäste heißt das häufig: längere Fahrtzeiten.</p><p lang="en">Hang in there, because things are set to improve: construction work will continue on key rail routes in the coming years. For passengers, this often means longer journey times.</p><a href="https://www.tagesschau.de/wirtschaft/verbraucher/deutsche-bahn-baustellen-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section></main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="1798464706934"></span>
+  <button type="button" class="refresh" id="refresh">
+    <span lang="de">↻ Jetzt aktualisieren</span><span lang="en">↻ Update now</span>
+  </button>
+  <span id="status" role="status"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+
+  // ── "Update now": starts the GitHub workflow, then waits for the new page ──
+  // The GitHub token is asked for once and kept only in this browser (localStorage),
+  // never in the published page.
+  var REPO = "nathan-h-le/daily-paper", KEY = "gh-token";
+  var btn = document.getElementById("refresh"), statusEl = document.getElementById("status");
+
+  function say(de, en) { statusEl.textContent = root.dataset.lang === "de" ? de : en; }
+
+  // What to tell the reader when GitHub refuses, and whether the saved token is bad.
+  // Returns {de: "...", en: "...", forget: true|false}.
+  // rateLimited: GitHub said no requests are left for now (X-RateLimit-Remaining: 0).
+  function explain(code, rateLimited) {
+    if ((code === 403 || code === 429) && rateLimited) return { de: "Zu viele Anfragen – bitte in einer Stunde erneut versuchen.", en: "Too many requests – please try again in an hour.", forget: false };
+    if (code === 403) return { de: "Token hat nicht das Recht „Actions: Read and write“ – bitte Token prüfen und neu eingeben.", en: "Token lacks the “Actions: Read and write” permission – check it and enter it again.", forget: true };
+    if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
+    if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
+    return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
+  }
+
+  // Reads the new page straight from the repository as soon as the workflow has pushed it,
+  // instead of waiting ~30 s more for GitHub Pages to publish it. Checks every 3 s.
+  function waitForNewPage(oldTs, token, started) {
+    var secs = Math.round((Date.now() - started) / 1000);
+    if (secs > 150) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    say("Neue Nachrichten werden geladen … " + secs + " s", "Fetching new headlines … " + secs + " s");
+    setTimeout(function () {
+      fetch("https://api.github.com/repos/" + REPO + "/contents/docs/index.html?ref=main", {
+        cache: "no-store",
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw+json" }
+      }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .catch(function () {   // API not reachable: fall back to the published page
+          return fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); });
+        })
+        .then(function (text) {
+          var m = text.match(/id="updated" data-ts="(\d+)"/);
+          if (m && +m[1] > oldTs) { document.open(); document.write(text); document.close(); }
+          else { waitForNewPage(oldTs, token, started); }
+        }).catch(function () { waitForNewPage(oldTs, token, started); });
+    }, 3000);
+  }
+
+  btn.addEventListener("click", function () {
+    var token = null;
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+    if (!token) {
+      token = (prompt(root.dataset.lang === "de"
+        ? "GitHub-Token einfügen (wird nur auf diesem Gerät gespeichert):"
+        : "Paste your GitHub token (saved on this device only):") || "").trim();
+      if (!token) return;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+    }
+    btn.disabled = true;
+    say("Wird gestartet …", "Starting …");
+    fetch("https://api.github.com/repos/" + REPO + "/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" })
+    }).then(function (r) {
+      if (r.status === 204) {
+        waitForNewPage(+document.getElementById("updated").dataset.ts, token, Date.now());
+        return;
+      }
+      var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");
+      if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      say(e.de, e.en);
+      btn.disabled = false;
+    }).catch(function () {
+      say("Keine Verbindung.", "No connection.");
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>

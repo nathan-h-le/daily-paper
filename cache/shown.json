@@ -3,6 +3,10 @@
   1798632284.567752,
   "Böllerverbote in Berlin: Mal am Tag, mal in der Nacht"
  ],
+ "https://taz.de/Neues-europaeisches-Asylsystem/!6241772/": [
+  1798666283.823958,
+  "Neues europäisches Asylsystem: Kinder auch im BER festgehalten"
+ ],
  "https://www.berliner-zeitung.de/article/anstehen-fuer-boeller-und-ausnahmezustand-in-der-notaufnahme-10743546": [
   1798581188.654741,
   "Ansturm auf Feuerwerk in Sachsen: „Torschlusspanik, dass bald Verbote kommen“"
@@ -11,13 +15,13 @@
   1798581188.654741,
   "Bomben auf Havanna: Wer Trump zujubelt, wer protestiert, wer schweigt"
  ],
- "https://www.berliner-zeitung.de/article/claudia-wittig-kuba-us-angriff-sanktionen-10740250": [
-  1798503306.176411,
-  "Claudia Wittig kritisiert Trumps Angriffskrieg: „Man kann Demokratie nicht herbeibomben“"
- ],
  "https://www.berliner-zeitung.de/article/erst-millionen-dann-buergergeld-wenn-fussballstars-ihr-gesamtes-vermoegen-verlieren-10745869": [
   1798632284.567752,
   "Erst Millionen, dann Bürgergeld: Wenn Fußballstars ihr gesamtes Vermögen verlieren"
+ ],
+ "https://www.berliner-zeitung.de/article/lng-eu-verbot-trifft-russland-hart-bei-40-prozent-rabatt-entgehen-moskau-38-milliarden-euro-10746809": [
+  1798666283.823958,
+  "LNG: EU-Verbot trifft Russland hart – bei 40 Prozent Rabatt entgehen Moskau 3,8 Milliarden Euro"
  ],
  "https://www.berliner-zeitung.de/article/mehr-verkehrstote-in-berlin-vier-e-scooter-fahrer-starben-die-juengste-war-erst-14-10745940": [
   1798632284.567752,
@@ -26,10 +30,6 @@
  "https://www.berliner-zeitung.de/article/nach-schlaegen-auf-demo-gericht-verurteilt-berliner-polizisten-10743100": [
   1798548843.750131,
   "Nach Schlägen auf Demo: Gericht verurteilt Berliner Polizisten"
- ],
- "https://www.berliner-zeitung.de/article/trumps-kuba-angriff-das-letzte-aufbaeumen-eines-gescheiterten-10740073": [
-  1798503306.176411,
-  "Trumps Kuba-Angriff: Das Völkerrecht in die Tonne getreten"
  ],
  "https://www.berliner-zeitung.de/article/us-staatsterror-gegen-kuba-der-bundesregierung-gilt-voelkerrecht-je-nachdem-10743304": [
   1798548843.750131,
@@ -51,10 +51,6 @@
   1798548843.750131,
   "Was sich 2027 für Berliner Mieter und Vermieter ändert – wichtige Frist läuft ab"
  ],
- "https://www.morgenpost.de/berlin/article414047309/wilmersdorf-baum-stuerzt-quer-ueber-die-strasse-drei-autos-zertruemmert.html": [
-  1798503306.176411,
-  "Wilmersdorf: Baum stürzt quer über die Straße – drei Autos zertrümmert"
- ],
  "https://www.morgenpost.de/berlin/article414047848/groesste-problem-ist-unseres-erachtens-aktuell-dass-kinder-illegale-pyrotechnik-wie-kugelbomben-im-internet-bestellen-koennen.html": [
   1798581188.654741,
   "„Wenn wir legales Feuerwerk verbieten, werden viele auf illegales ausweichen“"
@@ -71,6 +67,10 @@
   1798581188.654741,
   "Böllerverbot im Märkischen Viertel: „Vielleicht nicht ruhiger, aber sicherer“"
  ],
+ "https://www.morgenpost.de/berlin/article414054956/silvester-in-berlin-mehr-als-eine-tonne-feuerwerk-in-lichtenberg-beschlagnahmt.html": [
+  1798666283.823958,
+  "Silvester in Berlin: Eine Tonne Pyrotechnik in Lichtenberg beschlagnahmt"
+ ],
  "https://www.morgenpost.de/berlin/article414059092/kuenstliche-intelligenz-sorgt-fuer-antragsflut-an-berliner-sozialgericht.html": [
   1798632284.567752,
   "Künstliche Intelligenz sorgt für Antragsflut an Berliner Sozialgericht"
@@ -79,25 +79,21 @@
   1798632284.567752,
   "Draußen Silvester feiern? So wird das Wetter zum Jahreswechsel in Berlin"
  ],
- "https://www.morgenpost.de/bezirke/pankow/article411456949/berlin-hausmeister-horror-prenzlauer-berg-mieter-vermieter-angst-schrecken.html": [
-  1798503306.176411,
-  "Mieter verzweifelt – Hausmeister-Horror in Berlin: „Dem haue ich in die Fresse“"
+ "https://www.morgenpost.de/berlin/article414066277/raeumung-von-rigaer-94-wohnung-rechtswidrig-doch-der-neue-mieter-blockiert.html": [
+  1798666283.823958,
+  "Räumung von „Rigaer 94“-Wohnung rechtswidrig – doch der neue Mieter blockiert"
+ ],
+ "https://www.morgenpost.de/berlin/article414066461/toedliche-polizeischuesse-in-lichtenrade-mordkommission-uebernimmt-den-fall.html": [
+  1798666283.823958,
+  "Tödliche Polizeischüsse in Lichtenrade: Mordkommission übernimmt den Fall"
  ],
  "https://www.morgenpost.de/bezirke/treptow-koepenick/article414018438/berlin-mieter-verlor-durch-feuer-in-schoeneweide-seine-wohnung-und-hofft-auf-hilfe.html": [
   1798548843.750131,
   "Mieter verlor durch Feuer in Schöneweide seine Wohnung und hofft auf Hilfe"
  ],
- "https://www.morgenpost.de/brandenburg/article414033910/bad-saarow-therme-schuesse-brandenburg-polizei-hinweise-taeter-flucht.html": [
-  1798503306.176411,
-  "Bad Saarow: Schüsse in Therme – Ermittler prüfen Verbindung zu Berliner Clans"
- ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-brandenburg-silvester-regeln-feuerwerk-verkauf-verbot-zonen-party.html": [
   1798581188.654741,
   "Silvester in Berlin und Brandenburg: Feuerwerk, Böllerverbote, Partys"
- ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-bund-kriminalbeamter-zu-schusswaffen-kriminalitaet.html": [
-  1798503306.176411,
-  "Bund Deutscher Kriminalbeamter fordert schärfere Gesetze gegen illegale Waffen"
  ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-neukoelln-raeuberische-erpressung-restaurant-beil-.html": [
   1798632284.567752,
@@ -107,10 +103,6 @@
   1798632284.567752,
   "Mann bei Polizeieinsatz angeschossen und gestorben"
  ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-polizist-verurteilt-faustschlaege-gegen-demonstrantin.html": [
-  1798503306.176411,
-  "Faustschläge gegen Demonstrantin: Polizist zu Bewährungsstrafe verurteilt"
- ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/cottbus-gedenktafel-synagoge-antisemitismus-staatsschutz.html": [
   1798581188.654741,
   "Cottbus: Gedenktafel früherer Synagoge gestohlen"
@@ -119,13 +111,21 @@
   1798548843.750131,
   "Bildergalerie: Berlin ohne Strom – Der Blackout im Januar 2026"
  ],
- "https://www.rbb24.de/politik/beitrag/2026/12/berlin-us-botschaft-demonstration-gegen-angriff-kuba.html": [
-  1798503306.176411,
-  "Angriff auf Kuba: Hunderte Menschen protestieren vor US-Botschaft in Berlin"
+ "https://www.rbb24.de/panorama/beitrag/2026/12/wetter-bilanz-wetterdienst-wenig-regen-berlin-brandenburg-2026.html": [
+  1798666283.823958,
+  "Wetterdienst-Bilanz: Nirgendwo so wenig Regen wie in Berlin und Brandenburg"
+ ],
+ "https://www.rbb24.de/sport/beitrag/2026/12/darts-wm-2027-achtelfinale-martin-schindler-andrew-gilding.html": [
+  1798666283.823958,
+  "Darts-WM: Schindler verliert Achtelfinal-Krimi gegen \"Goldfinger\""
  ],
  "https://www.rbb24.de/sport/beitrag/2026/12/eishockey-eisbaeren-berlin-bundesliga-augsburger-panther.html": [
   1798581188.654741,
   "Dank Dreierpacker Kirk: Eisbären feiern Heimsieg gegen Augsburg"
+ ],
+ "https://www.rbb24.de/wirtschaft/beitrag/2026/12/polen-verlaengerung-preisbremse-tanken.html": [
+  1798666283.823958,
+  "Spritpreise: Polen verlängert Maßnahmen bis Ende Januar"
  ],
  "https://www.spiegel.de/politik/deutschland/eventim-linke-fordert-verbot-dynamischer-ticketpreise-a-f291b18d-235b-411f-982c-029ff7db61cf#ref=rss": [
   1798581188.654741,
@@ -135,25 +135,29 @@
   1798548843.750131,
   "Harald Kujat: BSW schlägt Ex-General für das Bundespräsidentenamt vor"
  ],
+ "https://www.spiegel.de/politik/deutschland/kuba-bundesregierung-sieht-keine-voelkerrechtliche-grundlage-fuer-us-angriff-auf-kuba-a-3e564d9b-920c-4887-ace0-f4bfa6ffa0dc#ref=rss": [
+  1798666283.823958,
+  "Kuba: Bundesregierung sieht keine völkerrechtliche Grundlage für US-Angriff auf Kuba"
+ ],
  "https://www.tagesschau.de/inland/gesellschaft/gewalt-gegen-frauen-schutz-100.html": [
   1798548843.750131,
   "Zwischen Rekordzahlen und Reformen: Wie steht es um den Schutz von Frauen?"
+ ],
+ "https://www.tagesschau.de/inland/gesellschaft/wetterbilanz-2026-100.html": [
+  1798666283.823958,
+  "Wetterbilanz 2026: Hitzerekorde, Niedrigwasser und Schneechaos"
  ],
  "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html": [
   1798548843.750131,
   "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen"
  ],
+ "https://www.tagesschau.de/wirtschaft/finanzen/boerse-jahresrueckblick-2026-100.html": [
+  1798666283.823958,
+  "Börsenjahr 2026: Ölpreise und KI geben die Richtung vor"
+ ],
  "https://www.tagesschau.de/wirtschaft/finanzen/boersenjahr-dax-verlierer-gewinner-100.html": [
   1798632284.567752,
   "DAX 2026: Die größten Gewinner und Verlierer des Jahres"
- ],
- "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-kuba-100.html": [
-  1798503306.176411,
-  "Marktbericht: DAX setzt Rally trotz US-Angriffs auf Kuba fort"
- ],
- "https://www.tagesschau.de/wirtschaft/konjunktur/arbeitsmarkt-2027-angespannt-nahles-100.html": [
-  1798503306.176411,
-  "BA-Chefin Nahles: Arbeitsmarkt bleibt 2027 angespannt"
  ],
  "https://www.tagesschau.de/wirtschaft/konjunktur/truger-steuererhoehungen-100.html": [
   1798632284.567752,
@@ -163,13 +167,9 @@
   1798581188.654741,
   "Altersarmut trotz Arbeit: Was läuft bei der Rente falsch?"
  ],
- "https://www.tagesspiegel.de/berlin/anwohner-wehren-sich-vor-berliner-gericht-eilantrage-gegen-absperrungen-der-polizei-vor-rigaer-strasse-94-gestellt-16458992.html": [
-  1798503306.176411,
-  "Eilanträge gegen Absperrungen der Polizei vor Rigaer Straße 94 gestellt"
- ],
- "https://www.tagesspiegel.de/berlin/dpa-26-jahre-im-dienst-lubbenauer-burgermeister-wenzel-gestorben-16459941.html": [
-  1798503306.176411,
-  "Lübbenauer Bürgermeister Wenzel gestorben"
+ "https://www.tagesspiegel.de/berlin/dpa-auswertung-des-dwd-heiss-und-trocken-so-war-das-wetter-im-jahr-2026-16469037.html": [
+  1798666283.823958,
+  "Heiß und trocken: So war das Wetter im Jahr 2026"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-eine-person-verletzt-wohnung-brennt-in-der-nacht-feuerwehr-rettet-menschen-16465977.html": [
   1798632284.567752,
@@ -182,10 +182,6 @@
  "https://www.tagesspiegel.de/berlin/dpa-flughafen-stressfrei-und-schon-minister-crumbach-begeistert-vom-ber-16462807.html": [
   1798548843.750131,
   "„Stressfrei und schön“: Minister Crumbach begeistert vom BER"
- ],
- "https://www.tagesspiegel.de/berlin/dpa-im-mehrfamilienhaus-88-jahrige-stirbt-nach-wohnungsbrand-am-weihnachtsmorgen-16460206.html": [
-  1798503306.176411,
-  "88-Jährige stirbt nach Wohnungsbrand am Weihnachtsmorgen"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-jahreswechsel-pyrotechnik-verbote-und-rund-4000-polizisten-zu-silvester-16464081.html": [
   1798581188.654741,
@@ -207,9 +203,13 @@
   1798632284.567752,
   "Energie Cottbus stellt Tolcay Cigerci vom Training frei"
  ],
- "https://www.tagesspiegel.de/berlin/nach-schussen-in-therme-in-bad-saarow-polizei-geht-von-zwei-tatern-aus--opfer-wird-vernommen-16458814.html": [
-  1798503306.176411,
-  "Behörden gehen von zwei Tätern aus, Berliner Ermittler sehen beim Opfer keinen Clanbezug"
+ "https://www.tagesspiegel.de/berlin/eigentumer-verliert-im-eilverfahren-vor-berliner-gericht-bewohner-darf-nach-raumung-zuruck-in-die-rigaer-strasse-94-16468629.html": [
+  1798666283.823958,
+  "Bewohner darf zurück in die Rigaer Straße 94 – doch der Beschluss kann nicht durchgesetzt werden"
+ ],
+ "https://www.tagesspiegel.de/gesellschaft/dpa-theater-film-und-fernsehen-boxhagener-platz-schauspielerin-gudrun-ritter-ist-tot-16469494.html": [
+  1798666283.823958,
+  "„Boxhagener Platz“: Schauspielerin Gudrun Ritter ist tot"
  ],
  "https://www.tagesspiegel.de/potsdam/brandenburg/dpa-feuer-in-behorde-gelegt-nach-angriff-im-jugendamt-prozess-beginnt-im-januar-16462555.html": [
   1798548843.750131,
@@ -223,9 +223,9 @@
   1798548843.750131,
   "Medizinische Versorgung: SPD fordert Diskriminierungsverbot bei Vergabe von Arztterminen"
  ],
- "https://www.zeit.de/politik/deutschland/2026-12/leverkusen-hauseinsturz-feuerwehr-polizei": [
-  1798503306.176411,
-  "Hauseinsturz in Leverkusen: Der Ersthelfer sagt: »Ich hörte noch Geräusche unter meinen Füßen«"
+ "https://www.zeit.de/politik/deutschland/2026-12/grenzkontrollen-luxemburg-ovg-rheinland-pfalz-bundespolizei-gxe": [
+  1798666283.823958,
+  "Grenzkontrollen zu Luxemburg: Grenzkontrollen an deutsch-luxemburgischer Grenze 2025 rechtmäßig"
  ],
  "https://www.zeit.de/politik/deutschland/2026-12/nabu-dinosaurier-des-jahres-katherina-reiche-cdu-energiepolitik-gxe": [
   1798632284.567752,

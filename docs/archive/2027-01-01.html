@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berlin Briefing</title>
+<meta name="apple-mobile-web-app-title" content="Berlin Briefing">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  summary {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  summary:active h3, details[open] h3 { color: var(--accent); }
+  .more { margin: -4px 0 0 36px; padding-bottom: 14px; animation: open .18s ease-out; }
+  .more p { margin: 0 0 8px; font: 16px/1.45 var(--serif); }
+  .more a { font: 600 13.5px var(--sans); color: var(--accent); text-decoration: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .refresh {
+    display: block; margin: 12px auto 0; font: 600 13px var(--sans); color: var(--ink);
+    background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; min-height: 36px; cursor: pointer;
+  }
+  .refresh:disabled { opacity: .55; cursor: default; }
+  #status:not(:empty) { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Berlin Briefing</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date"><span lang="de">Freitag, 1. Januar 2027</span><span lang="en">Friday, 1 January 2027</span></p>
+</header>
+
+<main><section><h2><span lang="de">Berlin</span><span lang="en">Berlin</span></h2><ol start="1"><li><details><summary><h3 lang="de">Wohnung in Neukölln brennt vollständig aus – Feuerwehr rettet Kleinkind</h3><h3 lang="en">Flat in Neukölln completely gutted by fire – fire brigade rescues toddler</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798785403000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Flammen zerstören eine Wohnung in Neukölln, dichter Rauch erschwert den Einsatz: Vier Menschen, darunter ein Kleinkind, müssen gerettet werden.</p><p lang="en">Flames are destroying a flat in Neukölln, with thick smoke hampering the rescue operation: four people, including a toddler, need to be rescued.</p><a href="https://www.morgenpost.de/berlin/article414072051/wohnung-in-neukoelln-brennt-vollstaendig-aus-feuerwehr-rettet-kleinkind.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">„Keine besonderen Vorkommnisse“: Was die Polizei Berlin über die Böllerverbotszonen sagt – und was sonst geschah</h3><h3 lang="en">“No incidents to report”: What the Berlin police have to say about the firecracker-free zones – and what else happened</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798807505000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Silvester-Bilanz der Polizei Berlin 2026/2027: 294 Ermittlungsverfahren, Angriffe mit Pyrotechnik und brennende Autos in Friedrichshain.</p><p lang="en">Berlin Police New Year’s Eve report 2026/2027: 294 criminal investigations, attacks involving fireworks and cars set alight in Friedrichshain.</p><a href="https://www.berliner-zeitung.de/article/berlin-silvester-polizei-ermittlungsverfahren-pyrotechnik-10750584" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Mann gerät unter Tram und stirbt</h3><h3 lang="en">Man is run over by a tram and dies</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798783500000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Ein Mann ist in den frühen Morgenstunden des Neujahrstages in Berlin-Lichtenberg vor eine Straßenbahn geraten und von dieser tödlich verletzt worden.</p><p lang="en">In the early hours of New Year’s Day, a man was struck by a tram in Berlin-Lichtenberg and fatally injured.</p><a href="https://www.rbb24.de/panorama/beitrag/2027/01/berlin-lichtenberg-tram-unfall-mann-toedlich-verletzt.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Silvester 2026 Berlin: Mehr als 400 Festnahmen – Video zeigt explodierende Kugelbombe</h3><h3 lang="en">New Year’s Eve 2026 in Berlin: More than 400 arrests – video shows a ball bomb exploding</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798805065000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Die Feuerwehr ist in der Silvesternacht 1.600 Mal alarmiert worden, rund 40 Polizeibeamte wurden verletzt. Die Berliner Silvester-News im Blog.</p><p lang="en">The fire service was called out 1,600 times on New Year’s Eve, and around 40 police officers were injured. Read the latest from Berlin’s New Year’s Eve celebrations on the blog.</p><a href="https://www.morgenpost.de/berlin/article414054956/silvester-berlin-2026-kugelbombe-explosion-news-aktuell-polizei-feuerwehr-liveticker.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">„Hat sich in Maßen gehalten“: Berliner Feuerwehr zieht positive Silvesterbilanz</h3><h3 lang="en">“Things remained within reasonable limits”: Berlin Fire Brigade gives a positive assessment of New Year’s Eve</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798787201000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Brennende Mülleimer und Autos sowie kleinere Balkonbrände hielten die Berliner Feuerwehr zum Jahreswechsel auf Trab. Besonders rund um Mitternacht häuften sich die Einsätze.</p><p lang="en">Burning rubbish bins and cars, as well as minor balcony fires, kept the Berlin Fire Brigade busy over the New Year. Call-outs were particularly frequent around midnight.</p><a href="https://www.berliner-zeitung.de/article/hat-sich-in-massen-gehalten-berliner-feuerwehr-zieht-positive-silvesterbilanz-10749618" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Silvester in Potsdam eskaliert: Angriffe mit Pyrotechnik</h3><h3 lang="en">New Year’s Eve in Potsdam turns violent: attacks involving fireworks</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798796380000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">An Silvester werden in Potsdam Einsatzkräfte mit Feuerwerkskörpern angegriffen, Mülltonnen brennen auf der Straße. Krawallmacher haben einen Großeinsatz ausgelöst.</p><p lang="en">On New Year’s Eve in Potsdam, emergency services were attacked with fireworks, and rubbish bins were set alight in the streets. Rioters triggered a large-scale police operation.</p><a href="https://www.tagesspiegel.de/berlin/dpa-grosseinsatz-in-silvesternacht-silvester-in-potsdam-eskaliert-angriffe-mit-pyrotechnik-16472876.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Innensenatorin: 409 Festnahmen in Silvesternacht</h3><h3 lang="en">Senator for the Interior: 409 arrests on New Year’s Eve</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798795824000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Der Jahreswechsel ist für Polizei und Feuerwehr ein Großkampftag. In der vergangenen Nacht hatten die Einsatzkräfte wieder viel zu tun.</p><p lang="en">New Year’s Eve is a busy night for the police and the fire service. Last night, the emergency services were once again kept very busy.</p><a href="https://www.tagesspiegel.de/berlin/dpa-jahreswechsel-innensenatorin-409-festnahmen-in-silvesternacht-16472856.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">31-Jähriger stirbt bei Böller-Unfall</h3><h3 lang="en">31-year-old man dies in firecracker accident</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798788087000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Eine private Silvesterfeier in der Prignitz im Nordwesten Brandenburgs endet tödlich: Ein 31-Jähriger stirbt beim Abbrennen von nicht handelsüblicher Pyrotechnik.</p><p lang="en">A private New Year’s Eve party in Prignitz, in north-western Brandenburg, has ended in tragedy: a 31-year-old man has died whilst setting off non-commercial fireworks.</p><a href="https://www.tagesspiegel.de/potsdam/brandenburg/dpa-31-jahriger-stirbt-bei-boller-unfall-16472513.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Autofahrer fährt auf Marktplatz und verletzt zwei Fußgänger</h3><h3 lang="en">Driver crashes into market square, injuring two pedestrians</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798791951000"></time></p></summary><div class="more"><p lang="de">Kurz nach Mitternacht hat ein Autofahrer in Berlin-Adlershof mit seinem Wagen auf den Marktplatz zwei Passanten erfasst. Eine Frau ist dabei lebensgefährlich, ein Mann schwer verletzt worden.</p><p lang="en">Shortly after midnight, a driver in Berlin-Adlershof struck two pedestrians with his car on the market square. A woman has been left in a life-threatening condition and a man has been seriously injured.</p><a href="https://www.rbb24.de/panorama/beitrag/2027/01/berlin-adlershof-autofahrer-marktplatz-fussgaenger-verletzt.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Redmann zu Angriffen: Täter schnell zur Verantwortung ziehen</h3><h3 lang="en">Redmann on the attacks: Hold the perpetrators to account swiftly</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798808064000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">In Potsdam-Babelsberg wurden Einsatzkräfte an Silvester mit Feuerwerkskörpern angegriffen, Mülltonnen brannten. Der Innenminister reagiert und kündigt eine genaue Aufklärung an.</p><p lang="en">In Potsdam-Babelsberg, emergency services were attacked with fireworks on New Year’s Eve, and rubbish bins were set alight. The Minister for the Interior has responded and announced that a thorough investigation will be carried out.</p><a href="https://www.tagesspiegel.de/berlin/dpa-silvesternacht-in-potsdam-redmann-zu-angriffen-tater-schnell-zur-verantwortung-ziehen-16473592.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section><section><h2><span lang="de">Deutschland</span><span lang="en">Germany</span></h2><ol start="11"><li><details><summary><h3 lang="de">Nach Auslaufen des &quot;Tankrabatts&quot; - Preise für Benzin und Diesel gestiegen</h3><h3 lang="en">Following the end of the ‘fuel discount’ – prices for petrol and diesel have risen</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1798805478000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Tanken ist mit Beginn des Jahres teurer geworden. Der sogenannte Tankrabatt und die 12-Uhr-Regel sind mit dem Jahreswechsel ausgelaufen.</p><p lang="en">Filling up has become more expensive since the start of the year. The so-called fuel discount and the 12 o’clock rule expired at the turn of the year.</p><a href="https://www.tagesschau.de/wirtschaft/verbraucher/benzin-preise-tankrabatt-ende-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Dresdner Silvesternacht zwischen Feierlaune und Gewalt</h3><h3 lang="en">New Year’s Eve in Dresden: a mix of festive cheer and violence</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798796740000"></time></p></summary><div class="more"><p lang="de">Als „weitgehend friedlich“ bezeichnet die Dresdner Polizei das Geschehen in der Silvesternacht. In der Neustadt aber knallte es mal wieder.</p><p lang="en">The Dresden police have described the events on New Year’s Eve as ‘largely peaceful’. In the Neustadt, however, there was trouble once again.</p><a href="https://www.berliner-zeitung.de/article/dresden-silvesternacht-neustadt-barrikaden-gewalt-10750037" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Kirsten stürmt für Dynamo, Geyer schleift Cottbus: Unsere Glaskugel für 2027</h3><h3 lang="en">Kirsten scores for Dynamo, Geyer drags Cottbus down: our crystal ball for 2027</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798795582000"></time></p></summary><div class="more"><p lang="de">Ulf Kirsten ist 61, Eduard Geyer 82. Für unsere Glaskugel kein Hindernis: Sie plant 2027 fest mit beiden.</p><p lang="en">Ulf Kirsten is 61, Eduard Geyer 82. That’s no obstacle for our crystal ball: it’s firmly counting on both of them in 2027.</p><a href="https://www.berliner-zeitung.de/article/dynamo-dresden-energie-cottbus-1-fc-magdeburg-ulf-kirsten-eduard-geyer-glaskugel-2027-10709315" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">USA erhöhen im Handelsstreit mit Kanada die Zölle auf Autos und Autoteile</h3><h3 lang="en">The US is raising tariffs on cars and car parts in the trade dispute with Canada</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1798783333000"></time></p></summary><div class="more"><p lang="de">Im Handelsstreit mit Kanada will die US-Regierung die Einfuhrzölle auf Autos und Autoteile von bisher 25 auf 35 Prozent erhöhen.</p><p lang="en">In the trade dispute with Canada, the US government intends to increase import duties on cars and car parts from the current 25 per cent to 35 per cent.</p><a href="https://www.tagesschau.de/wirtschaft/weltwirtschaft/usa-kanada-zoelle-autos-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Fischer wird Union-Trainer, Hertha feiert im März: Unsere Glaskugel kennt 2027</h3><h3 lang="en">Fischer to become Union manager, Hertha to celebrate in March: Our crystal ball predicts 2027</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798786800000"></time></p></summary><div class="more"><p lang="de">Wie wird das Fußballjahr 2027 für Union und Hertha? Hier kommt ein (nicht ganz ernst gemeinter) Blick in die Glaskugel auf das, was vor beiden Klubs steht.</p><p lang="en">What will the 2027 football season hold for Union and Hertha? Here’s a (not entirely serious) look into the crystal ball at what lies ahead for both clubs.</p><a href="https://www.berliner-zeitung.de/article/hertha-bsc-1-fc-union-berlin-aufstieg-abstiegskampf-bundesliga-glaskugel-2027-10709284" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section></main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="1798808491281"></span>
+  <button type="button" class="refresh" id="refresh">
+    <span lang="de">↻ Jetzt aktualisieren</span><span lang="en">↻ Update now</span>
+  </button>
+  <span id="status" role="status"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+
+  // ── "Update now": starts the GitHub workflow, then waits for the new page ──
+  // The GitHub token is asked for once and kept only in this browser (localStorage),
+  // never in the published page.
+  var REPO = "nathan-h-le/daily-paper", KEY = "gh-token";
+  var btn = document.getElementById("refresh"), statusEl = document.getElementById("status");
+
+  function say(de, en) { statusEl.textContent = root.dataset.lang === "de" ? de : en; }
+
+  // What to tell the reader when GitHub refuses, and whether the saved token is bad.
+  // Returns {de: "...", en: "...", forget: true|false}.
+  // rateLimited: GitHub said no requests are left for now (X-RateLimit-Remaining: 0).
+  function explain(code, rateLimited) {
+    if ((code === 403 || code === 429) && rateLimited) return { de: "Zu viele Anfragen – bitte in einer Stunde erneut versuchen.", en: "Too many requests – please try again in an hour.", forget: false };
+    if (code === 403) return { de: "Token hat nicht das Recht „Actions: Read and write“ – bitte Token prüfen und neu eingeben.", en: "Token lacks the “Actions: Read and write” permission – check it and enter it again.", forget: true };
+    if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
+    if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
+    return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
+  }
+
+  // Reads the new page straight from the repository as soon as the workflow has pushed it,
+  // instead of waiting ~30 s more for GitHub Pages to publish it. Checks every 3 s.
+  function waitForNewPage(oldTs, token, started) {
+    var secs = Math.round((Date.now() - started) / 1000);
+    if (secs > 150) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    say("Neue Nachrichten werden geladen … " + secs + " s", "Fetching new headlines … " + secs + " s");
+    setTimeout(function () {
+      fetch("https://api.github.com/repos/" + REPO + "/contents/docs/index.html?ref=main", {
+        cache: "no-store",
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw+json" }
+      }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .catch(function () {   // API not reachable: fall back to the published page
+          return fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); });
+        })
+        .then(function (text) {
+          var m = text.match(/id="updated" data-ts="(\d+)"/);
+          if (m && +m[1] > oldTs) { document.open(); document.write(text); document.close(); }
+          else { waitForNewPage(oldTs, token, started); }
+        }).catch(function () { waitForNewPage(oldTs, token, started); });
+    }, 3000);
+  }
+
+  btn.addEventListener("click", function () {
+    var token = null;
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+    if (!token) {
+      token = (prompt(root.dataset.lang === "de"
+        ? "GitHub-Token einfügen (wird nur auf diesem Gerät gespeichert):"
+        : "Paste your GitHub token (saved on this device only):") || "").trim();
+      if (!token) return;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+    }
+    btn.disabled = true;
+    say("Wird gestartet …", "Starting …");
+    fetch("https://api.github.com/repos/" + REPO + "/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" })
+    }).then(function (r) {
+      if (r.status === 204) {
+        waitForNewPage(+document.getElementById("updated").dataset.ts, token, Date.now());
+        return;
+      }
+      var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");
+      if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      say(e.de, e.en);
+      btn.disabled = false;
+    }).catch(function () {
+      say("Keine Verbindung.", "No connection.");
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>

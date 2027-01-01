@@ -1,15 +1,11 @@
 {
- "https://taz.de/Boellerverbote-in-Berlin/!6241688/": [
-  1798632284.567752,
-  "Böllerverbote in Berlin: Mal am Tag, mal in der Nacht"
- ],
- "https://taz.de/Neues-europaeisches-Asylsystem/!6241772/": [
-  1798666283.823958,
-  "Neues europäisches Asylsystem: Kinder auch im BER festgehalten"
- ],
  "https://taz.de/Silvester-in-Berlin/!6242327/": [
   1798752469.085915,
   "Silvester in Berlin: Zwischen Partystimmung und Anspannung"
+ ],
+ "https://www.berliner-zeitung.de/article/berlin-silvester-polizei-ermittlungsverfahren-pyrotechnik-10750584": [
+  1798808491.281063,
+  "„Keine besonderen Vorkommnisse“: Was die Polizei Berlin über die Böllerverbotszonen sagt – und was sonst geschah"
  ],
  "https://www.berliner-zeitung.de/article/berliner-taxis-duerfen-am-ber-nicht-mehr-warten-10724951": [
   1798720503.284062,
@@ -23,21 +19,25 @@
   1798752469.085915,
   "CDU weiter Spitzenreiter: Großspenden an Parteien gingen 2026 stark zurück"
  ],
- "https://www.berliner-zeitung.de/article/erst-millionen-dann-buergergeld-wenn-fussballstars-ihr-gesamtes-vermoegen-verlieren-10745869": [
-  1798632284.567752,
-  "Erst Millionen, dann Bürgergeld: Wenn Fußballstars ihr gesamtes Vermögen verlieren"
+ "https://www.berliner-zeitung.de/article/dresden-silvesternacht-neustadt-barrikaden-gewalt-10750037": [
+  1798808491.281063,
+  "Dresdner Silvesternacht zwischen Feierlaune und Gewalt"
+ ],
+ "https://www.berliner-zeitung.de/article/dynamo-dresden-energie-cottbus-1-fc-magdeburg-ulf-kirsten-eduard-geyer-glaskugel-2027-10709315": [
+  1798808491.281063,
+  "Kirsten stürmt für Dynamo, Geyer schleift Cottbus: Unsere Glaskugel für 2027"
+ ],
+ "https://www.berliner-zeitung.de/article/hat-sich-in-massen-gehalten-berliner-feuerwehr-zieht-positive-silvesterbilanz-10749618": [
+  1798808491.281063,
+  "„Hat sich in Maßen gehalten“: Berliner Feuerwehr zieht positive Silvesterbilanz"
+ ],
+ "https://www.berliner-zeitung.de/article/hertha-bsc-1-fc-union-berlin-aufstieg-abstiegskampf-bundesliga-glaskugel-2027-10709284": [
+  1798808491.281063,
+  "Fischer wird Union-Trainer, Hertha feiert im März: Unsere Glaskugel kennt 2027"
  ],
  "https://www.berliner-zeitung.de/article/kostenfallen-im-netz-und-neue-riester-regeln-worauf-verbraucher-2027-achten-sollten-10748441": [
   1798752469.085915,
   "Kostenfallen im Netz und neue Riester-Regeln: Worauf Verbraucher 2027 achten sollten"
- ],
- "https://www.berliner-zeitung.de/article/lng-eu-verbot-trifft-russland-hart-bei-40-prozent-rabatt-entgehen-moskau-38-milliarden-euro-10746809": [
-  1798666283.823958,
-  "LNG: EU-Verbot trifft Russland hart – bei 40 Prozent Rabatt entgehen Moskau 3,8 Milliarden Euro"
- ],
- "https://www.berliner-zeitung.de/article/mehr-verkehrstote-in-berlin-vier-e-scooter-fahrer-starben-die-juengste-war-erst-14-10745940": [
-  1798632284.567752,
-  "Mehr Verkehrstote in Berlin: Vier E-Scooter-Fahrer starben – die Jüngste war erst 14"
  ],
  "https://www.berliner-zeitung.de/article/schoen-wer-ein-haus-hat-hier-kann-man-mit-der-energiewende-richtig-sparen-10748158": [
   1798720503.284062,
@@ -51,17 +51,9 @@
   1798720503.284062,
   "Neuköllner Kellerbrand: Feuerwehr rettet Bewohner mit Fluchthauben – auch ein Kind"
  ],
- "https://www.morgenpost.de/berlin/article414054956/silvester-in-berlin-mehr-als-eine-tonne-feuerwerk-in-lichtenberg-beschlagnahmt.html": [
-  1798666283.823958,
-  "Silvester in Berlin: Eine Tonne Pyrotechnik in Lichtenberg beschlagnahmt"
- ],
- "https://www.morgenpost.de/berlin/article414059092/kuenstliche-intelligenz-sorgt-fuer-antragsflut-an-berliner-sozialgericht.html": [
-  1798632284.567752,
-  "Künstliche Intelligenz sorgt für Antragsflut an Berliner Sozialgericht"
- ],
- "https://www.morgenpost.de/berlin/article414059218/draussen-silvester-feiern-so-wird-das-wetter-zum-jahreswechsel-in-berlin.html": [
-  1798632284.567752,
-  "Draußen Silvester feiern? So wird das Wetter zum Jahreswechsel in Berlin"
+ "https://www.morgenpost.de/berlin/article414054956/silvester-berlin-2026-kugelbombe-explosion-news-aktuell-polizei-feuerwehr-liveticker.html": [
+  1798808491.281063,
+  "Silvester 2026 Berlin: Mehr als 400 Festnahmen – Video zeigt explodierende Kugelbombe"
  ],
  "https://www.morgenpost.de/berlin/article414061978/silvester-berlin-boellern-regeln.html": [
   1798752469.085915,
@@ -71,14 +63,6 @@
   1798720503.284062,
   "Wegner ruft zu Zusammenhalt auf: „Mehr Miteinander als Gegeneinander“"
  ],
- "https://www.morgenpost.de/berlin/article414066277/raeumung-von-rigaer-94-wohnung-rechtswidrig-doch-der-neue-mieter-blockiert.html": [
-  1798666283.823958,
-  "Räumung von „Rigaer 94“-Wohnung rechtswidrig – doch der neue Mieter blockiert"
- ],
- "https://www.morgenpost.de/berlin/article414066461/toedliche-polizeischuesse-in-lichtenrade-mordkommission-uebernimmt-den-fall.html": [
-  1798666283.823958,
-  "Tödliche Polizeischüsse in Lichtenrade: Mordkommission übernimmt den Fall"
- ],
  "https://www.morgenpost.de/berlin/article414067977/ansturm-auf-das-pergamonmuseum-schon-rund-10000-tickets-verkauft.html": [
   1798720503.284062,
   "Ansturm auf das Pergamonmuseum – schon rund 10.000 Tickets verkauft"
@@ -87,6 +71,10 @@
   1798752469.085915,
   "Silvester-Ärger wegen Tank-Sparern: Berliner Feuerwehr kämpft mit Spritmangel"
  ],
+ "https://www.morgenpost.de/berlin/article414072051/wohnung-in-neukoelln-brennt-vollstaendig-aus-feuerwehr-rettet-kleinkind.html": [
+  1798808491.281063,
+  "Wohnung in Neukölln brennt vollständig aus – Feuerwehr rettet Kleinkind"
+ ],
  "https://www.morgenpost.de/bezirke/pankow/article414063715/raetsel-um-verkehrskameras-in-rosenthal-niemand-will-sie-aufgehaengt-haben.html": [
   1798720503.284062,
   "Rätsel um Verkehrskameras in Rosenthal: Niemand will sie aufgehängt haben"
@@ -94,14 +82,6 @@
  "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-brandenburg-silvester-regeln-feuerwerk-verkauf-verbot-zonen-party.html": [
   1798720503.284062,
   "Silvester in Berlin und Brandenburg: Feuerwerk, Böllerverbote, Partys"
- ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-neukoelln-raeuberische-erpressung-restaurant-beil-.html": [
-  1798632284.567752,
-  "Mutmaßliche Erpressung eskaliert: Schlägerei auf der Sonnenallee"
- ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-polizeieinsatz-mann-tot-schuss.html": [
-  1798632284.567752,
-  "Mann bei Polizeieinsatz angeschossen und gestorben"
  ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/braeuche-tradition-neujahr-silvester.html": [
   1798752469.085915,
@@ -115,25 +95,17 @@
   1798720503.284062,
   "Polizei räumt Ostkreuz nach Bombendrohung - und gibt Entwarnung"
  ],
- "https://www.rbb24.de/panorama/beitrag/2026/12/wetter-bilanz-wetterdienst-wenig-regen-berlin-brandenburg-2026.html": [
-  1798666283.823958,
-  "Wetterdienst-Bilanz: Nirgendwo so wenig Regen wie in Berlin und Brandenburg"
+ "https://www.rbb24.de/panorama/beitrag/2027/01/berlin-adlershof-autofahrer-marktplatz-fussgaenger-verletzt.html": [
+  1798808491.281063,
+  "Autofahrer fährt auf Marktplatz und verletzt zwei Fußgänger"
+ ],
+ "https://www.rbb24.de/panorama/beitrag/2027/01/berlin-lichtenberg-tram-unfall-mann-toedlich-verletzt.html": [
+  1798808491.281063,
+  "Mann gerät unter Tram und stirbt"
  ],
  "https://www.rbb24.de/sport/beitrag/2026/12/basketball-bundesliga-alba-berlin-rostock-seawolves-bbl.html": [
   1798752469.085915,
   "Alba Berlin verliert gegen Rostock"
- ],
- "https://www.rbb24.de/sport/beitrag/2026/12/darts-wm-2027-achtelfinale-martin-schindler-andrew-gilding.html": [
-  1798666283.823958,
-  "Darts-WM: Schindler verliert Achtelfinal-Krimi gegen \"Goldfinger\""
- ],
- "https://www.rbb24.de/wirtschaft/beitrag/2026/12/polen-verlaengerung-preisbremse-tanken.html": [
-  1798666283.823958,
-  "Spritpreise: Polen verlängert Maßnahmen bis Ende Januar"
- ],
- "https://www.spiegel.de/politik/deutschland/kuba-bundesregierung-sieht-keine-voelkerrechtliche-grundlage-fuer-us-angriff-auf-kuba-a-3e564d9b-920c-4887-ace0-f4bfa6ffa0dc#ref=rss": [
-  1798666283.823958,
-  "Kuba: Bundesregierung sieht keine völkerrechtliche Grundlage für US-Angriff auf Kuba"
  ],
  "https://www.spiegel.de/politik/deutschland/spritpreise-spd-fraktionschef-matthias-miersch-sieht-keinen-spielraum-fuer-neue-steuersenkung-auf-kraftstoffe-a-54d5f2cb-585f-48c1-8dc8-425be8f683e5#ref=rss": [
   1798752469.085915,
@@ -147,41 +119,29 @@
   1798752469.085915,
   "Diese positiven Trends brachte 2026"
  ],
- "https://www.tagesschau.de/inland/gesellschaft/wetterbilanz-2026-100.html": [
-  1798666283.823958,
-  "Wetterbilanz 2026: Hitzerekorde, Niedrigwasser und Schneechaos"
- ],
- "https://www.tagesschau.de/wirtschaft/finanzen/boerse-jahresrueckblick-2026-100.html": [
-  1798666283.823958,
-  "Börsenjahr 2026: Ölpreise und KI geben die Richtung vor"
- ],
- "https://www.tagesschau.de/wirtschaft/finanzen/boersenjahr-dax-verlierer-gewinner-100.html": [
-  1798632284.567752,
-  "DAX 2026: Die größten Gewinner und Verlierer des Jahres"
- ],
- "https://www.tagesschau.de/wirtschaft/konjunktur/truger-steuererhoehungen-100.html": [
-  1798632284.567752,
-  "Wirtschaftsweiser Truger erwartet höhere Steuern"
- ],
  "https://www.tagesschau.de/wirtschaft/unternehmen/autobranche-herausforderungen-china-konkurrenz-standort-innovation-100.html": [
   1798752469.085915,
   "Chinesische Anbieter setzen deutsche Autobauer weiter unter Druck"
  ],
- "https://www.tagesspiegel.de/berlin/dpa-auswertung-des-dwd-heiss-und-trocken-so-war-das-wetter-im-jahr-2026-16469037.html": [
-  1798666283.823958,
-  "Heiß und trocken: So war das Wetter im Jahr 2026"
+ "https://www.tagesschau.de/wirtschaft/verbraucher/benzin-preise-tankrabatt-ende-100.html": [
+  1798808491.281063,
+  "Nach Auslaufen des \"Tankrabatts\" - Preise für Benzin und Diesel gestiegen"
  ],
- "https://www.tagesspiegel.de/berlin/dpa-eine-person-verletzt-wohnung-brennt-in-der-nacht-feuerwehr-rettet-menschen-16465977.html": [
-  1798632284.567752,
-  "Wohnung brennt in der Nacht - Feuerwehr rettet Menschen"
+ "https://www.tagesschau.de/wirtschaft/weltwirtschaft/usa-kanada-zoelle-autos-100.html": [
+  1798808491.281063,
+  "USA erhöhen im Handelsstreit mit Kanada die Zölle auf Autos und Autoteile"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-grosseinsatz-in-silvesternacht-silvester-in-potsdam-eskaliert-angriffe-mit-pyrotechnik-16472876.html": [
+  1798808491.281063,
+  "Silvester in Potsdam eskaliert: Angriffe mit Pyrotechnik"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-jahreswechsel-innensenatorin-409-festnahmen-in-silvesternacht-16472856.html": [
+  1798808491.281063,
+  "Innensenatorin: 409 Festnahmen in Silvesternacht"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-jahreswechsel-ruhe-vor-dem-sturm-nacht-vor-silvester-noch-recht-ruhig-16471126.html": [
   1798720503.284062,
   "„Ruhe vor dem Sturm“ - Nacht vor Silvester noch recht ruhig"
- ],
- "https://www.tagesspiegel.de/berlin/dpa-parteien-innerparteiliche-kritik-wohin-steuert-die-berliner-spd-16466976.html": [
-  1798632284.567752,
-  "Innerparteiliche Kritik: Wohin steuert die Berliner SPD?"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-probleme-zu-silvester-spritprobleme-bei-feuerwehr-engpasse-an-tankstellen-16471907.html": [
   1798752469.085915,
@@ -195,17 +155,9 @@
   1798752469.085915,
   "Kurzzeitige Stromprobleme bei Demo-Party an der Siegessäule"
  ],
- "https://www.tagesspiegel.de/berlin/dpa-zum-jahreswechsel-brandenburg-verstarkt-polizeikrafte-in-der-silvesternacht-16467661.html": [
-  1798632284.567752,
-  "Brandenburg verstärkt Polizeikräfte in der Silvesternacht"
- ],
- "https://www.tagesspiegel.de/berlin/dpa-zweite-fussball-bundesliga-energie-cottbus-stellt-tolcay-cigerci-vom-training-frei-16465815.html": [
-  1798632284.567752,
-  "Energie Cottbus stellt Tolcay Cigerci vom Training frei"
- ],
- "https://www.tagesspiegel.de/berlin/eigentumer-verliert-im-eilverfahren-vor-berliner-gericht-bewohner-darf-nach-raumung-zuruck-in-die-rigaer-strasse-94-16468629.html": [
-  1798666283.823958,
-  "Bewohner darf zurück in die Rigaer Straße 94 – doch der Beschluss kann nicht durchgesetzt werden"
+ "https://www.tagesspiegel.de/berlin/dpa-silvesternacht-in-potsdam-redmann-zu-angriffen-tater-schnell-zur-verantwortung-ziehen-16473592.html": [
+  1798808491.281063,
+  "Redmann zu Angriffen: Täter schnell zur Verantwortung ziehen"
  ],
  "https://www.tagesspiegel.de/berlin/mehrere-autos-und-wohnhauser-betroffen-berliner-feuerwehr-ruckt-schon-in-der-nacht-vor-silvester-zu-mehreren-branden-aus-16471025.html": [
   1798720503.284062,
@@ -215,25 +167,13 @@
   1798752469.085915,
   "Polizeischutz für Wahlkreisbüro von Berlins Innensenatorin Spranger"
  ],
- "https://www.tagesspiegel.de/gesellschaft/dpa-theater-film-und-fernsehen-boxhagener-platz-schauspielerin-gudrun-ritter-ist-tot-16469494.html": [
-  1798666283.823958,
-  "„Boxhagener Platz“: Schauspielerin Gudrun Ritter ist tot"
- ],
- "https://www.zeit.de/politik/deutschland/2026-12/grenzkontrollen-luxemburg-ovg-rheinland-pfalz-bundespolizei-gxe": [
-  1798666283.823958,
-  "Grenzkontrollen zu Luxemburg: Grenzkontrollen an deutsch-luxemburgischer Grenze 2025 rechtmäßig"
- ],
- "https://www.zeit.de/politik/deutschland/2026-12/nabu-dinosaurier-des-jahres-katherina-reiche-cdu-energiepolitik-gxe": [
-  1798632284.567752,
-  "»Dinosaurier des Jahres«: Nabu verleiht Bundesregierung Negativpreis für Energiepolitik"
+ "https://www.tagesspiegel.de/potsdam/brandenburg/dpa-31-jahriger-stirbt-bei-boller-unfall-16472513.html": [
+  1798808491.281063,
+  "31-Jähriger stirbt bei Böller-Unfall"
  ],
  "https://www.zeit.de/politik/deutschland/2026-12/neujahrsansprache-friedrich-merz-cdu-politik-der-mitte-reformen-gxe": [
   1798720503.284062,
   "Neujahrsansprache von Friedrich Merz: Friedrich Merz ruft für 2027 zu Zuversicht und Geduld auf"
- ],
- "https://www.zeit.de/politik/deutschland/2026-12/primaerztsystem-hausarzt-ueberweisung-facharzt-strafgebuehr-kritik-oliver-blatt-krankenkassen-patientenschuetzer": [
-  1798632284.567752,
-  "Primärarztsystem: Gesetzliche Krankenkassen lehnen Gebühr für Facharzttermine ab"
  ],
  "https://www.zeit.de/politik/deutschland/2026-12/reformen-2027-rente-pflege-steuer-arbeitsmarkt": [
   1798720503.284062,

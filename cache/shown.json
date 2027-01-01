@@ -1,4 +1,8 @@
 {
+ "https://taz.de/Moeglicher-Angriff-auf-Dienstleister/!6242661/": [
+  1798839925.098529,
+  "Möglicher Angriff auf IT-Dienstleister: Cyberangriff auf Landtag?"
+ ],
  "https://taz.de/Silvester-in-Berlin/!6242327/": [
   1798752469.085915,
   "Silvester in Berlin: Zwischen Partystimmung und Anspannung"
@@ -43,6 +47,14 @@
   1798720503.284062,
   "Schön, wer ein Haus hat: Hier kann man mit der Energiewende richtig sparen"
  ],
+ "https://www.berliner-zeitung.de/article/schusswaffen-in-der-u8-an-silvester-polizei-prueft-bilder-10750650": [
+  1798839925.098529,
+  "Schreckschuss-MP in der U8: Polizei stellt 33-Jährigen in Mitte"
+ ],
+ "https://www.berliner-zeitung.de/article/silvesternacht-in-kreuzberg-unbekannte-sprengen-blitzer-mit-feuerwerkskoerper-10750782": [
+  1798839925.098529,
+  "Silvesternacht in Kreuzberg: Unbekannte sprengen Blitzer mit Feuerwerkskörper"
+ ],
  "https://www.berliner-zeitung.de/article/zarina-rednik-polizei-fahndung-dresden-sorgerecht-10747024": [
   1798720503.284062,
   "Polizei fahndet nach der Tochter der „Freien Familie“ Rednik aus Dresden"
@@ -75,9 +87,25 @@
   1798808491.281063,
   "Wohnung in Neukölln brennt vollständig aus – Feuerwehr rettet Kleinkind"
  ],
+ "https://www.morgenpost.de/berlin/article414073755/montag-gehtE28099s-los-warum-die-berliner-s-bahn-jetzt-hunderte-zuege-sanieren-muss.html": [
+  1798839925.098529,
+  "Montag geht’s los: Warum die Berliner S-Bahn jetzt Hunderte Züge sanieren muss"
+ ],
+ "https://www.morgenpost.de/berlin/article414073978/wasserrohrbruch-in-friedrichsfelde-600-haushalte-ohne-leitungswasser.html": [
+  1798839925.098529,
+  "Wasserrohrbruch in Friedrichsfelde: 600 Haushalte über Stunden ohne Leitungswasser"
+ ],
+ "https://www.morgenpost.de/berlin/article414076647/blitzer-am-mehringdamm-zerstoert-polizei-bittet-um-hinweise.html": [
+  1798839925.098529,
+  "Blitzer am Mehringdamm zerstört – Polizei bittet um Hinweise"
+ ],
  "https://www.morgenpost.de/bezirke/pankow/article414063715/raetsel-um-verkehrskameras-in-rosenthal-niemand-will-sie-aufgehaengt-haben.html": [
   1798720503.284062,
   "Rätsel um Verkehrskameras in Rosenthal: Niemand will sie aufgehängt haben"
+ ],
+ "https://www.morgenpost.de/bezirke/tempelhof-schoeneberg/article414074922/alter-netto-in-flammen-am-neujahrstag-loescht-die-feuerwehr-in-tempelhof-weiter.html": [
+  1798839925.098529,
+  "Alter Netto in Flammen: Am Neujahrstag löscht die Feuerwehr in Tempelhof weiter"
  ],
  "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-brandenburg-silvester-regeln-feuerwerk-verkauf-verbot-zonen-party.html": [
   1798720503.284062,
@@ -103,13 +131,25 @@
   1798808491.281063,
   "Mann gerät unter Tram und stirbt"
  ],
+ "https://www.rbb24.de/panorama/beitrag/2027/01/rohrbruch-berlin-friedrichsfelde-wasserversorgung-wasser.html": [
+  1798839925.098529,
+  "Rohrbruch in Berlin-Friedrichsfelde behoben: 600 Wohnungen zeitweise ohne Wasser"
+ ],
  "https://www.rbb24.de/sport/beitrag/2026/12/basketball-bundesliga-alba-berlin-rostock-seawolves-bbl.html": [
   1798752469.085915,
   "Alba Berlin verliert gegen Rostock"
  ],
+ "https://www.rbb24.de/sport/beitrag/2027/01/fussball-union-berlin-verpflichtet-davie-selke.html": [
+  1798839925.098529,
+  "Union Berlin verpflichtet Ex-Herthaner Davie Selke"
+ ],
  "https://www.spiegel.de/politik/deutschland/spritpreise-spd-fraktionschef-matthias-miersch-sieht-keinen-spielraum-fuer-neue-steuersenkung-auf-kraftstoffe-a-54d5f2cb-585f-48c1-8dc8-425be8f683e5#ref=rss": [
   1798752469.085915,
   "Spritpreise: Matthias Miersch sieht keinen Spielraum für neue Steuersenkung"
+ ],
+ "https://www.tagesschau.de/inland/gesellschaft/silvester-feuerwerk-debatte-100.html": [
+  1798839925.098529,
+  "Debatte über Böllerverbot auch zu Neujahr"
  ],
  "https://www.tagesschau.de/inland/gesellschaft/silvester-vorbereitungen-100.html": [
   1798720503.284062,
@@ -118,6 +158,10 @@
  "https://www.tagesschau.de/inland/gesellschaft/trends-2026-jahresrueckblick-100.html": [
   1798752469.085915,
   "Diese positiven Trends brachte 2026"
+ ],
+ "https://www.tagesschau.de/inland/unwetter-warnung-sturm-100.html": [
+  1798839925.098529,
+  "Sturmtief: Stromausfälle in Frankreich - Unwetterwarnungen für Deutschland"
  ],
  "https://www.tagesschau.de/wirtschaft/unternehmen/autobranche-herausforderungen-china-konkurrenz-standort-innovation-100.html": [
   1798752469.085915,
@@ -142,6 +186,18 @@
  "https://www.tagesspiegel.de/berlin/dpa-jahreswechsel-ruhe-vor-dem-sturm-nacht-vor-silvester-noch-recht-ruhig-16471126.html": [
   1798720503.284062,
   "„Ruhe vor dem Sturm“ - Nacht vor Silvester noch recht ruhig"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-jahreswechsel-silvester-bilanz-400-festnahmen-rund-30-boller-verletzte-16473517.html": [
+  1798839925.098529,
+  "Silvester-Bilanz: 400 Festnahmen, rund 30 Böller-Verletzte"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-kriminalitat-messerattacke-bei-streit-zahlreiche-verletzungen-16473634.html": [
+  1798839925.098529,
+  "Messerattacke bei Streit - zahlreiche Verletzungen"
+ ],
+ "https://www.tagesspiegel.de/berlin/dpa-kriminalitat-mit-waffen-in-berlins-u-bahn-hantiert-festnahme-16473943.html": [
+  1798839925.098529,
+  "Mit Waffen in Berlins U-Bahn hantiert - Festnahme"
  ],
  "https://www.tagesspiegel.de/berlin/dpa-probleme-zu-silvester-spritprobleme-bei-feuerwehr-engpasse-an-tankstellen-16471907.html": [
   1798752469.085915,
@@ -178,5 +234,9 @@
  "https://www.zeit.de/politik/deutschland/2026-12/reformen-2027-rente-pflege-steuer-arbeitsmarkt": [
   1798720503.284062,
   "Vorhaben der Bundesregierung: Reformjahr – dieses Mal wirklich?"
+ ],
+ "https://www.zeit.de/politik/deutschland/2027-01/angriffe-einsatzkraefte-silvesternacht-nordrhein-westfalen-verdi-gxe": [
+  1798839925.098529,
+  "Angriffe auf Einsatzkräfte: Ver.di fordert mehr Böllerverbotszonen und Schutz für Einsatzkräfte"
  ]
 }

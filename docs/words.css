@@ -1,0 +1,43 @@
+/* Dictionary popup (words.js): dark in both themes, like the one in SubTrans */
+details[open] .w, #saved-words .w { cursor: pointer; border-radius: 3px; }
+details[open] h3 .w:hover, .more .w:hover { background: var(--chip); }
+.w.w-on { background: var(--accent); color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+.w-art { font-weight: 700; }
+#word-pop {
+  position: absolute; z-index: 10; width: min(360px, calc(100vw - 16px)); overflow-y: auto; overscroll-behavior: contain;
+  padding: 10px 14px 0; border-radius: 10px; background: #1e1e24; color: #eee; box-shadow: 0 6px 28px rgba(0, 0, 0, .45);
+  font: 15px/1.4 var(--sans); text-align: left;
+}
+#word-pop[hidden], #saved-words[hidden] { display: none; }
+#word-pop b { font-weight: 600; color: #fff; }
+#word-pop .w-title { font-size: 17px; }
+#word-pop .w-title b { color: #ffd866; }
+#word-pop .w-dim, #word-pop small { color: #bbb; }
+#word-pop .w-head { color: #9aa0ff; font-size: 12px; text-transform: uppercase; }
+#word-pop .w-sub { margin-top: 10px; color: #9aa0ff; font-size: 12.5px; }
+#word-pop .w-entry, #word-pop .w-roots { margin-top: 8px; padding-top: 7px; border-top: 1px solid #3a3a42; }
+#word-pop .w-form { color: #aaa; font-size: 13px; font-style: italic; }
+#word-pop mark { background: none; color: #ffd866; }
+#word-pop .w-parts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+#word-pop .w-part { display: inline-flex; flex-direction: column; max-width: 100%; padding: 5px 9px; border-radius: 6px; background: #2b2b34; }
+#word-pop small { font-size: 12.5px; }
+#word-pop .w-der { color: #6aa9ff; }
+#word-pop .w-die { color: #ff6b7a; }
+#word-pop .w-das { color: #5fd38a; }
+#word-pop .w-save {
+  position: sticky; bottom: 0; display: block; width: calc(100% + 28px); margin: 12px -14px 0; min-height: 44px; border: 0;
+  background: #20302a; color: #9fe3c0; font: 600 14px var(--sans); cursor: pointer;
+}
+#saved-words { margin-top: 20px; font-size: 15px; }
+#saved-words summary { display: list-item; padding: 8px 0; font-weight: 600; list-style: none; }
+#saved-words summary::before { content: none; }
+#word-pop .w-save:disabled { opacity: .75; cursor: default; }
+#saved-words .refresh { margin: 2px 0 8px; }
+#saved-words .w-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--rule); }
+#saved-words p { margin: 3px 0 0; font: 14px/1.4 var(--serif); }
+#saved-words [data-remove] { flex: none; align-self: start; width: 44px; height: 36px; border: 0; background: none; color: var(--muted); font-size: 15px; cursor: pointer; }
+#saved-words .w { font-weight: 600; }
+#saved-words .w-dim { color: var(--muted); }
+#saved-words .w-der { color: #2f74d0; }
+#saved-words .w-die { color: #d83a4c; }
+#saved-words .w-das { color: #27864d; }

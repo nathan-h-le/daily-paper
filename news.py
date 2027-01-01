@@ -358,6 +358,8 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
+<link rel="stylesheet" href="words.css">
+<script src="words.js" defer></script>
 <script>
   (function () {
     var l = "de";
@@ -627,7 +629,8 @@ def main() -> int:
     (DOCS / "archive").mkdir(parents=True, exist_ok=True)
     (DOCS / ".nojekyll").touch()
     (DOCS / "index.html").write_text(page, encoding="utf-8")
-    (DOCS / "archive" / f"{now:%Y-%m-%d}.html").write_text(page, encoding="utf-8")
+    (DOCS / "archive" / f"{now:%Y-%m-%d}.html").write_text(
+        page.replace('="words.', '="../words.'), encoding="utf-8")
 
     print(f"\nWrote docs/index.html: {len(berlin)} Berlin + {len(germany)} Germany + {len(more)} more", file=sys.stderr)
     for i, s in enumerate(page_stories, 1):

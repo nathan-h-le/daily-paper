@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berlin Briefing</title>
+<meta name="apple-mobile-web-app-title" content="Berlin Briefing">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../words.css">
+<script src="../words.js" defer></script>
+<script>
+  (function () {
+    var l = "de";
+    try { l = localStorage.getItem("lang") || "de"; } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f2ea; --ink: #1b1a17; --muted: #6f6a5f; --rule: #dcd6c8;
+    --accent: #c8102e; --chip: #ebe6da;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16150f; --ink: #ece8dd; --muted: #9a9486; --rule: #2e2c25; --accent: #ff5a5f; --chip: #25231c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; max-width: 640px; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.35;
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  }
+  html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
+  header { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--serif); font-size: 30px; letter-spacing: -0.01em; margin: 0; }
+  h1 b { color: var(--accent); font-weight: inherit; }
+  .date { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button {
+    font: 600 13px var(--sans); padding: 7px 13px; border: 0; background: none; color: var(--ink);
+    min-width: 44px; min-height: 34px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h2 {
+    font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 22px 0 2px;
+  }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: n calc(var(--start, 1) - 1); }
+  li { counter-increment: n; border-bottom: 1px solid var(--rule); }
+  summary {
+    display: grid; grid-template-columns: 28px 1fr; column-gap: 8px;
+    padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: counter(n); grid-row: span 2; font: 600 15px var(--serif);
+    color: var(--muted); padding-top: 2px;
+  }
+  summary:active h3, details[open] h3 { color: var(--accent); }
+  .more { margin: -4px 0 0 36px; padding-bottom: 14px; animation: open .18s ease-out; }
+  .more p { margin: 0 0 8px; font: 16px/1.45 var(--serif); }
+  .more a { font: 600 13.5px var(--sans); color: var(--accent); text-decoration: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  h3 { font: 600 18px/1.3 var(--serif); margin: 0; }
+  .meta {
+    margin: 5px 0 0; font-size: 12.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  }
+  .src { font-weight: 600; }
+  time:not(:empty)::before { content: "· "; }
+  .tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--chip); padding: 8px 10px; border-radius: 6px; }
+  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .refresh {
+    display: block; margin: 12px auto 0; font: 600 13px var(--sans); color: var(--ink);
+    background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; min-height: 36px; cursor: pointer;
+  }
+  .refresh:disabled { opacity: .55; cursor: default; }
+  #status:not(:empty) { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Berlin Briefing</h1>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de">DE</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <p class="date"><span lang="de">Samstag, 2. Januar 2027</span><span lang="en">Saturday, 2 January 2027</span></p>
+</header>
+
+<main><section><h2><span lang="de">Berlin</span><span lang="en">Berlin</span></h2><ol start="1"><li><details><summary><h3 lang="de">Auch wegen Ryanair: Flughafen BER zählt 2026 weniger Passagiere</h3><h3 lang="en">Partly due to Ryanair: BER Airport records fewer passengers in 2026</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798875877000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Unter anderem der Teil-Rückzug von Ryanair verhagelt dem Hauptstadtflughafen die Bilanz. In diesem Jahr dürften es noch weniger Passagiere werden.</p><p lang="en">Among other things, Ryanair’s partial withdrawal is taking its toll on the capital’s airport’s figures. Passenger numbers are likely to fall even further this year.</p><a href="https://www.morgenpost.de/berlin/article414076980/auch-wegen-ryanair-flughafen-ber-zaehlt-2026-weniger-passagiere.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Neuer Senat oder Hängepartie? Das Jahr 2027 wird für Berlin spannend</h3><h3 lang="en">A new Senate or a stalemate? 2027 is set to be an exciting year for Berlin</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798873200000"></time><span class="tag">📋 <span lang="de">Regeln</span><span lang="en">Rules</span></span></p></summary><div class="more"><p lang="de">2026 hat in der Stadt neue politische Kräfteverhältnisse gebracht, Kai Wegner verlor seinen Einfluss. Beginnt nun ein neues Kapitel?</p><p lang="en">2026 brought about a shift in the political balance of power in the city, and Kai Wegner lost his influence. Is a new chapter now beginning?</p><a href="https://www.morgenpost.de/blogs-kolumnen/article414060721/neuer-senat-oder-haengepartie-das-jahr-2027-wird-fuer-berlin-spannend.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Nach Stromausfall in Potsdam: Edis untersucht zwei Leitungen</h3><h3 lang="en">Following a power cut in Potsdam: Edis is investigating two power lines</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798889247000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Am Neujahrsabend fiel in Teilen Potsdams und anderen Orten für rund eine Stunde der Strom aus. Zwei Hochspannungsleitungen waren betroffen.</p><p lang="en">On New Year’s Eve, parts of Potsdam and other towns experienced a power cut lasting around an hour. Two high-voltage power lines were affected.</p><a href="https://www.tagesspiegel.de/berlin/dpa-ausfall-hochspannungsleitungen-nach-stromausfall-in-potsdam-edis-untersucht-zwei-leitungen-16475451.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Vier Menschen bei Brand in Haus mit Pflegewohnungen verletzt</h3><h3 lang="en">Four people injured in a fire at a care home</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798888186000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><a href="https://www.rbb24.de/panorama/beitrag/2027/01/berlin-oberschoeneweide-treptow-koepenick-feuerwehr-brand-pflegeheim.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Empörung nach Böller-Angriff auf Berliner Grundschule: „Kriminelle Tat der übelsten Sorte“</h3><h3 lang="en">Outrage following firecracker attack on a primary school in Berlin: “A criminal act of the worst kind”</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798887630000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">In der Silvesternacht zündeten Unbekannte Pyrotechnik in der Mercator-Grundschule in Lichterfelde. Die Explosion sprengte die Fensterfront eines Klassenzimmers aus dem Mauerwerk.</p><p lang="en">On New Year’s Eve, unknown individuals set off fireworks at the Mercator Primary School in Lichterfelde. The explosion blew the classroom’s window front out of the wall.</p><a href="https://www.berliner-zeitung.de/article/empoerung-nach-boeller-angriff-auf-berliner-grundschule-kriminelle-tat-der-uebelsten-sorte-10752173" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Fluggastzahlen am BER gingen 2026 leicht zurück</h3><h3 lang="en">Passenger numbers at BER fell slightly in 2026</h3><p class="meta"><span class="src">rbb24</span><time data-ts="1798883502000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><a href="https://www.rbb24.de/wirtschaft/beitrag/2027/01/flughafen-berlin-brandenburg-fluggaeste-zahlen-2026.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Ein Jahr nach Stromanschlag in Berlin: Große Lücken bei den „Leuchttürmen“</h3><h3 lang="en">One year on from the power cut in Berlin: major gaps in the ‘flagship’ projects</h3><p class="meta"><span class="src">taz</span><time data-ts="1798876980000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Ein Jahr nach dem Blackout rüstet Berlin auf beim Schutz kritischer Infrastruktur. Allerdings ist erst jeder zweite „Katastrophenschutz-Leuchtturm“ einsatzbereit. mehr...</p><p lang="en">One year after the blackout, Berlin is stepping up its efforts to protect critical infrastructure. However, only one in two ‘disaster response flagship’ sites is currently operational. Read more...</p><a href="https://taz.de/Ein-Jahr-nach-dem-Stromanschlag/!6241670/" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Ungemütliches Wochenende: Amtliche Warnung vor Windböen</h3><h3 lang="en">A rough weekend: Official warning of gusts of wind</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798876536000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Samstag und Sonntag wird es ungemütlich in Berlin und Brandenburg. Es gibt Schneefall.</p><p lang="en">The weather is set to turn unpleasant in Berlin and Brandenburg on Saturday and Sunday. There will be snowfall.</p><a href="https://www.morgenpost.de/berlin/article414077258/ungemuetliches-wochenende-amtliche-warnung-vor-windboeen.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Feuer in einem Mehrfamilienhaus in Berlin-Oberschöneweide</h3><h3 lang="en">Fire in a block of flats in Berlin-Oberschöneweide</h3><p class="meta"><span class="src">Tagesspiegel</span><time data-ts="1798884712000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Mitten in der Nacht zum Samstag wurde die Feuerwehr nach Oberschöneweide gerufen. In einem Müllraum eines Mehrfamilienhauses war Feuer ausgebrochen.</p><p lang="en">In the middle of the night on Saturday, the fire brigade was called to Oberschöneweide. A fire had broken out in the refuse room of a block of flats.</p><a href="https://www.tagesspiegel.de/berlin/dpa-feuer-in-einem-mehrfamilienhaus-in-berlin-oberschoneweide-16475144.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Verkehrschaos in Köpenick: Mögen die Baustellen 2027 schnell vorankommen</h3><h3 lang="en">Traffic chaos in Köpenick: Let’s hope the roadworks make good progress in 2027</h3><p class="meta"><span class="src">Morgenpost</span><time data-ts="1798875300000"></time><span class="tag">🚆 <span lang="de">Verkehr</span><span lang="en">Transport</span></span></p></summary><div class="more"><p lang="de">Der Regionalbahnhof und die Altstadt Köpenick bringen den Menschen Staus und Frust. Ein Wunsch für 2027: Bitte keine Verzögerungen mehr.</p><p lang="en">The regional railway station and Köpenick’s old town are causing traffic jams and frustration for local residents. A wish for 2027: please, no more delays.</p><a href="https://www.morgenpost.de/bezirke/treptow-koepenick/article414062754/berlin-verkehrschaos-in-koepenick-moegen-die-baustellen-2027-schnell-vorankommen.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section><section><h2><span lang="de">Deutschland</span><span lang="en">Germany</span></h2><ol start="11"><li><details><summary><h3 lang="de">Irankrieg: USA und Israel greifen Iran an, Luftalarm in Israel</h3><h3 lang="en">War with Iran: US and Israel attack Iran; air-raid alert in Israel</h3><p class="meta"><span class="src">Zeit</span><time data-ts="1798879572000"></time></p></summary><div class="more"><p lang="de">Erneut haben das US-amerikanische und das israelische Militär den Iran attackiert. Es soll Tote geben.</p><p lang="en">Once again, the US and Israeli armed forces have attacked Iran. There are reports of fatalities.</p><a href="https://www.zeit.de/politik/deutschland/2027-01/usa-israel-angriffe-iran-atomprogramm-gadi-eisenkot-gxe" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">„Mutter aller Bomben“: USA setzen ihre stärkste nichtatomare Waffe ein – erstmals seit dem Afghanistan-Krieg</h3><h3 lang="en">‘Mother of All Bombs’: US deploys its most powerful non-nuclear weapon – for the first time since the war in Afghanistan</h3><p class="meta"><span class="src">Berliner Zeitung</span><time data-ts="1798881210000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">Zuletzt sorgte ein solcher Bombeneinsatz 2017 in Afghanistan weltweit für Aufsehen. Nun bestätigt das US-Militär einen Angriff auf eine iranische Insel und veröffentlicht Videoaufnahmen.</p><p lang="en">Most recently, a similar bombing raid in Afghanistan in 2017 caused a global stir. The US military has now confirmed an attack on an Iranian island and released video footage.</p><a href="https://www.berliner-zeitung.de/article/iran-krieg-usa-bombeneinsatz-farsi-insel-afghanistan-trump-10752003" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Preisdeckel statt &quot;Tankrabatt&quot; - Koalitionspolitiker dämpfen Erwartungen</h3><h3 lang="en">Price caps instead of a ‘petrol discount’ – coalition politicians play down expectations</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1798880707000"></time><span class="tag">💶 <span lang="de">Wohnen &amp; Geld</span><span lang="en">Housing &amp; money</span></span></p></summary><div class="more"><p lang="de">Der &quot;Tankrabatt&quot; ist Geschichte, stattdessen kommt am 6. Januar der Spritpreisdeckel.</p><p lang="en">The “petrol discount” is a thing of the past; instead, the fuel price cap comes into force on 6 January.</p><a href="https://www.tagesschau.de/wirtschaft/verbraucher/spritpreisdeckel-tanken-wirkung-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">News: Angriff auf Iran, neuer US-Kongress, Laura Dahlmeier</h3><h3 lang="en">News: Attack on Iran, new US Congress, Laura Dahlmeier</h3><p class="meta"><span class="src">Spiegel</span><time data-ts="1798867260000"></time><span class="tag">⚠️ <span lang="de">Wetter &amp; Sicherheit</span><span lang="en">Weather &amp; safety</span></span></p></summary><div class="more"><p lang="de">USA und Israel greifen Iran an. Der neue US-Kongress konstituiert sich.</p><p lang="en">The US and Israel attack Iran. The new US Congress is sworn in.</p><a href="https://www.spiegel.de/politik/deutschland/news-angriff-auf-iran-neuer-us-kongress-laura-dahlmeier-a-79d10a69-e11a-42a2-b749-59bec4e01dcf#ref=rss" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li><li><details><summary><h3 lang="de">Das ändert sich 2027 in der Klimapolitik</h3><h3 lang="en">Changes to climate policy in 2027</h3><p class="meta"><span class="src">tagesschau</span><time data-ts="1798870552000"></time></p></summary><div class="more"><p lang="de">Nach langem Streit hat die Bundesregierung wichtige Entscheidungen für 2027 getroffen: Die Stromsteuer soll sinken, Solaranlagen werden doch weiter gefördert.</p><p lang="en">Following a lengthy dispute, the German Government has taken key decisions for 2027: the electricity tax is to be reduced, and solar power systems will continue to receive funding after all.</p><a href="https://www.tagesschau.de/inland/innenpolitik/klimapolitik-ausblick-2027-100.html" target="_blank" rel="noopener"><span lang="de">Zum Artikel →</span><span lang="en">Read the full article →</span></a></div></details></li></ol></section></main>
+<footer>
+  <span lang="de">Aktualisiert</span><span lang="en">Updated</span>
+  <span id="updated" data-ts="1798889975192"></span>
+  <button type="button" class="refresh" id="refresh">
+    <span lang="de">↻ Jetzt aktualisieren</span><span lang="en">↻ Update now</span>
+  </button>
+  <span id="status" role="status"></span>
+</footer>
+<script>
+  var root = document.documentElement;
+  document.querySelectorAll("ol[start]").forEach(function (ol) { ol.style.setProperty("--start", ol.start); });
+
+  function ago(ms, de) {
+    var m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (m < 60) return de ? "vor " + m + " Min." : m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return de ? "vor " + h + " Std." : h + " h ago";
+    var d = Math.round(h / 24);
+    return de ? "vor " + d + (d === 1 ? " Tag" : " Tagen") : d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  function paint() {
+    var de = root.dataset.lang === "de";
+    document.querySelectorAll("time[data-ts]").forEach(function (t) {
+      t.textContent = t.dataset.ts ? ago(+t.dataset.ts, de) : "";
+    });
+    var u = document.getElementById("updated");
+    u.textContent = new Date(+u.dataset.ts).toLocaleString(de ? "de-DE" : "en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit"
+    }) + " (" + ago(+u.dataset.ts, de) + ")";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang));
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.lang = root.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      paint();
+    });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+  paint();
+
+  // ── "Update now": starts the GitHub workflow, then waits for the new page ──
+  // The GitHub token is asked for once and kept only in this browser (localStorage),
+  // never in the published page.
+  var REPO = "nathan-h-le/daily-paper", KEY = "gh-token";
+  var btn = document.getElementById("refresh"), statusEl = document.getElementById("status");
+
+  function say(de, en) { statusEl.textContent = root.dataset.lang === "de" ? de : en; }
+
+  // What to tell the reader when GitHub refuses, and whether the saved token is bad.
+  // Returns {de: "...", en: "...", forget: true|false}.
+  // rateLimited: GitHub said no requests are left for now (X-RateLimit-Remaining: 0).
+  function explain(code, rateLimited) {
+    if ((code === 403 || code === 429) && rateLimited) return { de: "Zu viele Anfragen – bitte in einer Stunde erneut versuchen.", en: "Too many requests – please try again in an hour.", forget: false };
+    if (code === 403) return { de: "Token hat nicht das Recht „Actions: Read and write“ – bitte Token prüfen und neu eingeben.", en: "Token lacks the “Actions: Read and write” permission – check it and enter it again.", forget: true };
+    if (code === 401) return { de: "Token ungültig oder abgelaufen – bitte neu eingeben.", en: "Token invalid or expired – please enter it again.", forget: true };
+    if (code === 404) return { de: "Token hat keinen Zugriff auf dieses Repository – bitte neu eingeben.", en: "Token can't see this repository – please enter it again.", forget: true };
+    return { de: "Fehler " + code + " – bitte später erneut versuchen.", en: "Error " + code + " – please try again later.", forget: false };
+  }
+
+  // Reads the new page straight from the repository as soon as the workflow has pushed it,
+  // instead of waiting ~30 s more for GitHub Pages to publish it. Checks every 3 s.
+  function waitForNewPage(oldTs, token, started) {
+    var secs = Math.round((Date.now() - started) / 1000);
+    if (secs > 150) { say("Dauert länger als gedacht – bitte später neu laden.", "Taking longer than expected – reload later."); btn.disabled = false; return; }
+    say("Neue Nachrichten werden geladen … " + secs + " s", "Fetching new headlines … " + secs + " s");
+    setTimeout(function () {
+      fetch("https://api.github.com/repos/" + REPO + "/contents/docs/index.html?ref=main", {
+        cache: "no-store",
+        headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw+json" }
+      }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+        .catch(function () {   // API not reachable: fall back to the published page
+          return fetch("index.html?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); });
+        })
+        .then(function (text) {
+          var m = text.match(/id="updated" data-ts="(\d+)"/);
+          if (m && +m[1] > oldTs) { document.open(); document.write(text); document.close(); }
+          else { waitForNewPage(oldTs, token, started); }
+        }).catch(function () { waitForNewPage(oldTs, token, started); });
+    }, 3000);
+  }
+
+  btn.addEventListener("click", function () {
+    var token = null;
+    try { token = localStorage.getItem(KEY); } catch (e) {}
+    if (!token) {
+      token = (prompt(root.dataset.lang === "de"
+        ? "GitHub-Token einfügen (wird nur auf diesem Gerät gespeichert):"
+        : "Paste your GitHub token (saved on this device only):") || "").trim();
+      if (!token) return;
+      try { localStorage.setItem(KEY, token); } catch (e) {}
+    }
+    btn.disabled = true;
+    say("Wird gestartet …", "Starting …");
+    fetch("https://api.github.com/repos/" + REPO + "/actions/workflows/update.yml/dispatches", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" },
+      body: JSON.stringify({ ref: "main" })
+    }).then(function (r) {
+      if (r.status === 204) {
+        waitForNewPage(+document.getElementById("updated").dataset.ts, token, Date.now());
+        return;
+      }
+      var e = explain(r.status, r.headers.get("x-ratelimit-remaining") === "0");
+      if (e.forget) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      say(e.de, e.en);
+      btn.disabled = false;
+    }).catch(function () {
+      say("Keine Verbindung.", "No connection.");
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>
